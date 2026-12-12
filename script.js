@@ -68,7 +68,7 @@ function setupCurtain(){
 function setupMusic(){
  const button=$("#music-toggle"),src=CONFIG.musicSrc;
  if(!button||!src)return;
- const audio=make("audio");weddingAudio=audio;audio.src=src;audio.loop=true;audio.preload="metadata";audio.volume=0;
+ const audio=make("audio");weddingAudio=audio;audio.src=src;audio.loop=true;audio.preload="metadata";audio.volume=0;document.body.append(audio);
  musicAvailable=true;musicUserPaused=false;musicWasPlaying=false;button.hidden=false;
  audio.addEventListener("error",()=>{musicAvailable=false;button.hidden=true;audio.pause();audio.remove()},{once:true});
  audio.load();
@@ -95,6 +95,7 @@ function setupSceneTransitions(){
   if(entry.isIntersecting){entry.target.classList.add("reveal-scene");io.unobserve(entry.target)}
  }),{threshold:.12,rootMargin:"0px 0px -8% 0px"});
  scenes.forEach(s=>io.observe(s));
+ addSceneOrnaments();
 }
 function addSceneOrnaments(){
  const hero=$("#home"),final=$(".closing-section"),wedding=[...document.querySelectorAll(".event-card")].find(c=>c.dataset.tone==="royal");
@@ -115,5 +116,3 @@ function addSceneOrnaments(){
   section.append(field);
  });
 }
-const originalBuildEvents=buildEvents;
-function buildEvents(){originalBuildEvents();addSceneOrnaments()}
