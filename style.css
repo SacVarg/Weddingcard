@@ -159,3 +159,33 @@ body.gate-locked{overflow:hidden;height:100%;touch-action:none}
  .transition-wipe:after{display:none!important}
  .gate-glass{backdrop-filter:none}
 }
+
+/* Lamps, lotus scroll blooms, and fine festival atmosphere */
+.scene-mandala{animation:mandalaRotate 110s linear infinite}
+.thookku-lamp{position:absolute;z-index:2;right:8%;top:0;width:42px;height:148px;pointer-events:none;transform-origin:50% 0;animation:lampSway 5.5s ease-in-out infinite}
+.thookku-lamp:before{content:"";position:absolute;left:50%;top:0;height:76px;width:1px;background:linear-gradient(var(--gold),#e8c46822)}
+.thookku-lamp i{position:absolute;left:50%;top:70px;width:2px;height:30px;background:var(--gold);box-shadow:0 0 14px var(--gold)}
+.thookku-lamp b{position:absolute;left:5px;top:96px;width:32px;height:14px;border:2px solid var(--gold);border-top:0;border-radius:0 0 50% 50%;box-shadow:0 8px 22px #ffb00044}
+.thookku-lamp span{position:absolute;left:17px;top:79px;width:9px;height:20px;border-radius:90% 10% 65% 35%;background:linear-gradient(#fff6e0,var(--saffron),var(--coral));filter:drop-shadow(0 0 10px #ffb000);animation:flicker .22s ease-in-out infinite alternate}
+.lotus-bloom{position:absolute;z-index:1;left:5%;bottom:8%;width:130px;height:95px;pointer-events:none;opacity:0;transform:translateY(20px) scale(.65);transform-origin:50% 100%}
+.lotus-bloom i{position:absolute;left:50%;bottom:0;width:34px;height:70px;border:1px solid #e8c46888;border-radius:100% 0 100% 0;background:linear-gradient(145deg,#ff2e7e44,#e8c46818);transform-origin:50% 100%}
+.lotus-bloom i:nth-child(1){transform:translateX(-50%) rotate(-42deg)}
+.lotus-bloom i:nth-child(2){transform:translateX(-50%) rotate(0deg);height:86px}
+.lotus-bloom i:nth-child(3){transform:translateX(-50%) rotate(42deg)}
+.lotus-bloom b{position:absolute;left:50%;bottom:0;transform:translateX(-50%);color:var(--gold);font-size:24px;text-shadow:0 0 15px var(--gold)}
+.reveal-scene .lotus-bloom{animation:lotusOpen 1.6s .25s cubic-bezier(.2,.8,.2,1) forwards}
+@keyframes lotusOpen{to{opacity:.72;transform:translateY(0) scale(1)}}
+.hero:after{background:radial-gradient(ellipse at 50% 18%,#fff2,transparent 22%),linear-gradient(120deg,transparent 35%,#e8c4680b 50%,transparent 65%),radial-gradient(ellipse at 10% 25%,#ff6b4a20,transparent 30%),radial-gradient(ellipse at 90% 70%,#00c2b820,transparent 28%)}
+.hero:before{box-shadow:0 0 110px #ff2e7e20,inset 0 0 100px #00c2b818}
+.event-card[data-tone=rose] .ambient-petal{background:linear-gradient(135deg,#fff6e0,#ff2e7e)}
+.event-card[data-tone=saffron] .ambient-petal{background:linear-gradient(135deg,#fff6e0,#ffb000)}
+.event-card[data-tone=royal] .ambient-petal{background:linear-gradient(135deg,#fff6e0,#e8c468)}
+.event-card[data-tone=teal] .ambient-petal{background:linear-gradient(135deg,#fff6e0,#00c2b8)}
+.glass,.event-card,.venue-card{transform-style:preserve-3d;backface-visibility:hidden}
+.glass:after,.event-card:after,.venue-card:after{pointer-events:none}
+.hero .hero-content{filter:drop-shadow(0 14px 30px #03010c66)}
+.hero .hero-content:before{filter:drop-shadow(0 0 20px #e8c46822)}
+.hero .hero-content:after{mix-blend-mode:screen}
+.site-header{z-index:100}
+@media(max-width:600px){.thookku-lamp{right:4%;transform:scale(.78);transform-origin:top right}.lotus-bloom{width:90px;transform:scale(.7);left:1%;bottom:5%}}
+@media(prefers-reduced-motion:reduce){.scene-mandala,.thookku-lamp,.thookku-lamp span{animation:none!important}.lotus-bloom{opacity:.45;transform:none}}
