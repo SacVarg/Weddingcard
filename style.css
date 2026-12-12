@@ -189,3 +189,9 @@ body.gate-locked{overflow:hidden;height:100%;touch-action:none}
 .site-header{z-index:100}
 @media(max-width:600px){.thookku-lamp{right:4%;transform:scale(.78);transform-origin:top right}.lotus-bloom{width:90px;transform:scale(.7);left:1%;bottom:5%}}
 @media(prefers-reduced-motion:reduce){.scene-mandala,.thookku-lamp,.thookku-lamp span{animation:none!important}.lotus-bloom{opacity:.45;transform:none}}
+
+@media(max-width:460px){
+ .music-toggle span{display:inline-flex}
+ .music-toggle{gap:7px;min-width:58px;padding:9px 11px}
+ .music-toggle .music-label{font-size:7px}
+}
