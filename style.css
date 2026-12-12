@@ -90,3 +90,72 @@ main{filter:blur(var(--scroll-blur,0px));transform:skewY(var(--scroll-skew,0deg)
 .venue-card{transition:transform .55s cubic-bezier(.2,.8,.2,1),box-shadow .5s}
 @media(max-width:999px){main{transform:none!important;filter:blur(var(--scroll-blur,0px))}.hero .lamp{right:7%;bottom:8%}}
 @media(prefers-reduced-motion:reduce){main{filter:none!important;transform:none!important;transition:none!important}}
+
+
+/* Jewel-festival cinematic finishing pass */
+.curtain{z-index:2000;min-height:100svh;isolation:isolate;display:flex;justify-content:center;align-items:center;padding:24px 18px;overflow:hidden}
+.gate-glass{width:min(88vw,540px);min-height:min(540px,calc(100svh - 120px));max-height:calc(100svh - 100px);padding:clamp(26px,5vh,54px) clamp(18px,5vw,38px);overflow:hidden}
+.monogram{height:clamp(112px,21vh,170px);min-height:0;flex:0 0 auto;gap:clamp(10px,3vw,24px)}
+.mono-letter{font-family:Georgia,"Times New Roman",serif!important;font-size:clamp(82px,15vw,150px)!important;line-height:1!important;letter-spacing:-.06em}
+.mono-amp{font-size:clamp(25px,5vw,43px)!important}
+.gate-names{font-size:clamp(8px,1.3vw,11px);letter-spacing:.26em}
+.curtain-copy{font-size:clamp(17px,3vw,23px);margin:8px 0 22px}
+.curtain-foot{position:absolute;left:16px;right:16px;bottom:max(12px,env(safe-area-inset-bottom));text-align:center;font-size:8px;letter-spacing:.16em}
+body.gate-locked{overflow:hidden;height:100%;touch-action:none}
+.curtain.open{pointer-events:none}
+.curtain[hidden]{display:none!important}
+.music-toggle{z-index:2100;right:max(14px,env(safe-area-inset-right));bottom:max(14px,env(safe-area-inset-bottom));min-height:48px;min-width:58px}
+.music-toggle:focus-visible,.gold-button:focus-visible{outline:2px solid var(--ivory);outline-offset:5px}
+.music-toggle[aria-pressed=false] .music-eq i{animation:none;height:4px}
+.music-toggle[aria-pressed=false] .music-label:before{content:"♪ ";font-size:13px}
+.gate-lights{z-index:-1}
+.gate-glass{box-shadow:0 30px 100px #03010caa,inset 0 1px rgba(255,255,255,.2),0 0 65px #e8c46820}
+.gate-glass:before{background:conic-gradient(from 0deg,var(--gold),#fff6e0,var(--rose),var(--teal),var(--violet),var(--gold))}
+.hero,.closing-section{overflow:hidden}
+.flower-garland{position:absolute;z-index:3;left:5%;right:5%;top:0;height:90px;display:flex;align-items:flex-start;justify-content:space-around;pointer-events:none;filter:drop-shadow(0 6px 10px #0008)}
+.flower-garland:before{content:"";position:absolute;left:2%;right:2%;top:0;height:2px;background:linear-gradient(90deg,transparent,var(--gold),var(--ivory),var(--gold),transparent);box-shadow:0 0 15px #e8c46866}
+.flower-garland span{position:relative;margin-top:10px;color:var(--saffron);font-size:clamp(22px,4vw,38px);text-shadow:0 0 16px #ffb00088;animation:garlandSway 4.8s ease-in-out infinite alternate}
+.flower-garland span:nth-of-type(even){color:var(--ivory);animation-delay:-1.7s}
+.flower-garland i{height:clamp(38px,6vw,68px);width:2px;margin-top:0;background:linear-gradient(var(--gold),#fff6e0aa,transparent);transform-origin:top;animation:garlandSway 5.5s ease-in-out infinite alternate}
+@keyframes garlandSway{to{transform:rotate(3deg)}}
+.scene-mandala{position:absolute;z-index:0;pointer-events:none;left:50%;top:50%;width:min(82vw,690px);aspect-ratio:1;transform:translate(-50%,-50%);border:1px solid #e8c46825;border-radius:50%;opacity:.32;background:repeating-conic-gradient(from 0deg,#e8c46800 0deg 7deg,#e8c4687a 7.2deg 7.45deg,#e8c46800 7.7deg 14deg);mask:radial-gradient(circle,transparent 0 24%,#000 24.5% 25%,transparent 25.5% 34%,#000 34.5% 35%,transparent 35.5% 44%,#000 44.5% 45%,transparent 45.5% 55%,#000 55.5% 56%,transparent 56.5%)}
+.scene-mandala span,.scene-mandala b{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);color:var(--gold);font-size:clamp(36px,8vw,72px);text-shadow:0 0 22px #e8c46877}
+.scene-mandala i{position:absolute;inset:13%;border:1px dashed #e8c46866;border-radius:50%}
+.scene-mandala b{font-size:22px}
+.hero-content{z-index:2}
+.ornate-card{border-color:#e8c46850;box-shadow:inset 0 0 0 5px #e8c4680d,inset 0 0 0 8px #fff1,0 22px 60px #0005}
+.ornate-card:after{filter:drop-shadow(0 0 7px #e8c46866)}
+.ambient-petals{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:1}
+.ambient-petal{position:absolute;left:var(--x);top:-10%;width:8px;height:13px;border-radius:90% 0 90% 0;background:linear-gradient(135deg,#fff6e0,#ff2e7e);opacity:0;animation:petalDrift var(--duration) linear var(--delay) infinite}
+@keyframes petalDrift{0%{transform:translate3d(0,-5vh,0) rotate(0);opacity:0}12%{opacity:.6}85%{opacity:.4}100%{transform:translate3d(7vw,115vh,0) rotate(540deg);opacity:0}}
+.transition-wipe{position:relative;isolation:isolate}
+.transition-wipe:after{content:"";position:absolute;z-index:8;inset:0;pointer-events:none;opacity:0}
+.transition-wipe.reveal-scene:after{animation:irisScene 1.35s cubic-bezier(.72,0,.18,1) both}
+.transition-wipe.scene-kasavu.reveal-scene:after{background:repeating-linear-gradient(115deg,#e8c468 0 5px,#fff6e0 5px 10px,#a87927 10px 12px,transparent 12px 27px);clip-path:polygon(0 0,0 0,0 100%,0 100%);animation:kasavuScene 1.45s cubic-bezier(.7,0,.2,1) both}
+.transition-wipe.scene-flood.reveal-scene:after{background:linear-gradient(115deg,#ff2e7e,#8b5cf6 48%,#00c2b8);clip-path:inset(0 100% 0 0);animation:floodScene 1.3s ease both}
+.transition-wipe.scene-ripple.reveal-scene:after{background:radial-gradient(ellipse at 50% 50%,#0e0624 0 18%,#8b5cf6 19%,#00c2b8 21%,#e8c468 22%,#0e0624 24%);clip-path:circle(0 at 50% 50%);animation:rippleScene 1.55s cubic-bezier(.2,.8,.2,1) both}
+.transition-wipe.scene-curtain.reveal-scene:after{background:linear-gradient(90deg,#0e0624 0 49.7%,#e8c468 49.9%,#fff6e0 50%,#0e0624 50.3%);clip-path:inset(0 0 0 0);animation:curtainScene 1.4s ease both}
+.transition-wipe:before{pointer-events:none}
+@keyframes irisScene{0%{opacity:1;clip-path:circle(0 at 50% 50%);filter:drop-shadow(0 0 18px #fff6e0)}100%{opacity:0;clip-path:circle(150% at 50% 50%)}}
+@keyframes kasavuScene{0%{opacity:1;clip-path:polygon(0 0,0 0,0 100%,0 100%);filter:drop-shadow(0 0 15px #fff6e0)}100%{opacity:0;clip-path:polygon(0 0,100% 0,100% 100%,0 100%)}}
+@keyframes floodScene{0%{opacity:1;clip-path:inset(0 100% 0 0);filter:drop-shadow(0 0 18px #fff6e0)}100%{opacity:0;clip-path:inset(0 0 0 100%)}}
+@keyframes rippleScene{0%{opacity:1;clip-path:circle(0 at 50% 50%);filter:drop-shadow(0 0 22px #fff6e0)}100%{opacity:0;clip-path:circle(150% at 50% 50%)}}
+@keyframes curtainScene{0%{opacity:1;clip-path:inset(0 0 0 0);filter:drop-shadow(0 0 15px #fff6e0)}100%{opacity:0;clip-path:inset(0 50% 0 50%)}}
+@media(max-width:600px){
+ .gate-glass{width:min(92vw,440px);min-height:0;padding:clamp(24px,5vh,40px) 18px}
+ .monogram{height:clamp(104px,19vh,130px)}
+ .mono-letter{font-size:clamp(78px,23vw,112px)!important}
+ .curtain-ornament{margin-bottom:4px}
+ .gate-glass .eyebrow{font-size:8px;letter-spacing:.16em}
+ .curtain-copy{margin-bottom:18px}
+ .flower-garland{height:60px}
+ .flower-garland span{font-size:22px}
+ .scene-mandala{width:100vw}
+}
+@media(min-width:601px) and (max-width:900px){.gate-glass{width:min(82vw,500px)}}
+@media(prefers-reduced-motion:reduce){
+ .gate-lights i,.mono-letter,.mono-amp,.music-eq i,.flower-garland span,.flower-garland i,.scene-mandala,.ambient-petal,.scene-marquee span{animation:none!important}
+ .ambient-petals{display:none}
+ .transition-wipe:after{display:none!important}
+ .gate-glass{backdrop-filter:none}
+}
