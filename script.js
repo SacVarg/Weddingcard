@@ -41,3 +41,79 @@ document.addEventListener("DOMContentLoaded",()=>{buildEvents();buildVenues();se
 
 function setupSceneTransitions(){const scenes=[...document.querySelectorAll("main>section")];if(!("IntersectionObserver"in window)||matchMedia("(prefers-reduced-motion: reduce)").matches)return;const io=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add("reveal-scene");io.unobserve(e.target)}}),{threshold:.12,rootMargin:"0px 0px -8% 0px"});scenes.forEach((s,i)=>{s.classList.add("transition-wipe");s.dataset.scene=i%5;io.observe(s)})}
 function addMarquee(){const node=make("div","scene-marquee");node.setAttribute("aria-label","Holy Matrimony · 02.01.2027 · Merin & Gheevar");const span=make("span","","HOLY MATRIMONY　·　02.01.2027　·　MERIN & GHEEVAR　✧　HOLY MATRIMONY　·　02.01.2027　·　MERIN & GHEEVAR　✧");node.append(span);const events=$("#events");if(events)events.after(node);const venues=$("#venues");if(venues)venues.after(node.cloneNode(true))}
+
+
+/* Second-pass reliability + cinematic scene dressing */
+function setupCurtain(){
+ const gate=$("#curtain"),button=$("#open"),home=$("#home");
+ if(!gate||!button)return;
+ document.body.classList.add("gate-locked");
+ gate.hidden=false;gate.style.display="";gate.style.pointerEvents="auto";
+ let opened=false;
+ const openGate=()=>{
+  if(opened)return;opened=true;
+  /* Invoke play() directly in the trusted tap gesture. */
+  playWeddingMusic();
+  document.body.classList.remove("gate-locked");
+  gate.classList.add("open");
+  gate.setAttribute("aria-hidden","true");
+  gate.removeAttribute("aria-modal");
+  if(!matchMedia("(prefers-reduced-motion: reduce)").matches){burst(innerWidth/2,innerHeight*.52);makeSparkField()}
+  window.setTimeout(()=>{gate.hidden=true;gate.style.display="none";gate.style.visibility="hidden";gate.style.pointerEvents="none";gate.inert=true;home?.setAttribute("tabindex","-1");home?.focus({preventScroll:true})},850);
+ };
+ button.addEventListener("click",openGate);
+ window.setTimeout(()=>{if(!opened){button.disabled=false;button.style.pointerEvents="auto";button.style.opacity="1"}},6000);
+ window.addEventListener("pageshow",()=>{if(!opened)button.focus({preventScroll:true})},{once:true});
+}
+function setupMusic(){
+ const button=$("#music-toggle"),src=CONFIG.musicSrc;
+ if(!button||!src)return;
+ const audio=make("audio");weddingAudio=audio;audio.src=src;audio.loop=true;audio.preload="metadata";audio.volume=0;
+ musicAvailable=true;musicUserPaused=false;musicWasPlaying=false;button.hidden=false;
+ audio.addEventListener("error",()=>{musicAvailable=false;button.hidden=true;audio.pause();audio.remove()},{once:true});
+ audio.load();
+ button.addEventListener("click",()=>{
+  if(!musicAvailable)return;
+  if(audio.paused){musicUserPaused=false;playWeddingMusic()}
+  else{musicUserPaused=true;fadeAudio(0,650);button.setAttribute("aria-pressed","false");button.setAttribute("aria-label","Play wedding music");button.querySelector(".music-label").textContent="Paused"}
+ });
+ document.addEventListener("visibilitychange",()=>{
+  if(document.hidden){musicWasPlaying=!audio.paused;if(musicWasPlaying){clearInterval(musicFadeTimer);audio.pause()}}
+  else if(musicWasPlaying&&!musicUserPaused){musicWasPlaying=false;playWeddingMusic()}
+ });
+}
+function setupSceneTransitions(){
+ const scenes=[...document.querySelectorAll("main>section")];
+ if(matchMedia("(prefers-reduced-motion: reduce)").matches)return;
+ const types=["iris","kasavu","flood","ripple","curtain"];
+ scenes.forEach((scene,i)=>{
+  scene.classList.add("transition-wipe","scene-"+types[i%types.length]);
+  scene.dataset.scene=types[i%types.length];
+ });
+ if(!("IntersectionObserver"in window)){scenes.forEach(s=>s.classList.add("reveal-scene"));return}
+ const io=new IntersectionObserver(entries=>entries.forEach(entry=>{
+  if(entry.isIntersecting){entry.target.classList.add("reveal-scene");io.unobserve(entry.target)}
+ }),{threshold:.12,rootMargin:"0px 0px -8% 0px"});
+ scenes.forEach(s=>io.observe(s));
+}
+function addSceneOrnaments(){
+ const hero=$("#home"),final=$(".closing-section"),wedding=[...document.querySelectorAll(".event-card")].find(c=>c.dataset.tone==="royal");
+ [hero,final].filter(Boolean).forEach(section=>{
+  const garland=make("div","flower-garland");garland.setAttribute("aria-hidden","true");
+  garland.innerHTML='<span>✿</span><i></i><span>❀</span><i></i><span>✿</span><i></i><span>❀</span><i></i><span>✿</span>';
+  section.append(garland);
+ });
+ [hero,wedding].filter(Boolean).forEach(section=>{
+  const mandala=make("div","scene-mandala");mandala.setAttribute("aria-hidden","true");mandala.innerHTML='<span>✺</span><i></i><b>✧</b>';section.append(mandala);
+ });
+ document.querySelectorAll(".glass,.event-card,.venue-card").forEach(card=>card.classList.add("ornate-card"));
+ const fields=[hero,final,...document.querySelectorAll(".event-card")].filter(Boolean);
+ fields.forEach((section,index)=>{
+  const field=make("div","ambient-petals");field.setAttribute("aria-hidden","true");
+  const count=low?5:10;
+  for(let i=0;i<count;i++){const petal=make("i","ambient-petal");petal.style.setProperty("--x",(Math.random()*100)+"%");petal.style.setProperty("--delay",(-Math.random()*18)+"s");petal.style.setProperty("--duration",(13+Math.random()*12)+"s");field.append(petal)}
+  section.append(field);
+ });
+}
+const originalBuildEvents=buildEvents;
+function buildEvents(){originalBuildEvents();addSceneOrnaments()}
