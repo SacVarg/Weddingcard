@@ -18,7 +18,7 @@ Open `script.js` and edit the `CONFIG` object:
 - `events`: each event includes title, date, time, start/end (with +05:30 IST), venue, locality, tone and `mapUrl`.
 - `mapUrl`: use the supplied Google Maps URL. If it is an empty string, the site builds a Google Maps search URL from the venue and locality. Event buttons, venue buttons, QR codes and calendar locations use this resolved destination.
 - `LIVESTREAM_URL`: paste the livestream URL when available. When empty, the page shows “Link coming soon”.
-- `musicSrc`: defaults to `assets/music.mp3`; upload that file to enable the music toggle. The control hides if the file is missing or cannot load. Audio never autoplays.
+- `musicSrc`: defaults to `assets/music.mp3`; upload that file to enable the music toggle. The control hides if the file is missing or cannot load. Music begins only when a guest taps “Tap to open”, fades in, and can be paused/resumed from the floating glass control.
 - `galleryImages`: add uploaded image paths, e.g. `["assets/gallery/photo-1.jpg"]`. The gallery remains collapsed by default.
 
 All event times are India Standard Time (+05:30). The calendar downloads all four events.
