@@ -84,6 +84,7 @@ function setupMusic(){
 }
 function setupSceneTransitions(){
  const scenes=[...document.querySelectorAll("main>section")];
+ addSceneOrnaments();
  if(matchMedia("(prefers-reduced-motion: reduce)").matches)return;
  const types=["iris","kasavu","flood","ripple","curtain"];
  scenes.forEach((scene,i)=>{
@@ -95,7 +96,6 @@ function setupSceneTransitions(){
   if(entry.isIntersecting){entry.target.classList.add("reveal-scene");io.unobserve(entry.target)}
  }),{threshold:.12,rootMargin:"0px 0px -8% 0px"});
  scenes.forEach(s=>io.observe(s));
- addSceneOrnaments();
 }
 function addSceneOrnaments(){
  const hero=$("#home"),final=$(".closing-section"),wedding=[...document.querySelectorAll(".event-card")].find(c=>c.dataset.tone==="royal");
@@ -106,7 +106,10 @@ function addSceneOrnaments(){
  });
  [hero,wedding].filter(Boolean).forEach(section=>{
   const mandala=make("div","scene-mandala");mandala.setAttribute("aria-hidden","true");mandala.innerHTML='<span>✺</span><i></i><b>✧</b>';section.append(mandala);
+  const lamp=make("div","thookku-lamp");lamp.setAttribute("aria-hidden","true");lamp.innerHTML='<i></i><b></b><span></span>';section.append(lamp);
  });
+ const blessing=$("#blessing");
+ [blessing,wedding].filter(Boolean).forEach(section=>{const lotus=make("div","lotus-bloom");lotus.setAttribute("aria-hidden","true");lotus.innerHTML='<i></i><i></i><i></i><b>✧</b>';section.append(lotus)});
  document.querySelectorAll(".glass,.event-card,.venue-card").forEach(card=>card.classList.add("ornate-card"));
  const fields=[hero,final,...document.querySelectorAll(".event-card")].filter(Boolean);
  fields.forEach((section,index)=>{
