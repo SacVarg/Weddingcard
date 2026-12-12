@@ -1,7 +1,7 @@
 /* Edit event details, gallery photos and optional music here. All times use India Standard Time. */
 const CONFIG={
   timezone:"Asia/Kolkata",
-  musicSrc:"", // Add a licensed audio file path, e.g. "assets/music.mp3", to enable the music control.
+  musicSrc: "assets/music.mp3",, // Add a licensed audio file path, e.g. "assets/music.mp3", to enable the music control.
   galleryImages:[], // Add image paths here after uploading photos, e.g. ["assets/gallery/photo-1.jpg"].
   livestreamUrl:"", // Add the broadcast URL only when it is ready.
   events:[
