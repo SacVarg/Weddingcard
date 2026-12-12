@@ -1,124 +1,30 @@
-/* Edit event details, gallery photos and optional music here. All times use India Standard Time. */
+/* Invitation configuration: update event locations and optional media here. */
 const CONFIG={
-  timezone:"Asia/Kolkata",
-  musicSrc: "assets/music.mp3",, // Add a licensed audio file path, e.g. "assets/music.mp3", to enable the music control.
-  galleryImages:[], // Add image paths here after uploading photos, e.g. ["assets/gallery/photo-1.jpg"].
-  livestreamUrl:"", // Add the broadcast URL only when it is ready.
-  events:[
-    {id:"engagement",type:"ENGAGEMENT",title:"Engagement",day:"Monday",date:"28 December 2026",dateShort:"28",month:"DEC",time:"4:30 PM",start:"2026-12-28T16:30:00+05:30",end:"2026-12-28T17:30:00+05:30",venue:"Little Flower Church",place:"Kurumassery",map:"Little Flower Church, Kurumassery, Kerala, India"},
-    {id:"engagement-reception",type:"ENGAGEMENT RECEPTION",title:"Engagement Reception",day:"Monday",date:"28 December 2026",dateShort:"28",month:"DEC",time:"6:30 PM",start:"2026-12-28T18:30:00+05:30",end:"2026-12-28T21:30:00+05:30",venue:"Kurumassery Community Panchayath Hall",place:"Kurumassery",map:"Kurumassery Community Panchayath Hall, Kurumassery, Kerala, India"},
-    {id:"wedding",type:"HOLY MATRIMONY",title:"Wedding Ceremony",day:"Saturday",date:"02 January 2027",dateShort:"02",month:"JAN",time:"2:30 PM",start:"2027-01-02T14:30:00+05:30",end:"2027-01-02T16:00:00+05:30",venue:"Galeelakunnu St. Mary's Jacobite Syrian Church",place:"Ooramana",map:"Galeelakunnu St. Mary's Jacobite Syrian Church, Ooramana, Kerala, India",featured:true},
-    {id:"wedding-reception",type:"WEDDING RECEPTION",title:"Wedding Reception",day:"Saturday",date:"02 January 2027",dateShort:"02",month:"JAN",time:"6:30 PM",start:"2027-01-02T18:30:00+05:30",end:"2027-01-02T22:00:00+05:30",venue:"The ARC Convention Center",place:"Poothrika, Aikaranad South",map:"The ARC Convention Center, Poothrika, Aikaranad South, Kerala, India"}
-  ]
-};
-const $=(selector,root=document)=>root.querySelector(selector);
-const mapUrl=place=>"https://www.google.com/maps/search/?api=1&query="+encodeURIComponent(place);
-const make=(tag,className,text)=>{const el=document.createElement(tag);if(className)el.className=className;if(text!==undefined)el.textContent=text;return el;};
-function buildEvents(){
-  const list=$("#event-list");
-  CONFIG.events.forEach(event=>{
-    const card=make("article","event-card"+(event.featured?" featured":""));
-    card.append(make("span","event-type",event.type));
-    card.append(make("h3","",event.title));
-    card.append(make("p","event-date",event.day+" · "+event.date));
-    card.append(make("p","event-time",event.time+" · INDIA STANDARD TIME"));
-    card.append(make("p","event-place",event.venue+" · "+event.place));
-    const actions=make("div","event-actions");
-    const directions=make("a","small-link","Venue directions ↗");
-    directions.href=mapUrl(event.map);directions.target="_blank";directions.rel="noopener noreferrer";
-    actions.append(directions);card.append(actions);list.append(card);
-  });
-}
-function buildVenues(){
-  const list=$("#venue-list");
-  CONFIG.events.forEach(event=>{
-    const card=make("article","venue-card");
-    const details=make("div","venue-details");
-    details.append(make("span","venue-type",event.type));
-    details.append(make("h3","",event.venue));
-    details.append(make("p","",event.date+" · "+event.time+" IST"));
-    details.append(make("p","",event.place));
-    const link=make("a","small-link","Directions ↗");
-    link.href=mapUrl(event.map);link.target="_blank";link.rel="noopener noreferrer";
-    details.append(link);
-    const qrWrap=make("div","qr-wrap");
-    const qr=make("div","qr-code");qr.setAttribute("role","img");qr.setAttribute("aria-label","QR code for directions to "+event.venue);
-    qrWrap.append(qr,make("span","qr-caption","SCAN FOR DIRECTIONS"));
-    card.append(details,qrWrap);list.append(card);
-    if(window.QRCode){new QRCode(qr,{text:mapUrl(event.map),width:98,height:98,colorDark:"#10251a",colorLight:"#ffffff",correctLevel:QRCode.CorrectLevel.M});}
-    else{qr.textContent="QR unavailable";qr.setAttribute("role","note");}
-  });
-}
-function updateCountdown(){
-  const target=new Date("2027-01-02T14:30:00+05:30").getTime();
-  const remaining=Math.max(0,target-Date.now());
-  const values=[Math.floor(remaining/86400000),Math.floor(remaining%86400000/3600000),Math.floor(remaining%3600000/60000),Math.floor(remaining%60000/1000)];
-  ["days","hours","minutes","seconds"].forEach((id,index)=>{const node=$("#"+id);if(node)node.textContent=String(values[index]).padStart(2,"0");});
-}
-function escapeIcs(value){return String(value).replace(/\\/g,"\\\\").replace(/\r?\n/g,"\\n").replace(/,/g,"\\,").replace(/;/g,"\\;");}
-function toIcsDate(value){return new Date(value).toISOString().replace(/[-:]/g,"").replace(/\.\d{3}/,"");}
-function downloadCalendar(){
-  const now=toIcsDate(new Date().toISOString());
-  const events=CONFIG.events.map(event=>[
-    "BEGIN:VEVENT","UID:"+event.id+"-merin-gheevar-2027@sacvarg.github.io","DTSTAMP:"+now,
-    "DTSTART:"+toIcsDate(event.start),"DTEND:"+toIcsDate(event.end),
-    "SUMMARY:"+escapeIcs(event.title+" — Merin & Gheevar"),
-    "LOCATION:"+escapeIcs(event.venue+", "+event.place+", Kerala, India"),
-    "DESCRIPTION:"+escapeIcs("With love, Merin & Gheevar invite you to celebrate with their families."),
-    "END:VEVENT"
-  ].join("\r\n"));
-  const content=["BEGIN:VCALENDAR","VERSION:2.0","CALSCALE:GREGORIAN","PRODID:-//Merin and Gheevar//Wedding Invitation//EN","METHOD:PUBLISH",...events,"END:VCALENDAR"].join("\r\n");
-  const blob=new Blob([content],{type:"text/calendar;charset=utf-8"}),url=URL.createObjectURL(blob),anchor=make("a");
-  anchor.href=url;anchor.download="Merin-and-Gheevar-Celebrations.ics";document.body.append(anchor);anchor.click();anchor.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);
-}
-function setupGallery(){
-  const toggle=$("#gallery-toggle"),panel=$("#gallery-panel"),grid=$("#gallery-grid"),empty=$("#gallery-empty");
-  toggle.addEventListener("click",()=>{
-    const opening=panel.hidden;panel.hidden=!opening;toggle.setAttribute("aria-expanded",String(opening));
-    toggle.innerHTML=opening?'Close the photo gallery <span>−</span>':'Open the photo gallery <span>＋</span>';
-    if(opening)panel.scrollIntoView({behavior:window.matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth",block:"nearest"});
-  });
-  CONFIG.galleryImages.forEach((src,index)=>{
-    const img=make("img");img.src=src;img.alt="Merin and Gheevar — memory "+(index+1);img.loading="lazy";grid.append(img);
-  });
-  if(CONFIG.galleryImages.length)empty.hidden=true;
-}
-function setupMusic(){
-  if(!CONFIG.musicSrc)return;
-  const audio=make("audio");audio.src=CONFIG.musicSrc;audio.loop=true;audio.preload="none";document.body.append(audio);
-  const button=$("#music-toggle");button.hidden=false;
-  button.addEventListener("click",async()=>{
-    if(audio.paused){try{await audio.play();button.setAttribute("aria-pressed","true");button.querySelector("span").textContent="Pause";}catch(error){button.setAttribute("aria-pressed","false");}}
-    else{audio.pause();button.setAttribute("aria-pressed","false");button.querySelector("span").textContent="Music";}
-  });
-}
-function setupCurtain(){
-  const curtain=$("#curtain"),open=$("#open");
-  open.addEventListener("click",()=>{
-    curtain.classList.add("open");document.body.classList.add("invitation-open");
-    window.setTimeout(()=>{curtain.hidden=true;$("#home").setAttribute("tabindex","-1");$("#home").focus({preventScroll:true});},1250);
-  });
-}
-function setupAnimations(){
-  const reduced=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  if(reduced||!window.gsap)return;
-  if(window.ScrollTrigger)gsap.registerPlugin(ScrollTrigger);
-  gsap.from(".hero-kicker",{y:18,opacity:0,duration:1,delay:.2,ease:"power2.out"});
-  gsap.from(".hero h1 span",{y:45,opacity:0,duration:1.25,stagger:.18,delay:.35,ease:"power3.out"});
-  gsap.from(".hero-subtitle,.hero-date,.hero-location",{y:15,opacity:0,duration:.8,stagger:.12,delay:.8,ease:"power2.out"});
-  if(window.ScrollTrigger){
-    gsap.utils.toArray(".section .eyebrow,.section h2,.journey-inner h2,.journey-intro,.tradition-note,blockquote").forEach(el=>{
-      gsap.from(el,{y:28,opacity:0,duration:.85,ease:"power2.out",scrollTrigger:{trigger:el,start:"top 88%",once:true}});
-    });
-    gsap.utils.toArray(".family-card,.journey-steps article,.event-card,.venue-card").forEach((el,index)=>{
-      gsap.from(el,{y:32,opacity:0,duration:.8,delay:(index%4)*.07,ease:"power2.out",scrollTrigger:{trigger:el,start:"top 91%",once:true}});
-    });
-    gsap.to(".hero-frame",{rotation:12,scrollTrigger:{trigger:".hero",start:"top top",end:"bottom top",scrub:1}});
-  }
-}
-document.addEventListener("DOMContentLoaded",()=>{
-  setupCurtain();buildEvents();buildVenues();setupGallery();setupMusic();updateCountdown();
-  window.setInterval(updateCountdown,1000);
-  $("#calendar").addEventListener("click",downloadCalendar);
-  setupAnimations();
-});
+ timezone:"Asia/Kolkata",
+ musicSrc:"assets/music.mp3",
+ galleryImages:[],
+ LIVESTREAM_URL:"",
+ events:[
+ {id:"engagement",type:"ENGAGEMENT",title:"Engagement",day:"Monday",date:"28 December 2026",dateShort:"28",month:"DEC",time:"4:30 PM",start:"2026-12-28T16:30:00+05:30",end:"2026-12-28T17:30:00+05:30",venue:"Little Flower Syro-Malabar Church, Kurumassery",locality:"Kurumassery, Kerala, India",mapUrl:"https://maps.app.goo.gl/yHXmB7n9RECbpUzg7?g_st=ac",tone:"rose"},
+ {id:"engagement-reception",type:"ENGAGEMENT RECEPTION",title:"Engagement Reception",day:"Monday",date:"28 December 2026",dateShort:"28",month:"DEC",time:"6:30 PM",start:"2026-12-28T18:30:00+05:30",end:"2026-12-28T21:30:00+05:30",venue:"Kurumassery Community Panchayath Hall",locality:"Kurumassery, Kerala, India",mapUrl:"",tone:"saffron"},
+ {id:"wedding",type:"WEDDING CEREMONY",title:"Wedding Ceremony",day:"Saturday",date:"02 January 2027",dateShort:"02",month:"JAN",time:"2:30 PM",start:"2027-01-02T14:30:00+05:30",end:"2027-01-02T16:00:00+05:30",venue:"Galeelakunnu St. Mary's Jacobite Syrian Church",locality:"Ooramana, Kerala, India",mapUrl:"",tone:"royal",featured:true},
+ {id:"wedding-reception",type:"WEDDING RECEPTION",title:"Wedding Reception",day:"Saturday",date:"02 January 2027",dateShort:"02",month:"JAN",time:"6:30 PM",start:"2027-01-02T18:30:00+05:30",end:"2027-01-02T22:00:00+05:30",venue:"The ARC Convention Center",locality:"Poothrika, Aikaranad South, Kerala, India",mapUrl:"",tone:"teal"}
+ ]};
+const $=(s,r=document)=>r.querySelector(s);
+const make=(tag,cls,txt)=>{const n=document.createElement(tag);if(cls)n.className=cls;if(txt!==undefined)n.textContent=txt;return n};
+const eventMap=e=>e.mapUrl||"https://www.google.com/maps/search/?api=1&query="+encodeURIComponent(e.venue+" "+e.locality);
+function buildEvents(){const root=$("#event-list");CONFIG.events.forEach(e=>{const c=make("article","event-card"+(e.featured?" featured":""));c.dataset.tone=e.tone;c.dataset.date=e.dateShort;c.style.setProperty("--event",({rose:"var(--rose)",saffron:"var(--saffron)",royal:"var(--gold)",teal:"var(--teal)"})[e.tone]);c.style.setProperty("--event2",e.tone==="royal"?"var(--violet)":"var(--coral)");c.append(make("span","event-type",e.type),make("h3","",e.title),make("p","event-date",e.day+" · "+e.date),make("p","event-time",e.time+" · INDIA STANDARD TIME"),make("p","event-place",e.venue+" · "+e.locality));const actions=make("div","event-actions");const a=make("a","small-link","Open in Maps ↗");a.href=eventMap(e);a.target="_blank";a.rel="noopener noreferrer";actions.append(a);c.append(actions);root.append(c)})}
+function buildVenues(){const root=$("#venue-list");CONFIG.events.forEach(e=>{const c=make("article","venue-card"),d=make("div","venue-details");d.append(make("span","venue-type",e.type),make("h3","",e.venue),make("p","",e.date+" · "+e.time+" IST"),make("p","",e.locality));const a=make("a","small-link","Open in Maps ↗");a.href=eventMap(e);a.target="_blank";a.rel="noopener noreferrer";d.append(a);const wrap=make("div","qr-wrap"),qr=make("div","qr-code");qr.setAttribute("role","img");qr.setAttribute("aria-label","QR code for "+e.venue);wrap.append(qr,make("span","qr-caption","SCAN FOR DIRECTIONS"));c.append(d,wrap);root.append(c);if(window.QRCode)new QRCode(qr,{text:eventMap(e),width:112,height:112,colorDark:"#0E0624",colorLight:"#FFF6E0",correctLevel:QRCode.CorrectLevel.H});else qr.textContent="QR unavailable"})}
+function updateCountdown(){const target=new Date("2027-01-02T14:30:00+05:30").getTime(),left=Math.max(0,target-Date.now()),v=[Math.floor(left/86400000),Math.floor(left%86400000/3600000),Math.floor(left%3600000/60000),Math.floor(left%60000/1000)];["days","hours","minutes","seconds"].forEach((id,i)=>{const n=$("#"+id);if(n)n.textContent=String(v[i]).padStart(2,"0")})}
+function icsEscape(s){return String(s).replace(/\\/g,"\\\\").replace(/\r?\n/g,"\\n").replace(/,/g,"\\,").replace(/;/g,"\\;")}
+function icsDate(s){return new Date(s).toISOString().replace(/[-:]/g,"").replace(/\.\d{3}/,"")}
+function downloadCalendar(){const stamp=icsDate(new Date().toISOString()),items=CONFIG.events.map(e=>["BEGIN:VEVENT","UID:"+e.id+"-merin-gheevar-2027@sacvarg.github.io","DTSTAMP:"+stamp,"DTSTART:"+icsDate(e.start),"DTEND:"+icsDate(e.end),"SUMMARY:"+icsEscape(e.title+" — Merin & Gheevar"),"LOCATION:"+icsEscape(e.venue+", "+e.locality),"URL:"+eventMap(e),"DESCRIPTION:"+icsEscape("With love, Merin & Gheevar invite you to celebrate with their families."),"END:VEVENT"].join("\r\n"));const blob=new Blob([["BEGIN:VCALENDAR","VERSION:2.0","CALSCALE:GREGORIAN","PRODID:-//Merin and Gheevar//Wedding Invitation//EN",...items,"END:VCALENDAR"].join("\r\n")],{type:"text/calendar;charset=utf-8"}),url=URL.createObjectURL(blob),a=make("a");a.href=url;a.download="Merin-and-Gheevar-Celebrations.ics";document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1200)}
+function setupGallery(){const b=$("#gallery-toggle"),p=$("#gallery-panel"),g=$("#gallery-grid");b.addEventListener("click",()=>{p.hidden=!p.hidden;b.setAttribute("aria-expanded",String(!p.hidden));b.textContent=p.hidden?"Open the photo gallery ＋":"Close the photo gallery −"});CONFIG.galleryImages.forEach((src,i)=>{const im=make("img");im.src=src;im.alt="Merin and Gheevar memory "+(i+1);im.loading="lazy";g.append(im)});if(CONFIG.galleryImages.length)$("#gallery-empty").hidden=true}
+function setupMusic(){const src=CONFIG.musicSrc;if(!src)return;const audio=make("audio");audio.src=src;audio.loop=true;audio.preload="none";audio.addEventListener("error",()=>{$("#music-toggle").hidden=true;audio.remove()},{once:true});document.body.append(audio);const b=$("#music-toggle");b.hidden=false;b.addEventListener("click",async()=>{if(audio.paused){try{await audio.play();b.setAttribute("aria-pressed","true");b.querySelector("span").textContent="Pause"}catch(e){b.setAttribute("aria-pressed","false")}}else{audio.pause();b.setAttribute("aria-pressed","false");b.querySelector("span").textContent="Music"}})}
+function setupLive(){const b=$("#watch-live");if(CONFIG.LIVESTREAM_URL){b.href=CONFIG.LIVESTREAM_URL;b.target="_blank";b.rel="noopener noreferrer";b.removeAttribute("aria-disabled");b.textContent="Watch Live ↗"}}
+function setupCurtain(){const c=$("#curtain"),b=$("#open");b.addEventListener("click",()=>{c.classList.add("open");document.body.classList.add("invitation-open");burst(innerWidth/2,innerHeight/2);setTimeout(()=>{c.hidden=true;$("#home").focus({preventScroll:true})},950)})}
+let gl=null,program=null,raf=0,visible=true,low=matchMedia("(max-width:600px)").matches||navigator.hardwareConcurrency<4;
+function setupAurora(){if(matchMedia("(prefers-reduced-motion: reduce)").matches)return;const canvas=$("#aurora");try{gl=canvas.getContext("webgl",{alpha:true,antialias:false,powerPreference:"low-power"});if(!gl)return;const vs="attribute vec2 p;void main(){gl_Position=vec4(p,0.,1.);}";const fs="precision mediump float;uniform vec2 r;uniform float t;uniform vec2 m;uniform float s;void main(){vec2 uv=gl_FragCoord.xy/r;vec2 q=uv-.5;float w=sin(q.x*4.+t*.22+s*.0005)+cos(q.y*5.-t*.18)+sin((q.x+q.y)*4.+t*.13);float d=length(q);vec3 a=vec3(.055,.008,.16),b=vec3(.52,.04,.25),c=vec3(.03,.45,.43),v=vec3(.3,.12,.62);float f=smoothstep(-1.8,1.8,w+d);vec3 col=mix(a,b,smoothstep(.1,1.,w));col=mix(col,c,smoothstep(.2,1.6,sin(q.y*5.+t*.2)));col=mix(col,v,smoothstep(.4,1.7,cos(q.x*5.-t*.14)));float glow=exp(-length(uv-m)*4.);col+=vec3(.12,.06,.2)*glow;gl_FragColor=vec4(col*(.65+.35*f),.85);}";const shader=(type,src)=>{const sh=gl.createShader(type);gl.shaderSource(sh,src);gl.compileShader(sh);if(!gl.getShaderParameter(sh,gl.COMPILE_STATUS))throw Error(gl.getShaderInfoLog(sh));return sh};program=gl.createProgram();gl.attachShader(program,shader(gl.VERTEX_SHADER,vs));gl.attachShader(program,shader(gl.FRAGMENT_SHADER,fs));gl.linkProgram(program);if(!gl.getProgramParameter(program,gl.LINK_STATUS))throw Error("shader link");gl.useProgram(program);const buf=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,buf);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,1,-1,-1,1,-1,1,1,-1,1,1]),gl.STATIC_DRAW);const loc=gl.getAttribLocation(program,"p");gl.enableVertexAttribArray(loc);gl.vertexAttribPointer(loc,2,gl.FLOAT,false,0,0);const resize=()=>{const d=Math.min(devicePixelRatio||1,1.5);canvas.width=Math.round(innerWidth*d);canvas.height=Math.round(innerHeight*d);gl.viewport(0,0,canvas.width,canvas.height);gl.uniform2f(gl.getUniformLocation(program,"r"),canvas.width,canvas.height)};resize();addEventListener("resize",resize);let mx=.5,my=.5,scroll=0;addEventListener("pointermove",e=>{mx=e.clientX/innerWidth;my=1-e.clientY/innerHeight},{passive:true});addEventListener("scroll",()=>{scroll=scrollY},{passive:true});const frame=now=>{if(!visible)return;gl.uniform1f(gl.getUniformLocation(program,"t"),now*.001);gl.uniform2f(gl.getUniformLocation(program,"m"),mx,my);gl.uniform1f(gl.getUniformLocation(program,"s"),scroll);gl.drawArrays(gl.TRIANGLES,0,6);raf=requestAnimationFrame(frame)};raf=requestAnimationFrame(frame);document.addEventListener("visibilitychange",()=>{visible=!document.hidden;if(visible)raf=requestAnimationFrame(frame);else cancelAnimationFrame(raf)})}catch(e){canvas.style.display="none";console.warn("Aurora fallback",e)}}
+function burst(x,y){if(matchMedia("(prefers-reduced-motion: reduce)").matches)return;const count=low?28:90;for(let i=0;i<count;i++){const p=make("i","burst-petal");p.style.left=x+"px";p.style.top=y+"px";p.style.setProperty("--dx",(Math.random()-.5)*innerWidth*.9+"px");p.style.setProperty("--dy",(Math.random()-.65)*innerHeight+"px");p.style.setProperty("--rot",Math.random()*720+"deg");p.style.setProperty("--h",["var(--rose)","var(--gold)","var(--teal)","var(--violet)"][i%4]);document.body.append(p);setTimeout(()=>p.remove(),1600)}}
+function setupMotion(){const reduced=matchMedia("(prefers-reduced-motion: reduce)").matches;if(reduced)return;const progress=$(".progress"),cursor=$(".cursor-glow");let ticking=false;addEventListener("scroll",()=>{if(!ticking){requestAnimationFrame(()=>{progress.style.width=(scrollY/(document.documentElement.scrollHeight-innerHeight)*100)+"%";ticking=false});ticking=true}},{passive:true});addEventListener("pointermove",e=>{cursor.style.left=e.clientX+"px";cursor.style.top=e.clientY+"px"},{passive:true});const sections=["blessing","events","venues","live"].map(id=>$("#"+id)),links=[...document.querySelectorAll(".site-header nav a")];if("IntersectionObserver"in window){const io=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){links.forEach(a=>a.classList.toggle("active",a.hash==="#"+e.target.id))}}),{threshold:.35});sections.forEach(s=>io.observe(s))}document.querySelectorAll(".event-card,.family-card,.venue-card").forEach(el=>{el.addEventListener("pointermove",e=>{const r=el.getBoundingClientRect();el.style.transform="perspective(900px) rotateX("+((e.clientY-r.top)/r.height-.5)*-4+"deg) rotateY("+((e.clientX-r.left)/r.width-.5)*4+"deg) translateY(-3px)"},{passive:true});el.addEventListener("pointerleave",()=>el.style.transform="")})}
+document.addEventListener("DOMContentLoaded",()=>{buildEvents();buildVenues();setupCurtain();setupGallery();setupMusic();setupLive();setupAurora();setupMotion();updateCountdown();setInterval(updateCountdown,1000);$("#calendar").addEventListener("click",downloadCalendar);});
