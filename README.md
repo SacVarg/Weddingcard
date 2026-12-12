@@ -1,37 +1,33 @@
 # Merin & Gheevar — Wedding Invitation
 
-A static, mobile-first wedding invitation for GitHub Pages. No build tools or server-side runtime are required.
-
-**Live URL:** https://sacvarg.github.io/Weddingcard/
+A static, mobile-first invitation for GitHub Pages. Existing event and family content is retained, with the visual system updated to the Kerala Jewel Festival direction.
 
 ## Files
-- `index.html` — semantic page structure, accessibility, SEO and social metadata.
-- `style.css` — responsive midnight-green, antique-gold and Kasavu-inspired visual system.
-- `script.js` — event data, countdown, calendar export, venue QR codes, optional music/gallery configuration and animation setup.
-- `assets/vendor/gsap.min.js` and `ScrollTrigger.min.js` — local GSAP animation libraries.
-- `assets/vendor/qrcode.min.js` — local QRCode.js library.
-- `assets/og.svg` — social-sharing artwork.
-- `.nojekyll` — tells GitHub Pages not to run Jekyll processing.
+- `index.html` — semantic invitation, sections, accessibility and social metadata.
+- `style.css` — jewel-toned visual system, responsive glass cards and motion styling.
+- `script.js` — CONFIG, map fallback, venue QR codes, countdown, calendar export, optional media and WebGL aurora.
+- `assets/vendor/qrcode.min.js` — locally hosted QRCode.js.
+- `assets/og.svg` — social preview artwork.
+- `.nojekyll` — disables Jekyll processing.
 
-All local references are relative, so the project works at the GitHub Pages project path.
+## GitHub Pages
+The intended deployment is **Deploy from a branch → main → /(root)**. Check Settings → Pages to confirm the repository's current Pages source; this repository connection does not expose a verified Pages configuration state.
 
-## GitHub Pages deployment
-In repository **Settings → Pages**, select **Deploy from a branch**, choose branch `main` and folder `/(root)`, then save. GitHub Pages may take a few minutes to publish after the first setup.
-
-## Edit the invitation
+## How to edit
 Open `script.js` and edit the `CONFIG` object:
-- `events`: dates, times, venue names, map search locations and calendar event durations.
-- `galleryImages`: add paths to uploaded photographs, such as `assets/gallery/photo-1.jpg`.
-- `musicSrc`: add a licensed local audio file path, such as `assets/music.mp3`. The music control appears only when a source is configured.
-- `livestreamUrl`: reserved for a broadcast link once one is actually available. The page intentionally shows a coming-soon placeholder until then.
+- `events`: each event includes title, date, time, start/end (with +05:30 IST), venue, locality, tone and `mapUrl`.
+- `mapUrl`: use the supplied Google Maps URL. If it is an empty string, the site builds a Google Maps search URL from the venue and locality. Event buttons, venue buttons, QR codes and calendar locations use this resolved destination.
+- `LIVESTREAM_URL`: paste the livestream URL when available. When empty, the page shows “Link coming soon”.
+- `musicSrc`: defaults to `assets/music.mp3`; upload that file to enable the music toggle. The control hides if the file is missing or cannot load. Audio never autoplays.
+- `galleryImages`: add uploaded image paths, e.g. `["assets/gallery/photo-1.jpg"]`. The gallery remains collapsed by default.
 
-Times are written with the India Standard Time offset (+05:30). The calendar button downloads all four celebrations as an `.ics` file. Venue QR codes point to Google Maps search directions for each venue.
+All event times are India Standard Time (+05:30). The calendar downloads all four events.
 
-## Motion and accessibility
-GSAP and ScrollTrigger are loaded from local files. Scroll-triggered reveals and the hero entrance automatically respect `prefers-reduced-motion`. The invitation includes a skip link, labelled navigation, focus styles, descriptive QR labels, and semantic sections.
+## Motion, performance and accessibility
+The aurora uses a lightweight custom WebGL shader, with a CSS fallback if WebGL is unavailable. Device pixel ratio is capped at 1.5; the animation pauses when the tab is hidden and respects reduced-motion preferences. The QR library is local. Semantic landmarks, skip navigation, focus styles and responsive layouts are included.
 
-## Before sharing with guests
-1. Confirm the four event dates, times, venue spellings and map destinations.
-2. Add approved photographs and licensed music if desired.
-3. Add the livestream URL only when it is ready.
-4. Open the deployed site on a phone and desktop and scan each venue QR code with a second device.
+## Before sharing
+1. Confirm all event details and map destinations.
+2. Upload optional licensed `assets/music.mp3` and approved gallery photographs.
+3. Add `LIVESTREAM_URL` when ready.
+4. Confirm GitHub Pages is publishing from `main` at the repository root and test all QR codes on a phone.
