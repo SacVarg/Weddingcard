@@ -13,3 +13,6 @@
 @keyframes loader-breathe{50%{opacity:.45;transform:scale(.94)}}
 
 #stage.stage-tall{top:auto;bottom:0;transform:translateX(-50%) scale(var(--stage-scale,.4));transform-origin:bottom center}
+
+/* A feathered parchment wash keeps room copy clear without card edges or shadows. */
+.room-world:before{content:"";position:absolute;left:120px;top:440px;width:840px;height:1040px;z-index:0;pointer-events:none;background:radial-gradient(ellipse at center,rgba(244,239,228,.96) 0%,rgba(244,239,228,.90) 62%,rgba(244,239,228,.54) 82%,rgba(244,239,228,0) 100%)}
