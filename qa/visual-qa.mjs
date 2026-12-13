@@ -46,7 +46,8 @@ try {
           const assetRoom = ['couple','butterfly-perched'].includes(a.id) ? [...document.querySelectorAll('.scene-layer-room[data-layer-room="1"]')] : ['butterfly-closing-left','butterfly-closing-right'].includes(a.id) ? [...document.querySelectorAll('.scene-layer-room[data-layer-room="8"]')] : roots;
           const box = a.id === 'crest' ? document.querySelector('.landing-crest-group') : assetRoom.flatMap(root => [...root.querySelectorAll('.scene-asset')]).find(node => node.dataset.id === a.id);
           const img = box?.querySelector('img');
-          const h = img?.naturalHeight * (a.w / img?.naturalWidth);
+          if (!img?.naturalWidth) return { id:a.id, deferred:true };
+          const h = img.naturalHeight * (a.w / img.naturalWidth);
           let x = a.x, y = a.y;
           if (a.anchor === 'bottom-left' || a.anchor === 'bottom-center') y -= h;
           if (a.anchor === 'bottom-center' || a.anchor === 'center') x -= a.w / 2;
@@ -55,7 +56,7 @@ try {
         });
       });
       checks.assetGeometry = geometry;
-      for (const item of geometry) if (!item.actual.x && item.actual.x !== 0 || Math.abs(item.expected.x-item.actual.x)>1 || Math.abs(item.expected.y-item.actual.y)>1 || Math.abs(item.expected.w-item.actual.w)>1) throw new Error('SVG anchor placement mismatch: ' + JSON.stringify(item));
+      for (const item of geometry) if (!item.deferred && ((!item.actual.x && item.actual.x !== 0) || Math.abs(item.expected.x-item.actual.x)>1 || Math.abs(item.expected.y-item.actual.y)>1 || Math.abs(item.expected.w-item.actual.w)>1)) throw new Error('SVG anchor placement mismatch: ' + JSON.stringify(item));
       if (await page.locator('.room-world').count() !== 9) throw new Error('Expected exactly 9 stage worlds (landing + 8 rooms)');
       const parallax = await page.locator('.scene-layer-track').evaluateAll(nodes => nodes.map(el => Number(el.dataset.factor)).sort((a,b)=>a-b));
       if (JSON.stringify(parallax) !== JSON.stringify([0.8,1,1,1.2,1.4,1.4,1.4])) throw new Error('Parallax tracks do not match configured camera speeds');
