@@ -7,7 +7,7 @@ const reduced=matchMedia("(prefers-reduced-motion: reduce)").matches;
 const low=(navigator.hardwareConcurrency||4)<4||innerWidth<390;
 const $=(s,r=document)=>r.querySelector(s);
 const asset=name=>"assets/scene/"+name;
-let stage,canvas,ctx,raf=0,started=false,done=false,particles=[],lastFrame=0;
+let stage,canvas,ctx,raf=0,started=false,done=false,particles=[],introStartedAt=0;
 function preload(){return Promise.all(ASSETS.map(src=>new Promise(resolve=>{const im=new Image();im.onload=resolve;im.onerror=resolve;im.src=asset(src)})))}
 function makeStage(){
  stage=document.createElement("div");stage.className="garden-intro";stage.setAttribute("aria-label","Royal garden wedding invitation opening");
@@ -15,7 +15,7 @@ function makeStage(){
  document.body.append(stage);canvas=$(".garden-butterflies",stage);ctx=canvas.getContext("2d",{alpha:true});
 }
 function fitCanvas(){if(!canvas||!ctx)return;const r=canvas.getBoundingClientRect(),d=Math.min(devicePixelRatio||1,1.5);canvas.width=Math.round(r.width*d);canvas.height=Math.round(r.height*d);ctx.setTransform(d,0,0,d,0,0)}
-function initParticles(){const count=low?72:120;particles=Array.from({length:count},(_,i)=>({x:-.08-Math.random()*.25,y:.72+Math.random()*.35,size:1.1+Math.random()*2.3,phase:Math.random()*Math.PI*2,speed:.08+Math.random()*.15,heart:false,seed:i/count}))}
+function initParticles(){const count=low?72:180;particles=Array.from({length:count},(_,i)=>({x:-.08-Math.random()*.25,y:.72+Math.random()*.35,size:1.1+Math.random()*2.3,phase:Math.random()*Math.PI*2,speed:.08+Math.random()*.15,heart:false,seed:i/count}))}
 function heartPoint(t){return{x:16*Math.pow(Math.sin(t),3),y:13*Math.cos(t)-5*Math.cos(2*t)-2*Math.cos(3*t)-Math.cos(4*t)}}
 function drawButterflies(progress,heart){
  if(!ctx||!canvas)return;const w=canvas.clientWidth,h=canvas.clientHeight;ctx.clearRect(0,0,w,h);const now=performance.now()*.001;
@@ -30,20 +30,20 @@ function drawButterflies(progress,heart){
   ctx.beginPath();ctx.ellipse(-p.size*.75,0,p.size*.8,p.size*.42,-.45,0,Math.PI*2);ctx.ellipse(p.size*.75,0,p.size*.8,p.size*.42,.45,0,Math.PI*2);ctx.fill();ctx.restore();
  });
 }
-function startCanvas(){fitCanvas();initParticles();let t0=performance.now();const frame=now=>{if(done||document.hidden)return;const p=Math.min(1,Math.max(0,(now-t0-8000)/5000));const heart=now-t0>13000&&now-t0<16000;drawButterflies(p,heart);raf=requestAnimationFrame(frame)};raf=requestAnimationFrame(frame)}
+function startCanvas(){fitCanvas();if(!particles.length)initParticles();const frame=now=>{if(done||document.hidden)return;const elapsed=now-introStartedAt;const p=Math.min(1,Math.max(0,(elapsed-8500)/4500));const heart=elapsed>=13000&&elapsed<16000;drawButterflies(p,heart);raf=requestAnimationFrame(frame)};raf=requestAnimationFrame(frame)}
 function animate(el,keyframes,duration,delay=0,easing="cubic-bezier(.22,1,.36,1)"){if(!el||reduced)return;el.animate(keyframes,{duration,delay,easing,fill:"both"})}
 function show(el){if(el)el.classList.add("is-visible")}
 function finish(){if(done)return;done=true;cancelAnimationFrame(raf);stage.classList.add("garden-exit");document.body.classList.remove("garden-intro-active");setTimeout(()=>{stage.remove();revealContent()},900)}
 function revealContent(){const sections=[...document.querySelectorAll("main>section")];if(reduced){sections.forEach(s=>s.classList.add("garden-content-in"));return}sections.forEach((s,i)=>{s.classList.add("garden-content-in");s.style.setProperty("--garden-delay",(i*120)+"ms")})}
 function runTimeline(){
- if(started)return;started=true;document.body.classList.add("garden-intro-active");stage.classList.add("garden-running");
+ if(started)return;started=true;introStartedAt=performance.now();document.body.classList.add("garden-intro-active");stage.classList.add("garden-running");
  if(reduced){stage.classList.add("garden-reduced");setTimeout(finish,2100);return}
  const one=$(".garden-one",stage),two=$(".garden-two",stage);
  setTimeout(()=>show($(".garden-crest",one)),INTRO_TIMING.paper*1000);
- setTimeout(()=>{$(".garden-crest",one)?.classList.add("crest-bloom");one.classList.add("flowers-bloom")},1700);
+ setTimeout(()=>{$(".garden-crest",one)?.classList.add("crest-bloom")},1700);
  setTimeout(()=>one.classList.add("letter-reveal"),3000);
  setTimeout(()=>one.classList.add("garden-pullback"),4500);
- setTimeout(()=>one.classList.add("garden-rise"),6000);
+ setTimeout(()=>{one.classList.add("flowers-bloom");one.classList.add("garden-rise")},6500);
  setTimeout(()=>one.classList.add("garden-ambient"),8000);
  setTimeout(()=>{startCanvas();one.classList.add("swarm-active")},8500);
  setTimeout(()=>one.classList.add("heart-settle"),13000);
