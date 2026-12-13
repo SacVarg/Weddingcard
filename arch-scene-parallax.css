@@ -12,4 +12,4 @@
 #scene-loader.is-ready{opacity:0;visibility:hidden;pointer-events:none;transition:opacity .35s ease,visibility .35s ease}
 @keyframes loader-breathe{50%{opacity:.45;transform:scale(.94)}}
 
-#stage.stage-tall{top:auto;bottom:0;transform:translateX(-50%) scale(var(--stage-scale,.4))}
+#stage.stage-tall{top:auto;bottom:0;transform:translateX(-50%) scale(var(--stage-scale,.4));transform-origin:bottom center}
