@@ -115,7 +115,7 @@ try {
       // Countdown and calendar file.
       await page.goto(base + '#countdown', { waitUntil: 'domcontentloaded' });
       const digits = await page.locator('#days,#hours,#minutes,#seconds').allTextContents();
-      if (digits.length !== 4 || digits.some(x => !/^\\d+$/.test(x))) throw new Error('Countdown did not render four numeric units');
+      if (digits.length !== 4 || digits.some(x => !/^[0-9]+$/.test(x))) throw new Error('Countdown did not render four numeric units');
       const downloadPromise = page.waitForEvent('download');
       await page.getByRole('button', { name: /Add to Calendar/ }).click();
       const download = await downloadPromise;
