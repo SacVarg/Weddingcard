@@ -10,8 +10,8 @@ A single continuous, fixed-stage invitation. The landing crest opens into one il
 - `arch-scene.js` — builds the landing, nine scene panels (intro tableau + eight rooms), preloads the SVGs behind a loader, drives the configurable intro timeline and four parallax camera tracks, pauses ambient loops outside the active and adjacent rooms, and handles countdown, event/venue carousels, QR codes, calendar download, gallery overlay, hash navigation and gestures.
 - `arch-scene.css` — fixed-stage layout, parchment palette, arch-safe typography and responsive styling.
 - `arch-scene-motion.css`, `arch-scene-details.css`, `arch-scene-entrance.css`, `arch-scene-reduced.css`, `arch-scene-responsive.css`, `arch-scene-transitions.css`, `arch-scene-variations.css`, `arch-scene-viewport.css`, `arch-scene-navigation.css`, `arch-scene-parallax.css` — intro choreography, peacock/couple entrance, staggered reveals, foil shine, scaled-layout tuning, room transitions and reduced-motion crossfades.
-- `arch-scene-motion.css`, `arch-scene-details.css` — intro and ambient animation.
-- `arch-scene-fixes.js`, `arch-scene-input.js`, `arch-scene-debug.js` — intrinsic SVG anchoring, safe-area scroll handling, keyboard/touch input and active-scene debug bounds.\n- `.github/workflows/visual-qa.yml`, `qa/visual-qa.mjs` — Playwright screenshots and browser interaction checks at the four requested viewport sizes.
+- `arch-scene-fixes.js`, `arch-scene-input.js`, `arch-scene-debug.js` — intrinsic SVG anchoring, safe-area scroll handling, keyboard/touch input and active-scene debug bounds.
+- `.github/workflows/visual-qa.yml`, `qa/visual-qa.mjs` — Playwright screenshots and browser interaction checks at the four requested viewport sizes.
 - `assets/vendor/qrcode.min.js` — local QRCode.js library.
 - `assets/music.mp3` — optional wedding music, started only by the guest's opening gesture.
 - `assets/og.svg` — social preview image.
@@ -34,7 +34,8 @@ The design stage is 1080 × 1920. All listed x/y/w values are design units. SVG 
 | `assets/music.mp3` | MP3 | 5,419,858 bytes |
 | `assets/og.svg` | SVG | width 1200, height 630, viewBox `0 0 1200 630` |
 | `assets/scene/arch.svg` | SVG | 941 × 1672; viewBox `0 0 941 1672` |
-| `assets/scene/balustrade.svg` | SVG | 2172 × 501; viewBox `0 0 2172 501` |\n| `assets/scene/butterfly.svg` | SVG | 128 × 128; viewBox `0 0 128 128` |
+| `assets/scene/balustrade.svg` | SVG | 2172 × 501; viewBox `0 0 2172 501` |
+| `assets/scene/butterfly.svg` | SVG | 128 × 128; viewBox `0 0 128 128` |
 | `assets/scene/bushes.svg` | SVG | 1945 × 761; viewBox `0 0 1945 761` |
 | `assets/scene/cactus-banana.svg` | SVG | 1084 × 1292; viewBox `0 0 1084 1292` |
 | `assets/scene/couple.svg` | SVG | 964 × 1413; viewBox `0 0 964 1413` |
@@ -71,7 +72,8 @@ The design stage is 1080 × 1920. All listed x/y/w values are design units. SVG 
 | foliage-right.svg | 760 | 1030 | 500 | top-left | 11 |
 | lotus-leaves.svg | 700 | 1620 | 490 | top-left | 10 |
 | peacock.svg | 25 | 1500 | 420 | bottom-left | 12 |
-| couple.svg | 540 | 1650 | 320 | bottom-center | 13 |\n| butterfly.svg | 175 | 1140 | 70 | center | 14 |
+| couple.svg | 540 | 1650 | 320 | bottom-center | 13 |
+| butterfly.svg | 175 | 1140 | 70 | center | 14 |
 | crest.svg | 80 | 155 | 920 | top-left | 20 |
 
 The content safe area is x=150, y=470, width=780, height=970. The crest is placed separately in the landing group, with live M & G text in its shield. `?debug=1` draws the 1080 × 1920 grid, safe area, and intrinsic SVG bounds/name labels.
