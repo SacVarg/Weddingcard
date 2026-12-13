@@ -3,9 +3,9 @@
 .scene-asset[data-id="couple"]{transform:translateX(115%);transition:transform 3400ms cubic-bezier(.22,1,.36,1)}
 #stage.is-opening .scene-asset[data-id="couple"]{transform:translateX(115%)}
 #stage.is-open .scene-asset[data-id="couple"]{transform:translateX(0)}
-#stage.is-opening .scene-asset[data-id="fern"]{animation:fern 4s ease-in-out infinite alternate}
-#stage.is-opening .scene-asset[data-id="foliage-left"],#stage.is-opening .scene-asset[data-id="foliage-right"]{animation:leaves 6s ease-in-out infinite alternate}
-#stage.is-opening .scene-asset[data-id="lotus"]{animation:lotus 5s ease-in-out infinite alternate}
+#stage.is-opening .scene-asset[data-id="fern"]{animation:fern 4s ease-in-out 4.2s infinite alternate}
+#stage.is-opening .scene-asset[data-id="foliage-left"],#stage.is-opening .scene-asset[data-id="foliage-right"]{animation:leaves 6s ease-in-out 4.2s infinite alternate}
+#stage.is-opening .scene-asset[data-id="lotus"]{animation:lotus 5s ease-in-out 4.2s infinite alternate}
 #stage.is-opening .scene-asset[data-id="peacock"]{animation:peacock 3.5s ease-in-out infinite}
 .room-world:nth-child(even) .scene-asset[data-id="balustrade"]{filter:sepia(.18) saturate(1.18)}
 .room-world:nth-child(even) .scene-asset[data-id="lotus"]{opacity:.42}
