@@ -195,7 +195,7 @@ try {
       await page.locator('#skip-intro').click();
       await page.waitForTimeout(2600);
       if (await page.locator('[data-room="hero"][aria-hidden="false"]').count() !== 1) throw new Error('Skip intro did not jump into R1');
-      const skipState = await page.locator('#stage').evaluate(el => ({ zoom:el.classList.contains('scene-zoom'), coupleWalking:!!el.querySelector('[data-id="couple"].walk-in'), canvasOpacity:getComputedStyle(document.querySelector('#butterflies')).opacity }));
+      const skipState = await page.locator('#stage').evaluate(el => ({ zoom:!!el.querySelector('.room-world.scene-zoom'), coupleWalking:!!el.querySelector('[data-id="couple"].walk-in'), canvasOpacity:getComputedStyle(document.querySelector('#butterflies')).opacity }));
       if (skipState.zoom || skipState.coupleWalking || skipState.canvasOpacity !== '0') throw new Error('Skip intro left delayed intro animations running');
       checks.interactions.skipIntro = { status:'passed', state:skipState };
     } catch (error) {
