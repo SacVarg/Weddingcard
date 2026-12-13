@@ -91,3 +91,7 @@ The content safe area is x=150, y=470, width=780, height=970. The crest is place
 ## Verification status
 
 The repository files and SVG intrinsic dimensions were audited. JavaScript syntax parsing passed for the runtime scripts; all local asset/CSS/JS references in `index.html` resolve, and the former layout files are absent from the branch. A Playwright workflow captures the landing and all eight rooms at 360×740, 390×844, 430×932 and 1440×900, measures SVG anchor positions, checks QR/calendar/gallery interactions, hash refresh, browser history, keyboard navigation and Skip intro, and uploads screenshots plus a JSON report as a GitHub Actions artifact. The latest browser run is pending; its result and any visual issues will be recorded here.
+
+### Motion fidelity notes
+
+The supplied couple illustration is a single composite SVG. Its entrance uses a decelerating step-like bob and glide, not independently articulated leg animation; a true walk cycle requires a new layered bride/groom illustration. The rendering is structured for compositing and pauses off-screen loops, but 60fps has not been benchmarked on a physical mid-range Android device.
