@@ -14,3 +14,8 @@
 .garden-one.garden-rise .garden-crest{opacity:0}
 .garden-one.garden-rise .garden-hashtag{opacity:0}
 .curtain .gate-glass{color:#3F5E3A}
+
+.garden-one:before,.garden-one:after{content:"";position:absolute;z-index:6;top:20%;width:24%;height:19%;opacity:0;pointer-events:none;background:radial-gradient(circle at 50% 50%,#F3E3A6 0 8%,#D98A8F 9% 24%,transparent 25%),radial-gradient(circle at 28% 68%,#EBC9AE 0 10%,#D98A8F 11% 25%,transparent 26%),radial-gradient(circle at 75% 68%,#F3E3A6 0 9%,#EBC9AE 10% 24%,transparent 25%);filter:drop-shadow(0 4px 6px #7b654522);transform:scale(.8) rotate(-5deg);transition:opacity 1s,transform 1.2s cubic-bezier(.22,1,.36,1)}
+.garden-one:before{left:13%}.garden-one:after{right:13%;transform:scale(.8) rotate(5deg)}
+.garden-one.crest-florals:before,.garden-one.crest-florals:after{opacity:.92;transform:scale(1) rotate(0)}
+.sparkle,.burst-petal{display:none!important}
