@@ -42,7 +42,7 @@ try {
       const geometry = await page.evaluate(() => {
         const roots = [...document.querySelectorAll('.scene-layer-room[data-layer-room="0"]')];
         return window.SCENE_CONFIG.assets.map(a => {
-          const box = roots.flatMap(root => [...root.querySelectorAll('.scene-asset')]).find(node => node.dataset.id === a.id);
+          const box = a.id === 'crest' ? document.querySelector('.landing-crest-group') : roots.flatMap(root => [...root.querySelectorAll('.scene-asset')]).find(node => node.dataset.id === a.id);
           const img = box?.querySelector('img');
           const h = img?.naturalHeight * (a.w / img?.naturalWidth);
           let x = a.x, y = a.y;
