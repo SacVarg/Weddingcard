@@ -28,3 +28,5 @@
 @keyframes rise-in{from{transform:translateY(40px)}to{transform:translateY(0)}}
 
 #stage.is-opening .scene-layer-room.is-nearby .scene-asset[data-id="flower-right"]{transition-delay:calc(var(--garden-rise-delay,180ms) + 820ms);animation-delay:calc(var(--garden-rise-delay,180ms) + 820ms)}
+
+#stage.is-opening .scene-layer-room.is-nearby .scene-asset[data-id="butterfly-perched"]{transition-delay:var(--butterfly-landing-delay,0ms)}
