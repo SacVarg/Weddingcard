@@ -134,6 +134,9 @@ try {
       await page.goto(base + '#gallery', { waitUntil: 'domcontentloaded' });
       await page.getByRole('button', { name: 'Open photo gallery' }).click();
       if (!(await page.locator('#gallery-overlay.is-visible').count())) throw new Error('Gallery overlay did not open');
+      const galleryBox = await page.locator('#gallery-overlay').boundingBox();
+      const viewportSize = page.viewportSize();
+      if (!galleryBox || Math.abs(galleryBox.width - viewportSize.width) > 1 || Math.abs(galleryBox.height - viewportSize.height) > 1) throw new Error('Gallery overlay does not cover the full viewport');
       await page.getByRole('button', { name: 'Close gallery' }).click();
       if (await page.locator('#gallery-overlay.is-visible').count()) throw new Error('Gallery overlay did not close');
       checks.interactions.gallery = 'open/close passed';
