@@ -1,4 +1,5 @@
 /* Layered reveal delays: all positions remain in 1080 × 1920 design units. */
+/* Keep opacity controlled by these staged rules; JS must not set inline opacity. */
 .scene-asset{opacity:0;transition:opacity 1200ms cubic-bezier(.22,1,.36,1)}
 #stage.is-opening .scene-asset{opacity:0;transition:opacity 1200ms cubic-bezier(.22,1,.36,1)}
 #stage.is-opening .scene-layer-room.is-nearby .scene-asset[data-id="arch"]{transition-delay:0ms}
