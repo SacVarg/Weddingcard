@@ -140,7 +140,7 @@ try {
 
       // Debug overlay must use the same intrinsic bounds as the stage assets.
       await page.goto(base + '?debug=1#hero', { waitUntil: 'domcontentloaded' });
-      await page.waitForFunction(() => document.querySelector('#debug-layer')?.dataset.ready === 'true', { timeout: 15000 });
+      await page.waitForFunction(() => document.querySelector('#debug-layer')?.dataset.ready === 'true', undefined, { timeout: 15000 });
       await page.screenshot({ path: path.join(dir, 'debug-hero.png'), animations: 'disabled' });
       checks.screenshots.push('debug-hero.png');
 
