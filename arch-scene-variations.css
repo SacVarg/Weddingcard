@@ -3,3 +3,10 @@
 .scene-layer-room:nth-child(even) .scene-asset[data-id="bushes"]{scale:-1 1}
 .scene-layer-room:nth-child(3) .scene-asset[data-id="parrot"],.scene-layer-room:nth-child(5) .scene-asset[data-id="parrot"],.scene-layer-room:nth-child(7) .scene-asset[data-id="parrot"]{translate:110px -30px}
 .scene-layer-room:nth-child(4) .scene-asset[data-id="peacock"],.scene-layer-room:nth-child(6) .scene-asset[data-id="peacock"],.scene-layer-room:nth-child(8) .scene-asset[data-id="peacock"]{translate:100px 0}
+
+/* Mobile Safari: replace procedural SVG turbulence with lightweight gradients. */
+@media (max-width: 900px), (pointer: coarse) {
+  #stage { background-image: none; }
+  .room-world { background-image: radial-gradient(ellipse at 50% 45%,#EBC9AE35,transparent 58%) !important; }
+  .room-world:nth-child(even) { background-image: radial-gradient(ellipse at 50% 45%,#D98A8F20,transparent 60%) !important; }
+}
