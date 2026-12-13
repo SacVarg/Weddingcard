@@ -1,15 +1,6 @@
 name: Invitation visual QA
 on:
   workflow_dispatch:
-  push:
-    branches: [main]
-    paths:
-      - 'index.html'
-      - '*.js'
-      - '*.css'
-      - 'assets/**'
-      - 'qa/**'
-      - '.github/workflows/visual-qa.yml'
 permissions:
   contents: read
 concurrency:
