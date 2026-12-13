@@ -31,3 +31,19 @@ The aurora uses a lightweight custom WebGL shader, with a CSS fallback if WebGL 
 2. Upload optional licensed `assets/music.mp3` and approved gallery photographs.
 3. Add `LIVESTREAM_URL` when ready.
 4. Confirm GitHub Pages is publishing from `main` at the repository root and test all QR codes on a phone.
+
+
+## Royal garden visual redesign
+
+The `royal-garden-redesign` branch adds a separate visual layer without changing the existing invitation copy, event configuration, RSVP/venue destinations, countdown, calendar export, gallery, livestream, or music logic.
+
+- `scene.css`, `scene-layout-fix.css`, `scene-gate.css` — watercolor parchment palette, centered portrait stage, arch framing, layered illustration positioning, responsive layout and reduced-motion styling.
+- `scene.js` — preloads the illustration layers, runs the configurable 23-second opening, draws butterflies on one DPR-aware canvas, provides Skip intro, stores the once-per-session flag, and reveals the existing content sections on scroll.
+- `assets/scene/` — separate transparent SVG placeholders. Replace the placeholder artwork while retaining the filenames and viewBoxes.
+
+### Artwork to supply
+
+Replace the SVG placeholders with final transparent WebP or SVG illustrations:
+`arch.svg`, `foliage-left.svg`, `foliage-right.svg`, `flower-spikes.svg`, `fern.svg`, `parrot.svg`, `balustrade.svg`, `bushes.svg`, `cactus-banana.svg`, `peacock.svg`, `lotus-leaves.svg`, `water-strip.svg`, `crest.svg`, and `couple.svg`.
+
+The parchment texture and butterfly swarm are generated in CSS/canvas, so they do not need separate image files. Keep each illustration on a transparent background, export at roughly 2x its displayed dimensions, and optimize for mobile delivery.

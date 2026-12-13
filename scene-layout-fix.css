@@ -1,0 +1,53 @@
+/* Two-panel track sizing: one viewport per garden arch. */
+.garden-track{position:absolute;left:50%;top:50%;width:min(200vw,calc(100svh * 1.125),960px);height:min(100svh,calc(100vw * 1.7778),854px);transform:translate(-25%,-50%);max-width:none}
+.garden-panel{inset:0 auto 0 0;width:50%;height:100%}
+.garden-two{left:50%}
+.garden-pan-right .garden-track{transform:translate(-75%,-50%)}
+@media(max-width:480px){.garden-track{width:200vw;height:100svh}.garden-pan-right .garden-track{transform:translate(-75%,-50%)}}
+
+/* Precise staged reveal ordering. */
+.garden-running .garden-arch{opacity:0;transform:scale(1.3)}
+.garden-running .garden-crest{opacity:0}
+.garden-crest.is-visible{opacity:1}
+.garden-one.garden-pullback .garden-arch{opacity:.82;transform:scale(1)}
+.garden-one.garden-pullback .garden-crest{opacity:1}
+.garden-one.garden-rise .garden-crest{opacity:0}
+.garden-one.garden-rise .garden-hashtag{opacity:0}
+.curtain .gate-glass{color:#3F5E3A}
+
+.garden-one:before,.garden-one:after{content:"";position:absolute;z-index:6;top:20%;width:24%;height:19%;opacity:0;pointer-events:none;background:radial-gradient(circle at 50% 50%,#F3E3A6 0 8%,#D98A8F 9% 24%,transparent 25%),radial-gradient(circle at 28% 68%,#EBC9AE 0 10%,#D98A8F 11% 25%,transparent 26%),radial-gradient(circle at 75% 68%,#F3E3A6 0 9%,#EBC9AE 10% 24%,transparent 25%);filter:drop-shadow(0 4px 6px #7b654522);transform:scale(.8) rotate(-5deg);transition:opacity 1s,transform 1.2s cubic-bezier(.22,1,.36,1)}
+.garden-one:before{left:13%}.garden-one:after{right:13%;transform:scale(.8) rotate(5deg)}
+.garden-one.crest-florals:before,.garden-one.crest-florals:after{opacity:.92;transform:scale(1) rotate(0)}
+.sparkle,.burst-petal{display:none!important}
+
+.garden-scroll-scene{position:relative;isolation:isolate;opacity:0;transform:translateX(22px);transition:opacity .9s cubic-bezier(.22,1,.36,1),transform .9s cubic-bezier(.22,1,.36,1)}
+.garden-scroll-scene.garden-scroll-in{opacity:1;transform:translateX(0)}
+.garden-scroll-arch{position:absolute;z-index:-1;top:0;left:7%;width:86%;height:58%;border:1px solid #7FA58F55;border-bottom:0;border-radius:48% 48% 0 0;pointer-events:none;opacity:.42;mask-image:linear-gradient(#000,transparent 88%)}
+.garden-scroll-arch:after{content:"";position:absolute;inset:9px;border:1px solid #D9A93B33;border-bottom:0;border-radius:48% 48% 0 0}
+@media(prefers-reduced-motion:reduce){.garden-scroll-scene{opacity:1;transform:none;transition:opacity .35s}.garden-scroll-arch{opacity:.2}}
+
+.garden-fern{z-index:4;right:1%;top:-1%;width:22%;height:34%;transform:rotate(-5deg);transform-origin:50% 0}
+.garden-spikes-left,.garden-spikes-right{z-index:4;bottom:10%;width:22%;height:48%;transform:translateY(25px) scale(.9)}
+.garden-spikes-left{left:0}.garden-spikes-right{right:0;transform:translateY(25px) scale(.9) scaleX(-1)}
+.garden-cactus-banana{z-index:4;left:-2%;bottom:0;width:38%;height:27%;transform:translateY(30px)}
+.garden-lotus{z-index:7;left:0;bottom:6%;width:100%;height:15%;object-fit:fill;transform:translateY(18px)}
+.garden-one.flowers-bloom .garden-spikes-left,.garden-one.flowers-bloom .garden-spikes-right{opacity:1;transform:translateY(0) scale(1)}
+.garden-one.garden-rise .garden-cactus-banana,.garden-one.garden-rise .garden-lotus{opacity:1;transform:translateY(0)}
+.garden-one.garden-ambient .garden-fern{opacity:1;animation:fern-sway 4s ease-in-out infinite}
+.garden-two .garden-lotus{opacity:1;bottom:5%;height:18%}
+@keyframes fern-sway{0%,100%{rotate:-3deg}50%{rotate:3deg}}
+
+.garden-lotus{z-index:6}
+
+.garden-one .garden-arch,.garden-one .garden-bushes,.garden-one .garden-water{transition:translate 3s ease-in-out,opacity 1.2s}
+.garden-pan-right .garden-one .garden-arch{translate:-8% 0}
+.garden-pan-right .garden-one .garden-bushes{translate:-18% 0}
+.garden-pan-right .garden-one .garden-water{translate:-28% 0}
+.garden-one.heart-dissolve .garden-butterflies{transform:translateX(-38%);transition:opacity 1.4s,transform 1.4s}
+.garden-two .garden-lotus{left:38%;width:62%;bottom:4%}
+
+.garden-one:after{top:46%;right:38%;transition-delay:.15s}
+.garden-two.couple-walk .garden-couple{animation:couple-bob .55s ease-in-out 6}
+@keyframes couple-bob{0%,100%{translate:0 0}50%{translate:0 -5px}}
+.garden-scroll-scene{transform:translate(22px,20px);transition-delay:var(--garden-delay,0ms)}
+.garden-scroll-scene.garden-scroll-in{transform:translate(0,0)}
