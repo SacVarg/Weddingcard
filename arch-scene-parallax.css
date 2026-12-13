@@ -1,6 +1,6 @@
 /* Independent horizontal camera speeds: water/sky 0.8x, architecture 1x, garden midground 1.2x, foreground 1.4x. */
 .scene-layer-track{position:absolute;left:0;top:0;pointer-events:none;overflow:visible}
-.scene-layer-room{position:absolute;top:0;width:1080px;height:1920px;overflow:visible}
+.scene-layer-room{position:absolute;top:0;width:1080px;height:1920px;overflow:visible}.scene-layer-room:not(.is-nearby){visibility:hidden}
 #scene-world{z-index:20}
 .room-world{background:radial-gradient(ellipse at 50% 45%,#EBC9AE35,transparent 58%)}
 .room-world:nth-child(even){background:radial-gradient(ellipse at 50% 45%,#D98A8F20,transparent 60%)}
