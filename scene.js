@@ -4,7 +4,7 @@
 const INTRO_TIMING={paper:1,crest:1,lettering:3,pullback:4.5,columns:6.5,ambient:8,butterflies:8.5,heart:13,pan:16,couple:19,content:23};
 const ASSETS=["arch.svg","foliage-left.svg","foliage-right.svg","balustrade.svg","bushes.svg","peacock.svg","water-strip.svg","crest.svg","couple.svg","parrot.svg","fern.svg","flower-spikes.svg","cactus-banana.svg","lotus-leaves.svg","water-strip.svg"];
 const reduced=matchMedia("(prefers-reduced-motion: reduce)").matches;
-const low=(navigator.hardwareConcurrency||4)<4||innerWidth<390;
+const low=(navigator.hardwareConcurrency||4)<4;
 const $=(s,r=document)=>r.querySelector(s);
 const asset=name=>"assets/scene/"+name;
 let stage,canvas,ctx,raf=0,started=false,done=false,particles=[],introStartedAt=0;
@@ -48,7 +48,7 @@ function revealContent(){
  sections.forEach(section=>io.observe(section));
 }
 function runTimeline(){
- if(started)return;started=true;introStartedAt=performance.now();document.body.classList.add("garden-intro-active");stage.classList.add("garden-running");
+ if(started)return;started=true;sessionStorage.setItem("royalGardenIntroPlayed","1");introStartedAt=performance.now();document.body.classList.add("garden-intro-active");stage.classList.add("garden-running");
  if(reduced){stage.classList.add("garden-reduced");setTimeout(finish,2100);return}
  const one=$(".garden-one",stage),two=$(".garden-two",stage);
  setTimeout(()=>show($(".garden-crest",one)),INTRO_TIMING.crest*1000);
