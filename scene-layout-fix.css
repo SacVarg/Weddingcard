@@ -4,3 +4,13 @@
 .garden-two{left:50%}
 .garden-pan-right .garden-track{transform:translate(-75%,-50%)}
 @media(max-width:480px){.garden-track{width:200vw;height:100svh}.garden-pan-right .garden-track{transform:translate(-75%,-50%)}}
+
+/* Precise staged reveal ordering. */
+.garden-running .garden-arch{opacity:0;transform:scale(1.3)}
+.garden-running .garden-crest{opacity:0}
+.garden-crest.is-visible{opacity:1}
+.garden-one.garden-pullback .garden-arch{opacity:.82;transform:scale(1)}
+.garden-one.garden-pullback .garden-crest{opacity:1}
+.garden-one.garden-rise .garden-crest{opacity:0}
+.garden-one.garden-rise .garden-hashtag{opacity:0}
+.curtain .gate-glass{color:#3F5E3A}
