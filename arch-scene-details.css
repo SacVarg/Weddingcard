@@ -1,5 +1,10 @@
 @keyframes peacock-arrive{from{translate:-190px 0}to{translate:0 0}}
-#stage.is-opening .scene-asset[data-id="peacock"]{animation:peacock-arrive 4s cubic-bezier(.22,1,.36,1) 3s both,peacock 3.5s ease-in-out 7s infinite}
+@keyframes peacock-roam{0%{translate:0 0;transform:translateY(0)}50%{translate:45px 0;transform:translateY(-4px)}100%{translate:90px 0;transform:translateY(0)}}
+@keyframes couple-walk{0%{transform:translateX(115%) translateY(0)}12%{transform:translateX(96%) translateY(-8px)}24%{transform:translateX(73%) translateY(0)}36%{transform:translateX(51%) translateY(-8px)}48%{transform:translateX(30%) translateY(0)}60%{transform:translateX(13%) translateY(-6px)}82%{transform:translateX(2%) translateY(0)}100%{transform:translateX(0) translateY(0)}}
+#stage.is-opening .scene-asset[data-id="peacock"]{animation:peacock-arrive 4s cubic-bezier(.22,1,.36,1) 3s both,peacock-roam 16s ease-in-out 7s infinite alternate}
+.scene-asset[data-id="couple"]{transform:translateX(115%);transition:none}
 #stage.is-opening .scene-asset[data-id="couple"]{transform:translateX(115%)}
-#stage.is-opening .scene-asset[data-id="couple"].walk-in{transform:translateX(0)}
+#stage.is-opening .scene-asset[data-id="couple"].walk-in{animation:couple-walk 3400ms cubic-bezier(.22,1,.36,1) both}
+#stage.is-open .scene-asset[data-id="couple"]{transform:translateX(0)}
 #stage.is-opening .scene-asset[data-id="parrot"]{transform-origin:50% 100%;animation:fern 3s ease-in-out infinite alternate}
+@media(prefers-reduced-motion:reduce){#stage.is-opening .scene-asset[data-id="couple"]{animation:none!important;transform:none!important}#stage.is-opening .scene-asset[data-id="peacock"]{animation:none!important;translate:0 0}}
