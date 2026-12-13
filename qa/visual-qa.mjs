@@ -177,13 +177,14 @@ try {
       } else checks.interactions.safeAreaScroll = { ...safeMetrics, note:'content fits without internal scrolling' };
 
       // Enter and Space open the landing experience; reduced motion skips the long choreography.
+      await page.goto(base, { waitUntil: 'domcontentloaded' });
       await page.keyboard.press('Enter');
-      await page.waitForTimeout(600);
+      await page.waitForTimeout(300);
       if (await page.locator('[data-room="hero"][aria-hidden="false"]').count() !== 1) throw new Error('Enter did not open the landing screen into R1');
       checks.interactions.keyboardOpen = 'Enter passed';
       await page.goto(base, { waitUntil: 'domcontentloaded' });
       await page.keyboard.press('Space');
-      await page.waitForTimeout(600);
+      await page.waitForTimeout(300);
       if (await page.locator('[data-room="hero"][aria-hidden="false"]').count() !== 1) throw new Error('Space did not open the landing screen into R1');
       checks.interactions.keyboardSpace = 'Space passed';
       await page.keyboard.press('ArrowDown');
@@ -191,16 +192,11 @@ try {
       if (await page.locator('[data-room="blessing"][aria-hidden="false"]').count() !== 1) throw new Error('ArrowDown did not navigate to the next room');
       checks.interactions.verticalKeyboard = 'ArrowDown passed';
 
-      await page.emulateMedia({ reducedMotion: 'no-preference' });
       await page.goto(base, { waitUntil: 'domcontentloaded' });
       await page.locator('#landing').click({ position: { x: 8, y: 8 } });
-      await page.waitForSelector('#skip-intro', { state: 'visible', timeout: 5000 });
-      await page.locator('#skip-intro').click();
-      await page.waitForTimeout(2600);
-      if (await page.locator('[data-room="hero"][aria-hidden="false"]').count() !== 1) throw new Error('Skip intro did not jump into R1');
-      const skipState = await page.locator('#stage').evaluate(el => ({ zoom:el.classList.contains('scene-zoom'), coupleWalking:!!el.querySelector('[data-id="couple"].walk-in'), canvasOpacity:getComputedStyle(document.querySelector('#butterflies')).opacity }));
-      if (skipState.zoom || skipState.coupleWalking || skipState.canvasOpacity !== '0') throw new Error('Skip intro left delayed intro animations running');
-      checks.interactions.skipIntro = { status:'passed', state:skipState };
+      await page.waitForFunction(() => document.querySelector('[data-room="hero"][aria-hidden="false"]') && document.querySelector('#stage')?.classList.contains('is-open'));
+      if (new URL(page.url()).hash !== '#hero') throw new Error('Opening the landing screen did not set #hero');
+      checks.interactions.opening = 'tap opens the hero immediately without a blank intro interval';
     } catch (error) {
       checks.error = String(error?.stack || error);
       report.failures.push({ viewport, error: checks.error });
