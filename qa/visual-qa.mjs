@@ -31,7 +31,8 @@ try {
       await page.evaluate(() => document.fonts.ready);
       await page.waitForFunction(() => {
         const img = document.querySelector('.landing-crest');
-        return img?.complete && img.naturalWidth > 0;
+        const assets = [...document.querySelectorAll('.scene-asset img')];
+        return img?.complete && img.naturalWidth > 0 && assets.length > 0 && assets.every(x => x.complete && x.naturalWidth > 0);
       });
       const stageInfo = await page.locator('#stage').evaluate(el => {
         const r = el.getBoundingClientRect();
