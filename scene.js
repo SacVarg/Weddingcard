@@ -36,7 +36,8 @@ function show(el){if(el)el.classList.add("is-visible")}
 function finish(){if(done)return;done=true;sessionStorage.setItem("royalGardenIntroPlayed","1");cancelAnimationFrame(raf);stage.classList.add("garden-exit");document.body.classList.remove("garden-intro-active");setTimeout(()=>{stage.remove();revealContent()},900)}
 function revealContent(){
  const sections=[...document.querySelectorAll("main>section")];
- sections.forEach(section=>{
+ sections.forEach((section,index)=>{
+  section.style.setProperty("--garden-delay",(index*120)+"ms");
   section.classList.add("garden-scroll-scene");
   const frame=document.createElement("div");frame.className="garden-scroll-arch";frame.setAttribute("aria-hidden","true");section.prepend(frame);
  });
