@@ -43,3 +43,37 @@
 #stage.is-opening.intro-text .room-content{opacity:1;transform:translate3d(0,0,0)}
 #stage.is-opening .room-content>*{animation:none!important}
 @media(prefers-reduced-motion:reduce){#stage.is-opening .room-content{opacity:1;transform:none;transition:none}}
+
+/* Hero entrance choreography: freeze the garden artwork; animate only the requested elements. */
+#stage.is-opening .scene-layer-room.is-nearby .scene-asset:not([data-id="peacock"]):not([data-id="couple"]):not([data-id="fern"]){
+  opacity:1!important;animation:none!important;transition:none!important;transform:none!important;
+}
+#stage.is-opening .scene-layer-room.is-nearby .scene-asset[data-id="fern"]{
+  opacity:1!important;animation:fern 4s ease-in-out 0ms infinite alternate!important;transition:none!important;
+}
+#stage.is-opening .scene-layer-room.is-nearby .scene-asset[data-id="peacock"]{
+  opacity:0!important;animation:none!important;transform:translate3d(-105%,0,0)!important;
+  transition:transform 3600ms cubic-bezier(.16,1,.3,1),opacity 1800ms ease!important;
+}
+#stage.is-opening.intro-peacock .scene-layer-room.is-nearby .scene-asset[data-id="peacock"]{
+  opacity:1!important;transform:translate3d(0,0,0)!important;
+}
+#stage.is-opening .scene-layer-room.is-nearby .scene-asset[data-id="couple"]{
+  opacity:0!important;animation:none!important;transform:translate3d(105%,0,0)!important;
+  transition:transform 4200ms cubic-bezier(.16,1,.3,1),opacity 2200ms ease!important;
+}
+#stage.is-opening.intro-couple .scene-layer-room.is-nearby .scene-asset[data-id="couple"]{
+  opacity:1!important;transform:translate3d(0,0,0)!important;
+}
+#stage.is-opening .room-content{
+  opacity:0!important;transform:translate3d(0,20px,0)!important;
+  transition:opacity 2200ms ease,transform 2600ms cubic-bezier(.16,1,.3,1)!important;
+}
+#stage.is-opening.intro-text .room-content{
+  opacity:1!important;transform:translate3d(0,0,0)!important;
+}
+#stage.is-opening .room-content>*{animation:none!important}
+@media(prefers-reduced-motion:reduce){
+  #stage.is-opening .scene-layer-room.is-nearby .scene-asset{opacity:1!important;transform:none!important;animation:none!important;transition:none!important}
+  #stage.is-opening .room-content{opacity:1!important;transform:none!important;transition:none!important}
+}
