@@ -142,6 +142,13 @@ try {
       await page.reload({ waitUntil: 'domcontentloaded' });
       if (await page.locator('#landing:visible').count() !== 1) throw new Error('Hard refresh without a hash did not restore landing');
       checks.interactions.refresh = 'hash and no-hash refresh passed';
+      await page.goto(base + '#blessing', { waitUntil: 'domcontentloaded' });
+      await page.goto(base + '#events', { waitUntil: 'domcontentloaded' });
+      await page.goBack();
+      await page.waitForFunction(() => location.hash === '#blessing' && document.querySelector('[data-world-room="2"]')?.getAttribute('aria-hidden') === 'false');
+      await page.goForward();
+      await page.waitForFunction(() => location.hash === '#events' && document.querySelector('[data-world-room="3"]')?.getAttribute('aria-hidden') === 'false');
+      checks.interactions.browserHistory = 'back/forward passed';
 
       // Enter and Space open the landing experience; reduced motion skips the long choreography.
       await page.keyboard.press('Enter');
