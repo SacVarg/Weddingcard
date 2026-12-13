@@ -16,3 +16,6 @@
 
 /* A feathered parchment wash keeps room copy clear without card edges or shadows. */
 .room-world:before{content:"";position:absolute;left:120px;top:440px;width:840px;height:1040px;z-index:0;pointer-events:none;background:radial-gradient(ellipse at center,rgba(244,239,228,.96) 0%,rgba(244,239,228,.90) 62%,rgba(244,239,228,.54) 82%,rgba(244,239,228,0) 100%)}
+
+/* Keep the hero couple and peacock in front of the balustrade, outside the copy wash. */
+.room-world[data-world-room="1"]:before{height:720px}
