@@ -1,0 +1,1 @@
+@media(prefers-reduced-motion:reduce){#scene-world .room-world{opacity:0;transition:opacity .35s ease!important}#scene-world .room-world[aria-hidden="false"]{opacity:1}#scene-world{transition:opacity .35s ease!important}}
