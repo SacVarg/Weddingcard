@@ -64,6 +64,17 @@ try {
       if (await page.locator('body').evaluate(el => getComputedStyle(el).overflowY) !== 'hidden') throw new Error('Page body is not fixed/overflow-hidden');
       await page.screenshot({ path: path.join(dir, 'landing.png'), animations: 'disabled' });
       checks.screenshots.push('landing.png');
+      await page.locator('.landing-open').click();
+      await page.waitForFunction(() => document.querySelector('#stage')?.classList.contains('is-open') && document.querySelector('[data-room="hero"]')?.closest('.room-world')?.getAttribute('aria-hidden') === 'false', undefined, { timeout: 5000 });
+      const firstOpen = await page.evaluate(() => ({ hash:location.hash, landingDisplay:getComputedStyle(document.querySelector('#landing')).display, stageOpen:document.querySelector('#stage').classList.contains('is-open'), heroHidden:document.querySelector('[data-room="hero"]').closest('.room-world').getAttribute('aria-hidden') }));
+      if (!firstOpen.stageOpen || firstOpen.heroHidden !== 'false' || firstOpen.landingDisplay !== 'none') throw new Error('Landing tap did not reveal the arch/hero room: ' + JSON.stringify(firstOpen));
+      checks.interactions.firstTapOpensHero = firstOpen;
+      await page.goto(base, { waitUntil: 'domcontentloaded' });
+      await page.mouse.move(viewport.width/2, viewport.height/2);
+      await page.mouse.wheel(0, 180);
+      await page.waitForFunction(() => document.querySelector('#stage')?.classList.contains('is-open') && document.querySelector('[data-room="hero"]')?.closest('.room-world')?.getAttribute('aria-hidden') === 'false', undefined, { timeout: 5000 });
+      checks.interactions.landingWheelOpensHero = true;
+      await page.goto(base, { waitUntil: 'domcontentloaded' });
 
       for (const room of rooms) {
         const responseRoom = await page.goto(base + '#' + room, { waitUntil: 'domcontentloaded', timeout: 60000 });
