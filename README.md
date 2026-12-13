@@ -60,13 +60,13 @@ The design stage is 1080 × 1920. All listed x/y/w values are design units. SVG 
 | pillar.svg (left edge) | 0 | 960 | 1080 | center | 4 |
 | pillar.svg (right edge) | 1080 | 960 | 1080 | center | 4 |
 | fern.svg | 740 | -15 | 245 | top-left | 3 |
-| flower-spikes.svg (left) | -60 | 940 | 300 | top-left | 5 |
-| flower-spikes.svg (right) | 850 | 950 | 285 | top-left | 5 |
+| flower-spikes.svg (left) | -60 | 1000 | 300 | top-left | 5 |
+| flower-spikes.svg (right) | 850 | 1000 | 285 | top-left | 5 |
 | parrot.svg | 135 | 980 | 205 | center | 7 |
 | cactus-banana.svg | 625 | 1070 | 360 | top-left | 4 |
-| bushes.svg | -70 | 1325 | 1220 | top-left | 8 |
-| balustrade.svg | -30 | 1450 | 1140 | top-left | 9 |
-| water-strip.svg | -40 | 1650 | 1160 | top-left | 2 |
+| bushes.svg | -70 | 1160 | 1220 | top-left | 8 |
+| balustrade.svg | -30 | 1480 | 1140 | top-left | 9 |
+| water-strip.svg | -40 | 1720 | 1160 | top-left | 2 |
 | foliage-left.svg | -170 | 1035 | 490 | top-left | 11 |
 | foliage-right.svg | 760 | 1030 | 500 | top-left | 11 |
 | lotus-leaves.svg | 700 | 1620 | 490 | top-left | 10 |
