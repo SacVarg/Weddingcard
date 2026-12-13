@@ -25,7 +25,7 @@ try {
     await fs.mkdir(dir, { recursive: true });
     const checks = { viewport, screenshots: [], rooms: {}, interactions: {} };
     try {
-      const response = await page.goto(base, { waitUntil: 'networkidle', timeout: 90000 });
+      const response = await page.goto(base, { waitUntil: 'domcontentloaded', timeout: 60000 });
       if (!response || response.status() !== 200) throw new Error(`Landing returned HTTP ${response?.status()}`);
       await page.waitForSelector('#stage #landing .landing-crest');
       await page.evaluate(() => document.fonts.ready);
