@@ -25,3 +25,14 @@
 .garden-scroll-arch{position:absolute;z-index:-1;top:0;left:7%;width:86%;height:58%;border:1px solid #7FA58F55;border-bottom:0;border-radius:48% 48% 0 0;pointer-events:none;opacity:.42;mask-image:linear-gradient(#000,transparent 88%)}
 .garden-scroll-arch:after{content:"";position:absolute;inset:9px;border:1px solid #D9A93B33;border-bottom:0;border-radius:48% 48% 0 0}
 @media(prefers-reduced-motion:reduce){.garden-scroll-scene{opacity:1;transform:none;transition:opacity .35s}.garden-scroll-arch{opacity:.2}}
+
+.garden-fern{z-index:4;right:1%;top:-1%;width:22%;height:34%;transform:rotate(-5deg);transform-origin:50% 0}
+.garden-spikes-left,.garden-spikes-right{z-index:4;bottom:10%;width:22%;height:48%;transform:translateY(25px) scale(.9)}
+.garden-spikes-left{left:0}.garden-spikes-right{right:0;transform:translateY(25px) scale(.9) scaleX(-1)}
+.garden-cactus-banana{z-index:4;left:-2%;bottom:0;width:38%;height:27%;transform:translateY(30px)}
+.garden-lotus{z-index:7;left:0;bottom:6%;width:100%;height:15%;object-fit:fill;transform:translateY(18px)}
+.garden-one.flowers-bloom .garden-spikes-left,.garden-one.flowers-bloom .garden-spikes-right{opacity:1;transform:translateY(0) scale(1)}
+.garden-one.garden-rise .garden-cactus-banana,.garden-one.garden-rise .garden-lotus{opacity:1;transform:translateY(0)}
+.garden-one.garden-ambient .garden-fern{opacity:1;animation:fern-sway 4s ease-in-out infinite}
+.garden-two .garden-lotus{opacity:1;bottom:5%;height:18%}
+@keyframes fern-sway{0%,100%{rotate:-3deg}50%{rotate:3deg}}
