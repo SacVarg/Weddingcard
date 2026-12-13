@@ -9,7 +9,7 @@
 #stage.is-opening .scene-asset[data-id="peacock"]{animation:peacock 3.5s ease-in-out infinite}
 .scene-layer-room:nth-child(even) .scene-asset[data-id="balustrade"]{filter:sepia(.18) saturate(1.18)}
 .scene-layer-room:nth-child(even) .scene-asset[data-id="lotus"]{opacity:.42}
-.room-world:nth-child(odd) .scene-asset[data-id="lotus"]{opacity:.9}
+.scene-layer-room:nth-child(odd) .scene-asset[data-id="lotus"]{opacity:.9}
 #scene-world .room-world{transition:opacity .8s ease}
 #stage.is-opening #butterflies{opacity:1}
 #stage.is-open #butterflies{opacity:0;transition:opacity 1s ease}
