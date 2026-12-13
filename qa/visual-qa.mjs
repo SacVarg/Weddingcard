@@ -66,7 +66,8 @@ try {
         await page.waitForFunction(expected => {
           const stage = document.querySelector('#stage');
           const active = document.querySelector(`[data-room="${expected}"]`);
-          return stage?.classList.contains('is-open') && active?.getAttribute('aria-label') && active.getAttribute('aria-hidden') === 'false';
+          const world = active?.closest('.room-world');
+          return stage?.classList.contains('is-open') && active?.getAttribute('aria-label') && world?.getAttribute('aria-hidden') === 'false';
         }, room);
         await page.waitForTimeout(80);
         const data = await page.evaluate(expected => {
@@ -75,7 +76,7 @@ try {
           const content = safe?.querySelector('.room-content');
           const sr = safe?.getBoundingClientRect(), cr = content?.getBoundingClientRect();
           return {
-            active: safe?.getAttribute('aria-hidden') === 'false',
+            active: world?.getAttribute('aria-hidden') === 'false',
             inert: world?.inert === false,
             text: safe?.innerText?.trim() || '',
             safe: sr ? {x:sr.x,y:sr.y,width:sr.width,height:sr.height,scrollHeight:safe.scrollHeight,clientHeight:safe.clientHeight,scrollWidth:safe.scrollWidth,clientWidth:safe.clientWidth} : null,
