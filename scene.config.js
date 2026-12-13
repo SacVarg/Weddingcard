@@ -22,6 +22,8 @@ window.SCENE_CONFIG = {
     { id:"peacock", src:"assets/scene/peacock.svg", x:25, y:1500, w:420, anchor:"bottom-left", z:12 },
     { id:"couple", src:"assets/scene/couple.svg", x:540, y:1650, w:320, anchor:"bottom-center", z:13 },
     { id:"butterfly-perched", src:"assets/scene/butterfly.svg", x:175, y:1200, w:70, anchor:"center", z:14 },
+    { id:"butterfly-closing-left", src:"assets/scene/butterfly.svg", x:175, y:1200, w:56, anchor:"center", z:14 },
+    { id:"butterfly-closing-right", src:"assets/scene/butterfly.svg", x:900, y:1180, w:60, anchor:"center", z:14 },
     { id:"crest", src:"assets/scene/crest.svg", x:80, y:155, w:920, anchor:"top-left", z:20 }
   ],
   roomPalette: ["cream","peach","cream","peach","cream","peach","cream","peach"]
