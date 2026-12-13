@@ -2,16 +2,16 @@
 .scene-asset{opacity:0;transition:opacity 1200ms cubic-bezier(.22,1,.36,1)}
 #stage.is-opening .scene-asset{opacity:0;transition:opacity 1200ms cubic-bezier(.22,1,.36,1)}
 #stage.is-opening .scene-layer-room.is-nearby .scene-asset[data-id="arch"]{transition-delay:0ms}
-#stage.is-opening .scene-layer-room.is-nearby .scene-asset[data-id="bushes"]{transition-delay:180ms}
-#stage.is-opening .scene-layer-room.is-nearby .scene-asset[data-id="water"]{transition-delay:300ms}
-#stage.is-opening .scene-layer-room.is-nearby .scene-asset[data-id="balustrade"]{transition-delay:420ms}
-#stage.is-opening .scene-layer-room.is-nearby .scene-asset[data-id="cactus-banana"]{transition-delay:520ms}
-#stage.is-opening .scene-layer-room.is-nearby .scene-asset[data-id="foliage-left"],#stage.is-opening .scene-layer-room.is-nearby .scene-asset[data-id="foliage-right"]{transition-delay:680ms}
-#stage.is-opening .scene-layer-room.is-nearby .scene-asset[data-id^="flower-"]{transition-delay:850ms;transform-origin:50% 100%;animation:column-bloom 1500ms cubic-bezier(.22,1,.36,1) 850ms both}
-#stage.is-opening .scene-layer-room.is-nearby .scene-asset[data-id="fern"]{transition-delay:1000ms}
-#stage.is-opening .scene-layer-room.is-nearby .scene-asset[data-id="parrot"]{transition-delay:1150ms;transform-origin:50% 100%;animation:column-bloom 1300ms cubic-bezier(.22,1,.36,1) 1150ms both}
-#stage.is-opening .scene-layer-room.is-nearby .scene-asset[data-id="peacock"]{transition-delay:1200ms}
-#stage.is-opening .scene-layer-room.is-nearby .scene-asset[data-id="lotus"]{transition-delay:1350ms}
+#stage.is-opening .scene-layer-room.is-nearby .scene-asset[data-id="bushes"]{transition-delay:var(--garden-rise-delay,180ms)}
+#stage.is-opening .scene-layer-room.is-nearby .scene-asset[data-id="water"]{transition-delay:calc(var(--garden-rise-delay,180ms) + 120ms)}
+#stage.is-opening .scene-layer-room.is-nearby .scene-asset[data-id="balustrade"]{transition-delay:calc(var(--garden-rise-delay,180ms) + 240ms)}
+#stage.is-opening .scene-layer-room.is-nearby .scene-asset[data-id="cactus-banana"]{transition-delay:calc(var(--garden-rise-delay,180ms) + 340ms)}
+#stage.is-opening .scene-layer-room.is-nearby .scene-asset[data-id="foliage-left"],#stage.is-opening .scene-layer-room.is-nearby .scene-asset[data-id="foliage-right"]{transition-delay:calc(var(--garden-rise-delay,180ms) + 500ms)}
+#stage.is-opening .scene-layer-room.is-nearby .scene-asset[data-id^="flower-"]{transition-delay:calc(var(--garden-rise-delay,180ms) + 670ms);transform-origin:50% 100%;animation:column-bloom 1500ms cubic-bezier(.22,1,.36,1) calc(var(--garden-rise-delay,180ms) + 670ms) both}
+#stage.is-opening .scene-layer-room.is-nearby .scene-asset[data-id="fern"]{transition-delay:calc(var(--garden-rise-delay,180ms) + 900ms)}
+#stage.is-opening .scene-layer-room.is-nearby .scene-asset[data-id="parrot"]{transition-delay:calc(var(--garden-rise-delay,180ms) + 970ms);transform-origin:50% 100%;animation:column-bloom 1300ms cubic-bezier(.22,1,.36,1) calc(var(--garden-rise-delay,180ms) + 970ms) both}
+#stage.is-opening .scene-layer-room.is-nearby .scene-asset[data-id="peacock"]{transition-delay:calc(var(--garden-rise-delay,180ms) + 1020ms)}
+#stage.is-opening .scene-layer-room.is-nearby .scene-asset[data-id="lotus"]{transition-delay:calc(var(--garden-rise-delay,180ms) + 1170ms)}
 #stage.is-open .scene-asset{opacity:1}
 .landing-crest-group:after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(110deg,transparent 38%,#fff9 49%,#D9A93B44 52%,transparent 62%);transform:translateX(-130%);animation:foil-sweep 1800ms ease-in-out 2400ms 1 both}
 @keyframes column-bloom{from{transform:scale(.72);opacity:0}to{transform:scale(1);opacity:1}}
@@ -27,4 +27,4 @@
 @keyframes arch-bloom{from{transform:scale(1.3)}to{transform:scale(1)}}
 @keyframes rise-in{from{transform:translateY(40px)}to{transform:translateY(0)}}
 
-#stage.is-opening .scene-layer-room.is-nearby .scene-asset[data-id="flower-right"]{transition-delay:1000ms;animation-delay:1000ms}
+#stage.is-opening .scene-layer-room.is-nearby .scene-asset[data-id="flower-right"]{transition-delay:calc(var(--garden-rise-delay,180ms) + 820ms);animation-delay:calc(var(--garden-rise-delay,180ms) + 820ms)}
