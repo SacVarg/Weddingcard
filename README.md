@@ -9,7 +9,7 @@ A single continuous, fixed-stage invitation. The landing crest opens into one il
 - `scene.config.js` — 1080 × 1920 design system, safe-area coordinates, intro timing and one placement record per SVG asset.
 - `arch-scene.js` — builds the landing, nine scene panels (intro tableau + eight rooms), countdown, event/venue carousels, QR codes, calendar download, gallery overlay, hash navigation and gestures.
 - `arch-scene.css` — fixed-stage layout, parchment palette, arch-safe typography and responsive styling.
-- `arch-scene-motion.css`, `arch-scene-details.css`, `arch-scene-entrance.css`, `arch-scene-reduced.css`, `arch-scene-responsive.css`, `arch-scene-transitions.css`, `arch-scene-variations.css`, `arch-scene-viewport.css`, `arch-scene-navigation.css` — intro choreography, peacock/couple entrance, staggered reveals, foil shine, scaled-layout tuning, room transitions and reduced-motion crossfades.
+- `arch-scene-motion.css`, `arch-scene-details.css`, `arch-scene-entrance.css`, `arch-scene-reduced.css`, `arch-scene-responsive.css`, `arch-scene-transitions.css`, `arch-scene-variations.css`, `arch-scene-viewport.css`, `arch-scene-navigation.css`, `arch-scene-parallax.css` — intro choreography, peacock/couple entrance, staggered reveals, foil shine, scaled-layout tuning, room transitions and reduced-motion crossfades.
 - `arch-scene-motion.css`, `arch-scene-details.css` — intro and ambient animation.
 - `arch-scene-fixes.js`, `arch-scene-input.js`, `arch-scene-debug.js` — intrinsic SVG anchoring, safe-area scroll handling, input/reduced-motion support and debug bounds.
 - `assets/vendor/qrcode.min.js` — local QRCode.js library.
