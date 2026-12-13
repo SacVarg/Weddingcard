@@ -57,6 +57,9 @@ try {
       checks.assetGeometry = geometry;
       for (const item of geometry) if (!item.actual.x && item.actual.x !== 0 || Math.abs(item.expected.x-item.actual.x)>1 || Math.abs(item.expected.y-item.actual.y)>1 || Math.abs(item.expected.w-item.actual.w)>1) throw new Error('SVG anchor placement mismatch: ' + JSON.stringify(item));
       if (await page.locator('.room-world').count() !== 9) throw new Error('Expected exactly 9 stage worlds (landing + 8 rooms)');
+      const parallax = await page.locator('.scene-layer-track').evaluateAll(nodes => nodes.map(el => Number(el.dataset.factor)).sort((a,b)=>a-b));
+      if (JSON.stringify(parallax) !== JSON.stringify([0.8,1,1,1.2,1.4,1.4,1.4])) throw new Error('Parallax tracks do not match configured camera speeds');
+      checks.parallax = parallax;
       if (await page.locator('.site-header,.hero,.event-card,.venue-card,.family-card,.glass,.transition-wipe').count()) throw new Error('Legacy stacked layout selectors remain in the rendered DOM');
       if (await page.locator('body').evaluate(el => getComputedStyle(el).overflowY) !== 'hidden') throw new Error('Page body is not fixed/overflow-hidden');
       await page.screenshot({ path: path.join(dir, 'landing.png'), animations: 'disabled' });
@@ -104,6 +107,11 @@ try {
       const secondEvent = await page.locator('#event-slide').innerText();
       if (firstEvent === secondEvent) throw new Error('Event carousel did not advance');
       checks.interactions.eventCarousel = { first: firstEvent, second: secondEvent };
+      await page.goto(base + '#hero', { waitUntil: 'domcontentloaded' });
+      if (await page.locator('.scene-layer-room[data-layer-room="1"] [data-id="butterfly-perched"]').count() !== 1) throw new Error('Hero butterfly did not settle on the flower spike');
+      await page.goto(base + '#closing', { waitUntil: 'domcontentloaded' });
+      if (await page.locator('.scene-layer-room[data-layer-room="8"] [data-id^="butterfly-closing"]').count() !== 2) throw new Error('Closing butterflies did not settle into the garden');
+      checks.interactions.butterflies = 'hero and closing butterflies present';
 
       // Venue carousel and generated QR code.
       await page.goto(base + '#venues', { waitUntil: 'domcontentloaded' });
