@@ -1,6 +1,6 @@
 @keyframes peacock-arrive{from{translate:-190px 0}to{translate:0 0}}
 @keyframes peacock-roam{0%{translate:0 0;transform:translateY(0)}50%{translate:45px 0;transform:translateY(-4px)}100%{translate:90px 0;transform:translateY(0)}}
-@keyframes couple-walk{0%{transform:translateX(115%) translateY(0)}12%{transform:translateX(96%) translateY(-8px)}24%{transform:translateX(73%) translateY(0)}36%{transform:translateX(51%) translateY(-8px)}48%{transform:translateX(30%) translateY(0)}60%{transform:translateX(13%) translateY(-6px)}82%{transform:translateX(2%) translateY(0)}100%{transform:translateX(0) translateY(0)}}
+@keyframes couple-walk{0%{transform:translateX(115%) translateY(0) rotate(0)}12%{transform:translateX(96%) translateY(-12px) rotate(-.7deg)}24%{transform:translateX(73%) translateY(0) rotate(.7deg)}36%{transform:translateX(51%) translateY(-12px) rotate(-.7deg)}48%{transform:translateX(30%) translateY(0) rotate(.7deg)}60%{transform:translateX(13%) translateY(-8px) rotate(-.4deg)}82%{transform:translateX(2%) translateY(0) rotate(.2deg)}100%{transform:translateX(0) translateY(0) rotate(0)}}
 #stage.is-opening .scene-layer-room.is-nearby .scene-asset[data-id="peacock"]{animation:peacock-arrive 4s cubic-bezier(.22,1,.36,1) 3s both,peacock-roam 16s ease-in-out 7s infinite alternate}
 .scene-asset[data-id="couple"]{transform:translateX(115%);transition:none}
 #stage.is-opening .scene-asset[data-id="couple"]{transform:translateX(115%)}
