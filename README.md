@@ -62,7 +62,7 @@ The design stage is 1080 × 1920. All listed x/y/w values are design units. SVG 
 | fern.svg | 740 | -15 | 245 | top-left | 3 |
 | flower-spikes.svg (left) | -60 | 1000 | 300 | top-left | 5 |
 | flower-spikes.svg (right) | 850 | 1000 | 285 | top-left | 5 |
-| parrot.svg | 135 | 980 | 205 | center | 7 |
+| parrot.svg | 65 | 980 | 170 | center | 7 |
 | cactus-banana.svg | 625 | 1070 | 360 | top-left | 4 |
 | bushes.svg | -70 | 1160 | 1220 | top-left | 8 |
 | balustrade.svg | -30 | 1480 | 1140 | top-left | 9 |
