@@ -72,7 +72,7 @@ The design stage is 1080 × 1920. All listed x/y/w values are design units. SVG 
 | lotus-leaves.svg | 700 | 1620 | 490 | top-left | 10 |
 | peacock.svg | 25 | 1500 | 420 | bottom-left | 12 |
 | couple.svg | 540 | 1650 | 390 | bottom-center | 13 |
-| crest.svg | 80 | 105 | 920 | top-left | 20 |
+| crest.svg | 80 | 155 | 920 | top-left | 20 |
 
 The content safe area is x=150, y=470, width=780, height=970. The crest is placed separately in the landing group, with live M & G text in its shield. `?debug=1` draws the 1080 × 1920 grid, safe area, and intrinsic SVG bounds/name labels.
 
