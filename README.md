@@ -1,49 +1,87 @@
-# Merin & Gheevar — Wedding Invitation
+# Merin & Gheevar — Royal Garden Wedding Invitation
 
-A static, mobile-first invitation for GitHub Pages. Existing event and family content is retained, with the visual system updated to the Kerala Jewel Festival direction.
+A single continuous, fixed-stage invitation. The landing crest opens into one illustrated Indian royal-garden arch; all eight rooms remain inside that same arch world. The page itself never scrolls or falls back to the former stacked webpage.
 
-## Files
-- `index.html` — semantic invitation, sections, accessibility and social metadata.
-- `style.css` — jewel-toned visual system, responsive glass cards and motion styling.
-- `script.js` — CONFIG, map fallback, venue QR codes, countdown, calendar export, optional media and WebGL aurora.
-- `assets/vendor/qrcode.min.js` — locally hosted QRCode.js.
-- `assets/og.svg` — social preview artwork.
-- `.nojekyll` — disables Jekyll processing.
+## Runtime structure
 
-## GitHub Pages
-The intended deployment is **Deploy from a branch → main → /(root)**. Check Settings → Pages to confirm the repository's current Pages source; this repository connection does not expose a verified Pages configuration state.
+- `index.html` — metadata and the single-stage runtime entry point. No legacy section markup.
+- `content.js` — existing invitation wording, family information, event data, calendar details, venue destinations, QR inputs, gallery and livestream settings.
+- `scene.config.js` — 1080 × 1920 design system, safe-area coordinates, intro timing and one placement record per SVG asset.
+- `arch-scene.js` — builds the landing, nine scene panels (intro tableau + eight rooms), countdown, event/venue carousels, QR codes, calendar download, gallery overlay, hash navigation and gestures.
+- `arch-scene.css` — fixed-stage layout, parchment palette, arch-safe typography and responsive styling.
+- `arch-scene-motion.css`, `arch-scene-details.css` — intro and ambient animation.
+- `arch-scene-fixes.js`, `arch-scene-input.js`, `arch-scene-debug.js` — intrinsic SVG anchoring, safe-area scroll handling, input/reduced-motion support and debug bounds.
+- `assets/vendor/qrcode.min.js` — local QRCode.js library.
+- `assets/music.mp3` — optional wedding music, started only by the guest's opening gesture.
+- `assets/og.svg` — social preview image.
+- `.nojekyll` — GitHub Pages configuration.
 
-## How to edit
-Open `script.js` and edit the `CONFIG` object:
-- `events`: each event includes title, date, time, start/end (with +05:30 IST), venue, locality, tone and `mapUrl`.
-- `mapUrl`: use the supplied Google Maps URL. If it is an empty string, the site builds a Google Maps search URL from the venue and locality. Event buttons, venue buttons, QR codes and calendar locations use this resolved destination.
-- `LIVESTREAM_URL`: paste the livestream URL when available. When empty, the page shows “Link coming soon”.
-- `musicSrc`: defaults to `assets/music.mp3`; upload that file to enable the music toggle. The control hides if the file is missing or cannot load. Music begins only when a guest taps “Tap to open”, fades in, and can be paused/resumed from the floating glass control.
-- `galleryImages`: add uploaded image paths, e.g. `["assets/gallery/photo-1.jpg"]`. The gallery remains collapsed by default.
+## Content fidelity
 
-All event times are India Standard Time (+05:30). The calendar downloads all four events.
+The content data was extracted from the previous `index.html` and `script.js`. Existing family wording, Bible verse, Malayalam and German lines, event titles/dates/times/venues, the one supplied map URL, calendar start/end times, and all configured copy are retained. The original code did not contain event descriptions, a livestream URL, gallery image paths, or map URLs for three of the four events; those remain empty rather than being invented. Venue QR codes are generated from the same map destination used by each Open map link. If a venue has no supplied map URL, the existing Google Maps search fallback is used.
 
-## Motion, performance and accessibility
-The aurora uses a lightweight custom WebGL shader, with a CSS fallback if WebGL is unavailable. The desktop event sequence uses a pinned horizontal transform rail; at tablet/mobile sizes it becomes a vertical stack. Ecclesiastes lines illuminate on entry and the closing scene triggers a restrained particle finale. Device pixel ratio is capped at 1.5; the animation pauses when the tab is hidden and respects reduced-motion preferences. The QR library is local. The current smooth-scroll experience uses native smooth scrolling and scroll-linked transforms; the official Lenis package is not bundled in this build. Semantic landmarks, skip navigation, focus styles and responsive layouts are included.
+Edit `content.js` to update the content. Set `livestream.url` when the stream is ready and add image paths to `gallery.images` when approved photographs are available.
 
-## Before sharing
-1. Confirm all event details and map destinations.
-2. Upload optional licensed `assets/music.mp3` and approved gallery photographs.
-3. Add `LIVESTREAM_URL` when ready.
-4. Confirm GitHub Pages is publishing from `main` at the repository root and test all QR codes on a phone.
+## Stage and coordinates
 
+The design stage is 1080 × 1920. All listed x/y/w values are design units. SVG aspect ratios are preserved; the debug layer calculates each height from the actual SVG intrinsic dimensions. The viewport uniformly scales the stage to fit both width and height. On desktop it remains a centered portrait stage with parchment around it.
 
-## Royal garden visual redesign
+### Complete `/assets/` inventory
 
-The `royal-garden-redesign` branch adds a separate visual layer without changing the existing invitation copy, event configuration, RSVP/venue destinations, countdown, calendar export, gallery, livestream, or music logic.
+| File | Type | Intrinsic size / details |
+|---|---|---:|
+| `assets/music.mp3` | MP3 | 5,419,858 bytes |
+| `assets/og.svg` | SVG | width 1200, height 630, viewBox `0 0 1200 630` |
+| `assets/scene/arch.svg` | SVG | 941 × 1672; viewBox `0 0 941 1672` |
+| `assets/scene/balustrade.svg` | SVG | 2172 × 501; viewBox `0 0 2172 501` |
+| `assets/scene/bushes.svg` | SVG | 1945 × 761; viewBox `0 0 1945 761` |
+| `assets/scene/cactus-banana.svg` | SVG | 1084 × 1292; viewBox `0 0 1084 1292` |
+| `assets/scene/couple.svg` | SVG | 964 × 1413; viewBox `0 0 964 1413` |
+| `assets/scene/crest.svg` | SVG | 1065 × 1360; viewBox `0 0 1065 1360` |
+| `assets/scene/fern.svg` | SVG | 545 × 1844; viewBox `0 0 545 1844` |
+| `assets/scene/flower-spikes.svg` | SVG | 780 × 1849; viewBox `0 0 780 1849` |
+| `assets/scene/foliage-left.svg` | SVG | 932 × 1455; viewBox `0 0 932 1455` |
+| `assets/scene/foliage-right.svg` | SVG | 970 × 1452; viewBox `0 0 970 1452` |
+| `assets/scene/lotus-leaves.svg` | SVG | 1536 × 1008; viewBox `0 0 1536 1008` |
+| `assets/scene/parrot.svg` | SVG | 974 × 1219; viewBox `0 0 974 1219` |
+| `assets/scene/peacock.svg` | SVG | 1340 × 863; viewBox `0 0 1340 863` |
+| `assets/scene/pillar.svg` | SVG | 941 × 1672; viewBox `0 0 941 1672` |
+| `assets/scene/water-strip.svg` | SVG | 2153 × 730; viewBox `0 0 2153 730` |
+| `assets/scene/readme.md` | Markdown | 1 byte (empty file) |
+| `assets/vendor/README.md` | Markdown | 439 bytes |
+| `assets/vendor/qrcode.min.js` | JavaScript | 19,927 bytes |
 
-- `scene.css`, `scene-layout-fix.css`, `scene-gate.css` — watercolor parchment palette, centered portrait stage, arch framing, layered illustration positioning, responsive layout and reduced-motion styling.
-- `scene.js` — preloads the illustration layers, runs the configurable 23-second opening, draws butterflies on one DPR-aware canvas, provides Skip intro, stores the once-per-session flag, and reveals the existing content sections on scroll.
-- `assets/scene/` — separate transparent SVG placeholders. Replace the placeholder artwork while retaining the filenames and viewBoxes.
+### SVG placement map
 
-### Artwork to supply
+| Asset | x | y | width | anchor | z |
+|---|---:|---:|---:|---|---:|
+| arch.svg | 0 | 0 | 1080 | top-left | 1 |
+| pillar.svg | 1000 | 0 | 1080 | top-left | 4 |
+| fern.svg | 740 | -15 | 245 | top-left | 3 |
+| flower-spikes.svg (left) | -60 | 940 | 300 | top-left | 5 |
+| flower-spikes.svg (right) | 850 | 950 | 285 | top-left | 5 |
+| parrot.svg | 135 | 980 | 205 | center | 7 |
+| cactus-banana.svg | 625 | 1070 | 360 | top-left | 4 |
+| bushes.svg | -70 | 1325 | 1220 | top-left | 8 |
+| balustrade.svg | -30 | 1450 | 1140 | top-left | 9 |
+| water-strip.svg | -40 | 1650 | 1160 | top-left | 2 |
+| foliage-left.svg | -170 | 1035 | 490 | top-left | 11 |
+| foliage-right.svg | 760 | 1030 | 500 | top-left | 11 |
+| lotus-leaves.svg | 700 | 1620 | 490 | top-left | 10 |
+| peacock.svg | 25 | 1500 | 420 | bottom-left | 12 |
+| couple.svg | 540 | 1650 | 390 | bottom-center | 13 |
+| crest.svg | 80 | 105 | 920 | top-left | 20 |
 
-Replace the SVG placeholders with final transparent WebP or SVG illustrations:
-`arch.svg`, `foliage-left.svg`, `foliage-right.svg`, `flower-spikes.svg`, `fern.svg`, `parrot.svg`, `balustrade.svg`, `bushes.svg`, `cactus-banana.svg`, `peacock.svg`, `lotus-leaves.svg`, `water-strip.svg`, `crest.svg`, and `couple.svg`.
+The content safe area is x=150, y=470, width=780, height=970. The crest is placed separately in the landing group, with live M & G text in its shield. `?debug=1` draws the 1080 × 1920 grid, safe area, and intrinsic SVG bounds/name labels.
 
-The parchment texture and butterfly swarm are generated in CSS/canvas, so they do not need separate image files. Keep each illustration on a transparent background, export at roughly 2x its displayed dimensions, and optimize for mobile delivery.
+## Navigation and accessibility
+
+- No hash: landing crest. A supported hash (`#hero`, `#blessing`, `#events`, `#countdown`, `#venues`, `#gallery`, `#live`, `#closing`) opens that room directly.
+- Tap/click, swipe up, scroll down, Enter or Space opens the intro. Skip intro goes to Room 1 in the same arch.
+- Vertical navigation changes rooms; horizontal gestures in the event and venue carousels change their current item.
+- Browser back/forward follows room hashes. Non-current rooms are inert and marked aria-hidden.
+- Reduced-motion mode keeps the same stage and removes the butterfly canvas and transform pans. The page contains only a no-script notice, not a second invitation layout.
+
+## Verification status
+
+The repository files and SVG intrinsic dimensions were audited. The code has not been run in a real browser in this session, so the requested screenshots at 360×740, 390×844, 430×932 and 1440×900, room-by-room clipping review, QR scanning, and hard-refresh/browser-history checks are **not yet verified**. Do not treat the debug rectangles as a substitute for visual QA.
