@@ -57,7 +57,7 @@ The design stage is 1080 × 1920. All listed x/y/w values are design units. SVG 
 | Asset | x | y | width | anchor | z |
 |---|---:|---:|---:|---|---:|
 | arch.svg | 0 | 0 | 1080 | top-left | 1 |
-| pillar.svg | 1000 | 0 | 1080 | top-left | 4 |
+| pillar.svg | 1080 | 960 | 1080 | center | 4 |
 | fern.svg | 740 | -15 | 245 | top-left | 3 |
 | flower-spikes.svg (left) | -60 | 940 | 300 | top-left | 5 |
 | flower-spikes.svg (right) | 850 | 950 | 285 | top-left | 5 |
