@@ -152,6 +152,19 @@ try {
       await page.waitForFunction(() => location.hash === '#events' && document.querySelector('[data-world-room="3"]')?.getAttribute('aria-hidden') === 'false');
       checks.interactions.browserHistory = 'back/forward passed';
 
+      await page.goto(base + '#blessing', { waitUntil: 'domcontentloaded' });
+      const safeBox = page.locator('[data-room="blessing"]');
+      const safeMetrics = await safeBox.evaluate(el => ({ overflow:el.scrollHeight>el.clientHeight+2, height:el.scrollHeight, viewport:el.clientHeight }));
+      if (safeMetrics.overflow) {
+        const bounds = await safeBox.boundingBox();
+        await page.mouse.move(bounds.x+bounds.width/2, bounds.y+bounds.height/2);
+        await page.mouse.wheel(0, 180);
+        await page.waitForTimeout(150);
+        const scrollTop = await safeBox.evaluate(el => el.scrollTop);
+        if (scrollTop <= 0 || location.hash !== '#blessing') throw new Error('Room safe-area wheel scrolling did not work before room navigation');
+        checks.interactions.safeAreaScroll = { ...safeMetrics, scrollTop };
+      } else checks.interactions.safeAreaScroll = { ...safeMetrics, note:'content fits without internal scrolling' };
+
       // Enter and Space open the landing experience; reduced motion skips the long choreography.
       await page.keyboard.press('Enter');
       await page.waitForTimeout(600);
