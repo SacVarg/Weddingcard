@@ -1,1 +1,31 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 1500"><path d="M95 1450V540C95 240 255 70 450 70s355 170 355 470v910" fill="#EBC9AE" fill-opacity=".23" stroke="#C99C7D" stroke-width="18"/><path d="M145 1450V555C145 300 275 125 450 125s305 175 305 430v895" fill="none" stroke="#D8B79E" stroke-width="5"/><path d="M55 1450h790M70 1450V520M830 1450V520" stroke="#C99C7D" stroke-width="20" fill="none"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 1500">
+<defs>
+ <linearGradient id="stone" x2="1" y2="1"><stop stop-color="#fff9ed" stop-opacity=".74"/><stop offset=".55" stop-color="#e8cdb5" stop-opacity=".34"/><stop offset="1" stop-color="#9eb69b" stop-opacity=".24"/></linearGradient>
+ <linearGradient id="gold" x2="0" y2="1"><stop stop-color="#e7c77e"/><stop offset="1" stop-color="#a9813c"/></linearGradient>
+</defs>
+<!-- pale palace arch and double moulding -->
+<path d="M72 1490V548C72 250 224 64 450 64s378 186 378 484v942" fill="url(#stone)" stroke="#b58b6b" stroke-width="24"/>
+<path d="M126 1490V566C126 293 252 126 450 126s324 167 324 440v924" fill="none" stroke="#fff8e9" stroke-width="11"/>
+<path d="M151 1490V574C151 312 265 151 450 151s299 161 299 423v916" fill="none" stroke="#c6a27f" stroke-width="4"/>
+<!-- carved column capitals and base -->
+<path d="M48 548h103l-18-34H66zm598 0h103l-18-34h-67zM48 1475h112v25H48zm592 0h112v25H640z" fill="url(#gold)" opacity=".8"/>
+<path d="M72 595h54m-54 24h54m648-24h54m-54 24h54M72 1400h54m-54 24h54m648-24h54m-54 24h54" stroke="#b58b6b" stroke-width="5" opacity=".55"/>
+<!-- carved crest at crown -->
+<g fill="none" stroke="#b88d5a" stroke-width="5" opacity=".8">
+ <path d="M450 62q-40 45-84 0 10 62 84 82 74-20 84-82-44 45-84 0z"/>
+ <path d="M450 78v56m-32-36q32 9 64 0"/>
+ <path d="M367 100q-40-15-59 19 35-2 59 19m166-38q40-15 59 19-35-2-59 19"/>
+</g>
+<!-- hanging floral garland -->
+<path d="M190 265Q450 420 710 265" fill="none" stroke="#7fa58f" stroke-width="6" opacity=".7"/>
+<g fill="#d98a8f" stroke="#fff3e6" stroke-width="4">
+ <circle cx="190" cy="265" r="15"/><circle cx="250" cy="306" r="13"/><circle cx="310" cy="341" r="15"/><circle cx="370" cy="365" r="13"/><circle cx="450" cy="377" r="16"/><circle cx="530" cy="365" r="13"/><circle cx="590" cy="341" r="15"/><circle cx="650" cy="306" r="13"/><circle cx="710" cy="265" r="15"/>
+</g>
+<g fill="#d9a93b"><circle cx="190" cy="265" r="5"/><circle cx="310" cy="341" r="5"/><circle cx="450" cy="377" r="5"/><circle cx="590" cy="341" r="5"/><circle cx="710" cy="265" r="5"/></g>
+<!-- side vine carving -->
+<g fill="none" stroke="#7fa58f" stroke-width="7" stroke-linecap="round" opacity=".8">
+ <path d="M90 820q90-70 20-170 100 30 45 120 90-20 70-110M810 820q-90-70-20-170-100 30-45 120-90-20-70-110"/>
+ <path d="M90 1020q90-70 20-170 100 30 45 120 90-20 70-110M810 1020q-90-70-20-170-100 30-45 120-90-20-70-110"/>
+</g>
+<g fill="#d98a8f" opacity=".8"><circle cx="115" cy="710" r="12"/><circle cx="782" cy="710" r="12"/><circle cx="115" cy="910" r="12"/><circle cx="782" cy="910" r="12"/></g>
+</svg>
