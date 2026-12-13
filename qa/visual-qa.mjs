@@ -40,9 +40,9 @@ try {
       });
       checks.stage = stageInfo;
       const geometry = await page.evaluate(() => {
-        const root = document.querySelector('.room-world[data-world-room="0"]');
+        const roots = [...document.querySelectorAll('.scene-layer-room[data-layer-room="0"]')];
         return window.SCENE_CONFIG.assets.map(a => {
-          const box = root.querySelector('.scene-asset[data-id="' + a.id + '"]');
+          const box = roots.flatMap(root => [...root.querySelectorAll('.scene-asset')]).find(node => node.dataset.id === a.id);
           const img = box?.querySelector('img');
           const h = img?.naturalHeight * (a.w / img?.naturalWidth);
           let x = a.x, y = a.y;
@@ -82,7 +82,7 @@ try {
             safe: sr ? {x:sr.x,y:sr.y,width:sr.width,height:sr.height,scrollHeight:safe.scrollHeight,clientHeight:safe.clientHeight,scrollWidth:safe.scrollWidth,clientWidth:safe.clientWidth} : null,
             content: cr ? {x:cr.x,y:cr.y,width:cr.width,height:cr.height} : null,
             visibleRoomCount: [...document.querySelectorAll('.room-world')].filter(x=>x.getAttribute('aria-hidden')==='false').length,
-            assetsMissing: [...world.querySelectorAll('.scene-asset img')].filter(x=>!x.complete || !x.naturalWidth).map(x=>x.src)
+            assetsMissing: [...document.querySelectorAll('.scene-layer-room[data-layer-room="' + world?.dataset.worldRoom + '"] .scene-asset img')].filter(x=>!x.complete || !x.naturalWidth).map(x=>x.src)
           };
         }, room);
         if (!data.active || !data.inert || data.visibleRoomCount !== 1) throw new Error(`Room ${room} accessibility/active-room state failed: ${JSON.stringify(data)}`);
