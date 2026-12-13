@@ -16,6 +16,6 @@
 #stage.is-open .scene-layer-room.is-nearby .scene-asset[data-id="fern"]{animation:fern 4s ease-in-out infinite alternate}
 #stage.is-open .scene-layer-room.is-nearby .scene-asset[data-id="foliage-left"],#stage.is-open .scene-layer-room.is-nearby .scene-asset[data-id="foliage-right"]{animation:leaves 6s ease-in-out infinite alternate}
 #stage.is-open .scene-layer-room.is-nearby .scene-asset[data-id="lotus"]{animation:lotus 5s ease-in-out infinite alternate}
-#stage.is-open .scene-layer-room.is-nearby .scene-asset[data-id="peacock"]{animation:peacock 3.5s ease-in-out infinite}
+#stage.is-open .scene-layer-room.is-nearby .scene-asset[data-id="peacock"]{animation:peacock-roam 16s ease-in-out infinite alternate}
 #stage.debug:before{content:"";position:absolute;inset:0;pointer-events:none;background-image:linear-gradient(#1F5F8B22 1px,transparent 1px),linear-gradient(90deg,#1F5F8B22 1px,transparent 1px);background-size:108px 108px;z-index:88}
 @media(prefers-reduced-motion:reduce){.scene-asset[data-id="couple"]{transform:none!important;transition:opacity .35s ease!important}#stage.is-opening .landing-crest-group{animation:none;opacity:1;filter:none;transform:none}#stage.is-opening #scene-world{transition:opacity .35s ease!important}}
