@@ -1,0 +1,5 @@
+@keyframes peacock-arrive{from{translate:-190px 0}to{translate:0 0}}
+#stage.is-opening .scene-asset[data-id="peacock"]{animation:peacock-arrive 4s cubic-bezier(.22,1,.36,1) 3s both,peacock 3.5s ease-in-out 7s infinite}
+#stage.is-opening .scene-asset[data-id="couple"]{transform:translateX(115%)}
+#stage.is-opening .scene-asset[data-id="couple"].walk-in{transform:translateX(0)}
+#stage.is-opening .scene-asset[data-id="parrot"]{transform-origin:50% 100%;animation:fern 3s ease-in-out infinite alternate}
