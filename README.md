@@ -74,6 +74,8 @@ The design stage is 1080 × 1920. All listed x/y/w values are design units. SVG 
 | peacock.svg | 25 | 1500 | 420 | bottom-left | 12 |
 | couple.svg | 540 | 1650 | 320 | bottom-center | 13 |
 | butterfly.svg | 175 | 1200 | 70 | center | 14 |
+| butterfly.svg (closing left) | 175 | 1200 | 56 | center | 14 |
+| butterfly.svg (closing right) | 900 | 1180 | 60 | center | 14 |
 | crest.svg | 80 | 155 | 920 | top-left | 20 |
 
 The content safe area is x=150, y=470, width=780, height=970. The crest is placed separately in the landing group, with live M & G text in its shield. `?debug=1` draws the 1080 × 1920 grid, safe area, and intrinsic SVG bounds/name labels.
