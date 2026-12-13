@@ -6,12 +6,12 @@ A single continuous, fixed-stage invitation. The landing crest opens into one il
 
 - `index.html` — metadata and the single-stage runtime entry point. No legacy section markup.
 - `content.js` — existing invitation wording, family information, event data, calendar details, venue destinations, QR inputs, gallery and livestream settings.
-- `scene.config.js` — 1080 × 1920 design system, safe-area coordinates, intro timing and one placement record per SVG asset.
-- `arch-scene.js` — builds the landing, nine scene panels (intro tableau + eight rooms), preloads the SVGs behind a loader, drives the configurable intro timeline and four parallax camera tracks, and handles countdown, event/venue carousels, QR codes, calendar download, gallery overlay, hash navigation and gestures.
+- `scene.config.js` — 1080 × 1920 design system, safe-area coordinates, intro timing and one placement record per positioned scene layer.
+- `arch-scene.js` — builds the landing, nine scene panels (intro tableau + eight rooms), preloads the SVGs behind a loader, drives the configurable intro timeline and four parallax camera tracks, pauses ambient loops outside the active and adjacent rooms, and handles countdown, event/venue carousels, QR codes, calendar download, gallery overlay, hash navigation and gestures.
 - `arch-scene.css` — fixed-stage layout, parchment palette, arch-safe typography and responsive styling.
 - `arch-scene-motion.css`, `arch-scene-details.css`, `arch-scene-entrance.css`, `arch-scene-reduced.css`, `arch-scene-responsive.css`, `arch-scene-transitions.css`, `arch-scene-variations.css`, `arch-scene-viewport.css`, `arch-scene-navigation.css`, `arch-scene-parallax.css` — intro choreography, peacock/couple entrance, staggered reveals, foil shine, scaled-layout tuning, room transitions and reduced-motion crossfades.
 - `arch-scene-motion.css`, `arch-scene-details.css` — intro and ambient animation.
-- `arch-scene-fixes.js`, `arch-scene-input.js`, `arch-scene-debug.js` — intrinsic SVG anchoring, safe-area scroll handling, input/reduced-motion support and debug bounds.
+- `arch-scene-fixes.js`, `arch-scene-input.js`, `arch-scene-debug.js` — intrinsic SVG anchoring, safe-area scroll handling, keyboard/touch input and active-scene debug bounds.\n- `.github/workflows/visual-qa.yml`, `qa/visual-qa.mjs` — Playwright screenshots and browser interaction checks at the four requested viewport sizes.
 - `assets/vendor/qrcode.min.js` — local QRCode.js library.
 - `assets/music.mp3` — optional wedding music, started only by the guest's opening gesture.
 - `assets/og.svg` — social preview image.
@@ -25,7 +25,7 @@ Edit `content.js` to update the content. Set `livestream.url` when the stream is
 
 ## Stage and coordinates
 
-The design stage is 1080 × 1920. All listed x/y/w values are design units. SVG aspect ratios are preserved; the debug layer calculates each height from the actual SVG intrinsic dimensions. The viewport uniformly scales the stage to fit both width and height. On desktop it remains a centered portrait stage with parchment around it.
+The design stage is 1080 × 1920. All listed x/y/w values are design units. SVG aspect ratios are preserved; the debug layer calculates each height from the actual SVG intrinsic dimensions. The viewport uniformly scales the stage to fit both width and height. On desktop it remains a centered portrait stage with parchment around it; on taller phones it sits flush to the bottom so the water strip reaches the viewport edge while parchment extends above.
 
 ### Complete `/assets/` inventory
 
@@ -34,7 +34,7 @@ The design stage is 1080 × 1920. All listed x/y/w values are design units. SVG 
 | `assets/music.mp3` | MP3 | 5,419,858 bytes |
 | `assets/og.svg` | SVG | width 1200, height 630, viewBox `0 0 1200 630` |
 | `assets/scene/arch.svg` | SVG | 941 × 1672; viewBox `0 0 941 1672` |
-| `assets/scene/balustrade.svg` | SVG | 2172 × 501; viewBox `0 0 2172 501` |
+| `assets/scene/balustrade.svg` | SVG | 2172 × 501; viewBox `0 0 2172 501` |\n| `assets/scene/butterfly.svg` | SVG | 128 × 128; viewBox `0 0 128 128` |
 | `assets/scene/bushes.svg` | SVG | 1945 × 761; viewBox `0 0 1945 761` |
 | `assets/scene/cactus-banana.svg` | SVG | 1084 × 1292; viewBox `0 0 1084 1292` |
 | `assets/scene/couple.svg` | SVG | 964 × 1413; viewBox `0 0 964 1413` |
@@ -71,7 +71,7 @@ The design stage is 1080 × 1920. All listed x/y/w values are design units. SVG 
 | foliage-right.svg | 760 | 1030 | 500 | top-left | 11 |
 | lotus-leaves.svg | 700 | 1620 | 490 | top-left | 10 |
 | peacock.svg | 25 | 1500 | 420 | bottom-left | 12 |
-| couple.svg | 540 | 1650 | 390 | bottom-center | 13 |
+| couple.svg | 540 | 1650 | 390 | bottom-center | 13 |\n| butterfly.svg | 175 | 1140 | 70 | center | 14 |
 | crest.svg | 80 | 155 | 920 | top-left | 20 |
 
 The content safe area is x=150, y=470, width=780, height=970. The crest is placed separately in the landing group, with live M & G text in its shield. `?debug=1` draws the 1080 × 1920 grid, safe area, and intrinsic SVG bounds/name labels.
@@ -82,7 +82,7 @@ The content safe area is x=150, y=470, width=780, height=970. The crest is place
 - Tap/click, swipe up, scroll down, Enter or Space opens the intro. Skip intro goes to Room 1 in the same arch.
 - Vertical navigation changes rooms; horizontal gestures in the event and venue carousels change their current item.
 - Browser back/forward follows room hashes. Non-current rooms are inert and marked aria-hidden.
-- Reduced-motion mode keeps the same stage and removes the butterfly canvas and transform pans. The page contains only a no-script notice, not a second invitation layout.
+- Reduced-motion mode keeps the same stage and replaces the camera pans and swarm with crossfades. The page contains only a no-script notice, not a second invitation layout.
 
 ## Verification status
 
