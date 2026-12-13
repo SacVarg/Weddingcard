@@ -38,6 +38,21 @@ try {
         return { x:r.x, y:r.y, width:r.width, height:r.height, scale:getComputedStyle(el).transform };
       });
       checks.stage = stageInfo;
+      const geometry = await page.evaluate(() => {
+        const root = document.querySelector('.room-world[data-world-room="0"]');
+        return window.SCENE_CONFIG.assets.map(a => {
+          const box = root.querySelector('.scene-asset[data-id="' + a.id + '"]');
+          const img = box?.querySelector('img');
+          const h = img?.naturalHeight * (a.w / img?.naturalWidth);
+          let x = a.x, y = a.y;
+          if (a.anchor === 'bottom-left' || a.anchor === 'bottom-center') y -= h;
+          if (a.anchor === 'bottom-center' || a.anchor === 'center') x -= a.w / 2;
+          if (a.anchor === 'center') y -= h / 2;
+          return { id:a.id, expected:{x,y,w:a.w,h}, actual:{x:box?.offsetLeft,y:box?.offsetTop,w:box?.offsetWidth,h:img?.getBoundingClientRect().height / (parseFloat(getComputedStyle(document.querySelector('#stage')).getPropertyValue('--stage-scale')) || 1)} };
+        });
+      });
+      checks.assetGeometry = geometry;
+      for (const item of geometry) if (!item.actual.x && item.actual.x !== 0 || Math.abs(item.expected.x-item.actual.x)>1 || Math.abs(item.expected.y-item.actual.y)>1 || Math.abs(item.expected.w-item.actual.w)>1) throw new Error('SVG anchor placement mismatch: ' + JSON.stringify(item));
       if (await page.locator('.room-world').count() !== 9) throw new Error('Expected exactly 9 stage worlds (landing + 8 rooms)');
       if (await page.locator('.site-header,.hero,.event-card,.venue-card,.family-card,.glass,.transition-wipe').count()) throw new Error('Legacy stacked layout selectors remain in the rendered DOM');
       if (await page.locator('body').evaluate(el => getComputedStyle(el).overflowY) !== 'hidden') throw new Error('Page body is not fixed/overflow-hidden');
@@ -111,6 +126,12 @@ try {
       if (await page.locator('#gallery-overlay.is-visible').count()) throw new Error('Gallery overlay did not close');
       checks.interactions.gallery = 'open/close passed';
 
+      // Debug overlay must use the same intrinsic bounds as the stage assets.
+      await page.goto(base + '?debug=1#hero', { waitUntil: 'domcontentloaded' });
+      await page.waitForSelector('#stage.debug #debug-layer .debug-asset');
+      await page.screenshot({ path: path.join(dir, 'debug-hero.png'), animations: 'disabled' });
+      checks.screenshots.push('debug-hero.png');
+
       // Hash refresh and browser back/forward support.
       await page.goto(base + '#blessing', { waitUntil: 'domcontentloaded' });
       await page.reload({ waitUntil: 'domcontentloaded' });
@@ -130,6 +151,19 @@ try {
       await page.waitForTimeout(600);
       if (await page.locator('[data-room="hero"][aria-hidden="false"]').count() !== 1) throw new Error('Space did not open the landing screen into R1');
       checks.interactions.keyboardSpace = 'Space passed';
+      await page.keyboard.press('ArrowDown');
+      await page.waitForTimeout(1500);
+      if (await page.locator('[data-room="blessing"][aria-hidden="false"]').count() !== 1) throw new Error('ArrowDown did not navigate to the next room');
+      checks.interactions.verticalKeyboard = 'ArrowDown passed';
+
+      await page.emulateMedia({ reducedMotion: 'no-preference' });
+      await page.goto(base, { waitUntil: 'domcontentloaded' });
+      await page.locator('#landing').click({ position: { x: 8, y: 8 } });
+      await page.waitForSelector('#skip-intro', { state: 'visible', timeout: 5000 });
+      await page.locator('#skip-intro').click();
+      await page.waitForTimeout(2600);
+      if (await page.locator('[data-room="hero"][aria-hidden="false"]').count() !== 1) throw new Error('Skip intro did not jump into R1');
+      checks.interactions.skipIntro = 'normal-motion skip passed';
     } catch (error) {
       checks.error = String(error?.stack || error);
       report.failures.push({ viewport, error: checks.error });
