@@ -3,15 +3,15 @@
 .scene-asset[data-id="couple"]{transform:translateX(115%);transition:transform 3400ms cubic-bezier(.22,1,.36,1)}
 #stage.is-opening .scene-asset[data-id="couple"]{transform:translateX(115%)}
 #stage.is-open .scene-asset[data-id="couple"]{transform:translateX(0)}
-#stage.is-opening .scene-asset[data-id="fern"]{animation:fern 4s ease-in-out 4.2s infinite alternate}
-#stage.is-opening .scene-asset[data-id="foliage-left"],#stage.is-opening .scene-asset[data-id="foliage-right"]{animation:leaves 6s ease-in-out 4.2s infinite alternate}
-#stage.is-opening .scene-asset[data-id="lotus"]{animation:lotus 5s ease-in-out 4.2s infinite alternate}
-#stage.is-opening .scene-asset[data-id="peacock"]{animation:peacock 3.5s ease-in-out infinite}
+#stage.is-opening .scene-layer-room.is-nearby .scene-asset[data-id="fern"]{animation:fern 4s ease-in-out 4.2s infinite alternate}
+#stage.is-opening .scene-layer-room.is-nearby .scene-asset[data-id="foliage-left"],#stage.is-opening .scene-layer-room.is-nearby .scene-asset[data-id="foliage-right"]{animation:leaves 6s ease-in-out 4.2s infinite alternate}
+#stage.is-opening .scene-layer-room.is-nearby .scene-asset[data-id="lotus"]{animation:lotus 5s ease-in-out 4.2s infinite alternate}
+#stage.is-opening .scene-layer-room.is-nearby .scene-asset[data-id="peacock"]{animation:peacock 3.5s ease-in-out infinite}
 .scene-layer-room:nth-child(even) .scene-asset[data-id="balustrade"]{filter:sepia(.18) saturate(1.18)}
 .scene-layer-room:nth-child(even) .scene-asset[data-id="lotus"]{opacity:.42}
 .scene-layer-room:nth-child(odd) .scene-asset[data-id="lotus"]{opacity:.9}
 #scene-world .room-world{transition:opacity .8s ease}
 #stage.is-opening #butterflies{opacity:1}
-#stage.is-open #butterflies{opacity:0;transition:opacity 1s ease}
+#stage.is-open #butterflies{opacity:0;transition:opacity 1s ease}\n#stage.is-open .scene-layer-room.is-nearby .scene-asset[data-id="fern"]{animation:fern 4s ease-in-out infinite alternate}\n#stage.is-open .scene-layer-room.is-nearby .scene-asset[data-id="foliage-left"],#stage.is-open .scene-layer-room.is-nearby .scene-asset[data-id="foliage-right"]{animation:leaves 6s ease-in-out infinite alternate}\n#stage.is-open .scene-layer-room.is-nearby .scene-asset[data-id="lotus"]{animation:lotus 5s ease-in-out infinite alternate}\n#stage.is-open .scene-layer-room.is-nearby .scene-asset[data-id="peacock"]{animation:peacock 3.5s ease-in-out infinite}
 #stage.debug #scene-world:after{content:"";position:absolute;inset:0;pointer-events:none;background-image:linear-gradient(#1F5F8B22 1px,transparent 1px),linear-gradient(90deg,#1F5F8B22 1px,transparent 1px);background-size:108px 108px;z-index:90}
 @media(prefers-reduced-motion:reduce){.scene-asset[data-id="couple"]{transform:none!important;transition:opacity .35s ease!important}#stage.is-opening .landing-crest-group{animation:none;opacity:1;filter:none;transform:none}#stage.is-opening #scene-world{transition:opacity .35s ease!important}}
