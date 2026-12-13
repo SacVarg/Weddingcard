@@ -19,3 +19,9 @@
 .garden-one:before{left:13%}.garden-one:after{right:13%;transform:scale(.8) rotate(5deg)}
 .garden-one.crest-florals:before,.garden-one.crest-florals:after{opacity:.92;transform:scale(1) rotate(0)}
 .sparkle,.burst-petal{display:none!important}
+
+.garden-scroll-scene{position:relative;isolation:isolate;opacity:0;transform:translateX(22px);transition:opacity .9s cubic-bezier(.22,1,.36,1),transform .9s cubic-bezier(.22,1,.36,1)}
+.garden-scroll-scene.garden-scroll-in{opacity:1;transform:translateX(0)}
+.garden-scroll-arch{position:absolute;z-index:-1;top:0;left:7%;width:86%;height:58%;border:1px solid #7FA58F55;border-bottom:0;border-radius:48% 48% 0 0;pointer-events:none;opacity:.42;mask-image:linear-gradient(#000,transparent 88%)}
+.garden-scroll-arch:after{content:"";position:absolute;inset:9px;border:1px solid #D9A93B33;border-bottom:0;border-radius:48% 48% 0 0}
+@media(prefers-reduced-motion:reduce){.garden-scroll-scene{opacity:1;transform:none;transition:opacity .35s}.garden-scroll-arch{opacity:.2}}
