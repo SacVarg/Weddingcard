@@ -3,7 +3,7 @@ window.SCENE_CONFIG = {
   version: "20261213a",
   design: { width:1080, height:1920 },
   safeArea: { x:150, y:470, w:780, h:970 },
-  INTRO_TIMING: { crest:0, pullback:900, gardenRise:2100, ambient:4200, butterflies:5200, heart:9800, pan:11900, couple:15100, roomOne:18800, total:18800 },
+  INTRO_TIMING: { crest:0, pullback:650, gardenRise:1100, ambient:1900, butterflies:2600, heart:4700, pan:6500, couple:7900, roomOne:9800, total:9800 },
   assets: [
     { id:"arch", src:"assets/scene/arch.svg", x:0, y:0, w:1080, anchor:"top-left", z:1 },
     { id:"pillar-left", src:"assets/scene/pillar.svg", x:0, y:960, w:1080, anchor:"center", z:4 },
