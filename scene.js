@@ -1,0 +1,78 @@
+/* Royal garden invitation opening — visual layer only. */
+(()=>{
+"use strict";
+const INTRO_TIMING={paper:1,crest:2,lettering:1.5,pullback:2,columns:1.5,ambient:1.5,butterflies:5,heart:3,pan:3,couple:4,content:1.5};
+const ASSETS=["arch.svg","foliage-left.svg","foliage-right.svg","balustrade.svg","bushes.svg","peacock.svg","water-lotus.svg","crest.svg","couple.svg","parrot.svg"];
+const reduced=matchMedia("(prefers-reduced-motion: reduce)").matches;
+const low=(navigator.hardwareConcurrency||4)<4||innerWidth<390;
+const $=(s,r=document)=>r.querySelector(s);
+const asset=name=>"assets/scene/"+name;
+let stage,canvas,ctx,raf=0,started=false,done=false,particles=[],lastFrame=0;
+function preload(){return Promise.all(ASSETS.map(src=>new Promise(resolve=>{const im=new Image();im.onload=resolve;im.onerror=resolve;im.src=asset(src)})))}
+function makeStage(){
+ stage=document.createElement("div");stage.className="garden-intro";stage.setAttribute("aria-label","Royal garden wedding invitation opening");
+ stage.innerHTML='<div class="garden-paper"></div><div class="garden-track"><div class="garden-panel garden-one"><img class="garden-arch" src="'+asset("arch.svg")+'" alt=""><img class="garden-crest" src="'+asset("crest.svg")+'" alt=""><div class="garden-hashtag">#MerinAndGheevar<span></span></div><img class="garden-left" src="'+asset("foliage-left.svg")+'" alt=""><img class="garden-right" src="'+asset("foliage-right.svg")+'" alt=""><img class="garden-parrot" src="'+asset("parrot.svg")+'" alt=""><img class="garden-balustrade" src="'+asset("balustrade.svg")+'" alt=""><img class="garden-bushes" src="'+asset("bushes.svg")+'" alt=""><img class="garden-peacock" src="'+asset("peacock.svg")+'" alt=""><img class="garden-water" src="'+asset("water-lotus.svg")+'" alt=""><canvas class="garden-butterflies" aria-hidden="true"></canvas></div><div class="garden-panel garden-two"><img class="garden-arch" src="'+asset("arch.svg")+'" alt=""><img class="garden-left" src="'+asset("foliage-left.svg")+'" alt=""><img class="garden-right" src="'+asset("foliage-right.svg")+'" alt=""><img class="garden-balustrade terracotta" src="'+asset("balustrade.svg")+'" alt=""><img class="garden-water" src="'+asset("water-lotus.svg")+'" alt=""><img class="garden-couple" src="'+asset("couple.svg")+'" alt=""></div></div><div class="garden-caption"><span>MERIN &amp; GHEEVAR</span><small>A CELEBRATION OF LOVE &amp; FAITH</small></div><button class="garden-skip" type="button">Skip intro ↗</button>';
+ document.body.append(stage);canvas=$(".garden-butterflies",stage);ctx=canvas.getContext("2d",{alpha:true});
+}
+function fitCanvas(){if(!canvas||!ctx)return;const r=canvas.getBoundingClientRect(),d=Math.min(devicePixelRatio||1,1.5);canvas.width=Math.round(r.width*d);canvas.height=Math.round(r.height*d);ctx.setTransform(d,0,0,d,0,0)}
+function initParticles(){const count=low?72:120;particles=Array.from({length:count},(_,i)=>({x:-.08-Math.random()*.25,y:.72+Math.random()*.35,size:1.1+Math.random()*2.3,phase:Math.random()*Math.PI*2,speed:.08+Math.random()*.15,heart:false,seed:i/count}))}
+function heartPoint(t){return{x:16*Math.pow(Math.sin(t),3),y:13*Math.cos(t)-5*Math.cos(2*t)-2*Math.cos(3*t)-Math.cos(4*t)}}
+function drawButterflies(progress,heart){
+ if(!ctx||!canvas)return;const w=canvas.clientWidth,h=canvas.clientHeight;ctx.clearRect(0,0,w,h);const now=performance.now()*.001;
+ particles.forEach((p,i)=>{
+  let tx=.14+progress*.78+p.seed*.13,ty=.72-progress*.68+p.seed*.08;
+  if(heart){const q=heartPoint((i/particles.length)*Math.PI*2);tx=.5+q.x/42;ty=.36-q.y/42}
+  const ease=.035; p.x+=(tx-p.x)*ease;p.y+=(ty-p.y)*ease;
+  const x=p.x*w+Math.sin(now*1.4+p.phase)*2,y=p.y*h+Math.cos(now+p.phase)*2;
+  const flap=.35+.65*Math.abs(Math.sin(now*(8+((i%7)*.8))+p.phase));
+  ctx.save();ctx.translate(x,y);ctx.rotate(-.45);ctx.scale(flap,1);
+  ctx.fillStyle="rgba(139,83,72,"+(.5+Math.sin(p.phase)*.12)+")";
+  ctx.beginPath();ctx.ellipse(-p.size*.75,0,p.size*.8,p.size*.42,-.45,0,Math.PI*2);ctx.ellipse(p.size*.75,0,p.size*.8,p.size*.42,.45,0,Math.PI*2);ctx.fill();ctx.restore();
+ });
+}
+function startCanvas(){fitCanvas();initParticles();let t0=performance.now();const frame=now=>{if(done||document.hidden)return;const p=Math.min(1,Math.max(0,(now-t0-8000)/5000));const heart=now-t0>13000&&now-t0<16000;drawButterflies(p,heart);raf=requestAnimationFrame(frame)};raf=requestAnimationFrame(frame)}
+function animate(el,keyframes,duration,delay=0,easing="cubic-bezier(.22,1,.36,1)"){if(!el||reduced)return;el.animate(keyframes,{duration,delay,easing,fill:"both"})}
+function show(el){if(el)el.classList.add("is-visible")}
+function finish(){if(done)return;done=true;cancelAnimationFrame(raf);stage.classList.add("garden-exit");document.body.classList.remove("garden-intro-active");setTimeout(()=>{stage.remove();revealContent()},900)}
+function revealContent(){const sections=[...document.querySelectorAll("main>section")];if(reduced){sections.forEach(s=>s.classList.add("garden-content-in"));return}sections.forEach((s,i)=>{s.classList.add("garden-content-in");s.style.setProperty("--garden-delay",(i*120)+"ms")})}
+function runTimeline(){
+ if(started)return;started=true;document.body.classList.add("garden-intro-active");stage.classList.add("garden-running");
+ if(reduced){stage.classList.add("garden-reduced");setTimeout(finish,2100);return}
+ const one=$(".garden-one",stage),two=$(".garden-two",stage);
+ setTimeout(()=>show($(".garden-crest",one)),INTRO_TIMING.paper*1000);
+ setTimeout(()=>{$(".garden-crest",one)?.classList.add("crest-bloom");one.classList.add("flowers-bloom")},1700);
+ setTimeout(()=>one.classList.add("letter-reveal"),3000);
+ setTimeout(()=>one.classList.add("garden-pullback"),4500);
+ setTimeout(()=>one.classList.add("garden-rise"),6000);
+ setTimeout(()=>one.classList.add("garden-ambient"),8000);
+ setTimeout(()=>{startCanvas();one.classList.add("swarm-active")},8500);
+ setTimeout(()=>one.classList.add("heart-settle"),13000);
+ setTimeout(()=>{one.classList.add("heart-dissolve");stage.classList.add("garden-pan-right")},16000);
+ setTimeout(()=>two.classList.add("couple-walk"),19000);
+ setTimeout(finish,23000);
+}
+function preloadGate(){
+ const gate=$("#curtain"),button=$("#open");if(!gate||!button)return;
+ const note=document.createElement("p");note.className="garden-loader";note.textContent="Preparing your garden…";const target=$(".gate-glass",gate);target?.append(note);
+ let ready=false;preload().then(()=>{ready=true;note.textContent="Your invitation is ready";button.disabled=false;button.classList.remove("garden-loading")});
+ button.disabled=true;button.classList.add("garden-loading");
+ button.addEventListener("click",()=>{if(!ready){button.disabled=false;note.textContent="Opening your invitation…"}},{once:false});
+}
+function init(){
+ makeStage();preloadGate();
+ const skip=$(".garden-skip",stage);skip.addEventListener("click",finish);
+ const button=$("#open");button?.addEventListener("click",()=>{if(started)return;setTimeout(runTimeline,120)},{once:true});
+ addEventListener("resize",fitCanvas,{passive:true});
+ document.addEventListener("visibilitychange",()=>{if(document.hidden)cancelAnimationFrame(raf);else if(started&&!done)startCanvas()});
+ if(sessionStorage.getItem("royalGardenIntroPlayed")==="1"){stage.remove();done=true;revealContent();return}
+ const observer=new MutationObserver(()=>{if(gateIsClosed())return;});observer.observe(document.body,{attributes:true,attributeFilter:["class"]});
+ function gateIsClosed(){return document.body.classList.contains("gate-locked")}
+ const oldFinish=finish;
+ const wrapped=()=>{sessionStorage.setItem("royalGardenIntroPlayed","1");oldFinish()};
+ stage.querySelector(".garden-skip").onclick=wrapped;
+ // The timeline completion also records the once-per-session state.
+ const originalRun=runTimeline;
+ runTimeline=function(){originalRun();setTimeout(()=>sessionStorage.setItem("royalGardenIntroPlayed","1"),23050)};
+}
+document.addEventListener("DOMContentLoaded",init,{once:true});
+})();
