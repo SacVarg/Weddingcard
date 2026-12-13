@@ -11,7 +11,7 @@ window.SCENE_CONFIG = {
     { id:"fern", src:"assets/scene/fern.svg", x:740, y:-15, w:245, anchor:"top-left", z:3 },
     { id:"flower-left", src:"assets/scene/flower-spikes.svg", x:-60, y:1000, w:300, anchor:"top-left", z:5 },
     { id:"flower-right", src:"assets/scene/flower-spikes.svg", x:850, y:1000, w:285, anchor:"top-left", z:5 },
-    { id:"parrot", src:"assets/scene/parrot.svg", x:135, y:980, w:205, anchor:"center", z:7 },
+    { id:"parrot", src:"assets/scene/parrot.svg", x:65, y:980, w:170, anchor:"center", z:7 },
     { id:"cactus-banana", src:"assets/scene/cactus-banana.svg", x:625, y:1070, w:360, anchor:"top-left", z:4 },
     { id:"bushes", src:"assets/scene/bushes.svg", x:-70, y:1160, w:1220, anchor:"top-left", z:8 },
     { id:"balustrade", src:"assets/scene/balustrade.svg", x:-30, y:1480, w:1140, anchor:"top-left", z:9 },
