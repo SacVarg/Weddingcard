@@ -6,7 +6,8 @@ window.SCENE_CONFIG = {
   INTRO_TIMING: { crest:0, pullback:900, gardenRise:2100, ambient:4200, butterflies:5200, heart:9800, pan:11900, couple:15100, roomOne:18800, total:18800 },
   assets: [
     { id:"arch", src:"assets/scene/arch.svg", x:0, y:0, w:1080, anchor:"top-left", z:1 },
-    { id:"pillar", src:"assets/scene/pillar.svg", x:1080, y:960, w:1080, anchor:"center", z:4 },
+    { id:"pillar-left", src:"assets/scene/pillar.svg", x:0, y:960, w:1080, anchor:"center", z:4 },
+    { id:"pillar-right", src:"assets/scene/pillar.svg", x:1080, y:960, w:1080, anchor:"center", z:4 },
     { id:"fern", src:"assets/scene/fern.svg", x:740, y:-15, w:245, anchor:"top-left", z:3 },
     { id:"flower-left", src:"assets/scene/flower-spikes.svg", x:-60, y:940, w:300, anchor:"top-left", z:5 },
     { id:"flower-right", src:"assets/scene/flower-spikes.svg", x:850, y:950, w:285, anchor:"top-left", z:5 },
