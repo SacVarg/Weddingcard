@@ -1,7 +1,7 @@
 /* Royal garden invitation opening — visual layer only. */
 (()=>{
 "use strict";
-const INTRO_TIMING={paper:1,crest:2,lettering:1.5,pullback:2,columns:1.5,ambient:1.5,butterflies:5,heart:3,pan:3,couple:4,content:1.5};
+const INTRO_TIMING={paper:1,crest:1,lettering:3,pullback:4.5,columns:6.5,ambient:8,butterflies:8.5,heart:13,pan:16,couple:19,content:23};
 const ASSETS=["arch.svg","foliage-left.svg","foliage-right.svg","balustrade.svg","bushes.svg","peacock.svg","water-lotus.svg","crest.svg","couple.svg","parrot.svg"];
 const reduced=matchMedia("(prefers-reduced-motion: reduce)").matches;
 const low=(navigator.hardwareConcurrency||4)<4||innerWidth<390;
@@ -33,23 +33,23 @@ function drawButterflies(progress,heart){
 function startCanvas(){fitCanvas();if(!particles.length)initParticles();const frame=now=>{if(done||document.hidden)return;const elapsed=now-introStartedAt;const p=Math.min(1,Math.max(0,(elapsed-8500)/4500));const heart=elapsed>=13000&&elapsed<16000;drawButterflies(p,heart);raf=requestAnimationFrame(frame)};raf=requestAnimationFrame(frame)}
 function animate(el,keyframes,duration,delay=0,easing="cubic-bezier(.22,1,.36,1)"){if(!el||reduced)return;el.animate(keyframes,{duration,delay,easing,fill:"both"})}
 function show(el){if(el)el.classList.add("is-visible")}
-function finish(){if(done)return;done=true;cancelAnimationFrame(raf);stage.classList.add("garden-exit");document.body.classList.remove("garden-intro-active");setTimeout(()=>{stage.remove();revealContent()},900)}
+function finish(){if(done)return;done=true;sessionStorage.setItem("royalGardenIntroPlayed","1");cancelAnimationFrame(raf);stage.classList.add("garden-exit");document.body.classList.remove("garden-intro-active");setTimeout(()=>{stage.remove();revealContent()},900)}
 function revealContent(){const sections=[...document.querySelectorAll("main>section")];if(reduced){sections.forEach(s=>s.classList.add("garden-content-in"));return}sections.forEach((s,i)=>{s.classList.add("garden-content-in");s.style.setProperty("--garden-delay",(i*120)+"ms")})}
 function runTimeline(){
  if(started)return;started=true;introStartedAt=performance.now();document.body.classList.add("garden-intro-active");stage.classList.add("garden-running");
  if(reduced){stage.classList.add("garden-reduced");setTimeout(finish,2100);return}
  const one=$(".garden-one",stage),two=$(".garden-two",stage);
- setTimeout(()=>show($(".garden-crest",one)),INTRO_TIMING.paper*1000);
- setTimeout(()=>{$(".garden-crest",one)?.classList.add("crest-bloom")},1700);
- setTimeout(()=>one.classList.add("letter-reveal"),3000);
- setTimeout(()=>one.classList.add("garden-pullback"),4500);
- setTimeout(()=>{one.classList.add("flowers-bloom");one.classList.add("garden-rise")},6500);
- setTimeout(()=>one.classList.add("garden-ambient"),8000);
- setTimeout(()=>{startCanvas();one.classList.add("swarm-active")},8500);
- setTimeout(()=>one.classList.add("heart-settle"),13000);
- setTimeout(()=>{one.classList.add("heart-dissolve");stage.classList.add("garden-pan-right")},16000);
- setTimeout(()=>two.classList.add("couple-walk"),19000);
- setTimeout(finish,23000);
+ setTimeout(()=>show($(".garden-crest",one)),INTRO_TIMING.crest*1000);
+ setTimeout(()=>{$(".garden-crest",one)?.classList.add("crest-bloom")},(INTRO_TIMING.crest+.7)*1000);
+ setTimeout(()=>one.classList.add("letter-reveal"),INTRO_TIMING.lettering*1000);
+ setTimeout(()=>one.classList.add("garden-pullback"),INTRO_TIMING.pullback*1000);
+ setTimeout(()=>{one.classList.add("flowers-bloom");one.classList.add("garden-rise")},INTRO_TIMING.columns*1000);
+ setTimeout(()=>one.classList.add("garden-ambient"),INTRO_TIMING.ambient*1000);
+ setTimeout(()=>{startCanvas();one.classList.add("swarm-active")},INTRO_TIMING.butterflies*1000);
+ setTimeout(()=>one.classList.add("heart-settle"),INTRO_TIMING.heart*1000);
+ setTimeout(()=>{one.classList.add("heart-dissolve");stage.classList.add("garden-pan-right")},INTRO_TIMING.pan*1000);
+ setTimeout(()=>two.classList.add("couple-walk"),INTRO_TIMING.couple*1000);
+ setTimeout(finish,INTRO_TIMING.content*1000);
 }
 function preloadGate(){
  const gate=$("#curtain"),button=$("#open");if(!gate||!button)return;
@@ -65,14 +65,7 @@ function init(){
  addEventListener("resize",fitCanvas,{passive:true});
  document.addEventListener("visibilitychange",()=>{if(document.hidden)cancelAnimationFrame(raf);else if(started&&!done)startCanvas()});
  if(sessionStorage.getItem("royalGardenIntroPlayed")==="1"){stage.remove();done=true;revealContent();return}
- const observer=new MutationObserver(()=>{if(gateIsClosed())return;});observer.observe(document.body,{attributes:true,attributeFilter:["class"]});
- function gateIsClosed(){return document.body.classList.contains("gate-locked")}
- const oldFinish=finish;
- const wrapped=()=>{sessionStorage.setItem("royalGardenIntroPlayed","1");oldFinish()};
- stage.querySelector(".garden-skip").onclick=wrapped;
- // The timeline completion also records the once-per-session state.
- const originalRun=runTimeline;
- runTimeline=function(){originalRun();setTimeout(()=>sessionStorage.setItem("royalGardenIntroPlayed","1"),23050)};
+ // finish() records the session flag for both the full sequence and Skip intro.
 }
 document.addEventListener("DOMContentLoaded",init,{once:true});
 })();
