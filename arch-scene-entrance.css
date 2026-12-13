@@ -16,14 +16,14 @@
 .landing-crest-group:after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(110deg,transparent 38%,#fff9 49%,#D9A93B44 52%,transparent 62%);transform:translateX(-130%);animation:foil-sweep 1800ms ease-in-out 2400ms 1 both}
 @keyframes column-bloom{from{transform:scale(.72);opacity:0}to{transform:scale(1);opacity:1}}
 @keyframes foil-sweep{to{transform:translateX(130%)}}
-#stage.is-opening .scene-asset[data-id="peacock"]{animation:peacock-arrive 4s cubic-bezier(.22,1,.36,1) 3s both,peacock-roam 16s ease-in-out 7s infinite alternate}
+#stage.is-opening .scene-layer-room.is-nearby .scene-asset[data-id="peacock"]{animation:peacock-arrive 4s cubic-bezier(.22,1,.36,1) 3s both,peacock-roam 16s ease-in-out 7s infinite alternate}
 @media(prefers-reduced-motion:reduce){.scene-asset{opacity:1!important;transition:opacity .35s ease!important}.landing-crest-group:after{display:none!important}}
 
-#stage.is-opening .scene-asset[data-id="arch"]{animation:arch-bloom 1300ms cubic-bezier(.22,1,.36,1) both}
-#stage.is-opening .scene-asset[data-id="bushes"]{animation:rise-in 1200ms cubic-bezier(.22,1,.36,1) 180ms both}
-#stage.is-opening .scene-asset[data-id="water"]{animation:rise-in 1200ms cubic-bezier(.22,1,.36,1) 300ms both}
-#stage.is-opening .scene-asset[data-id="balustrade"]{animation:rise-in 1200ms cubic-bezier(.22,1,.36,1) 420ms both}
-.room-world.scene-zoom{transform:scale(1.035);transform-origin:50% 50%;transition:transform 2600ms ease-in-out}
+#stage.is-opening .scene-layer-room.is-nearby .scene-asset[data-id="arch"]{animation:arch-bloom 1300ms cubic-bezier(.22,1,.36,1) both}
+#stage.is-opening .scene-layer-room.is-nearby .scene-asset[data-id="bushes"]{animation:rise-in 1200ms cubic-bezier(.22,1,.36,1) 180ms both}
+#stage.is-opening .scene-layer-room.is-nearby .scene-asset[data-id="water"]{animation:rise-in 1200ms cubic-bezier(.22,1,.36,1) 300ms both}
+#stage.is-opening .scene-layer-room.is-nearby .scene-asset[data-id="balustrade"]{animation:rise-in 1200ms cubic-bezier(.22,1,.36,1) 420ms both}
+
 @keyframes arch-bloom{from{transform:scale(1.3)}to{transform:scale(1)}}
 @keyframes rise-in{from{transform:translateY(40px)}to{transform:translateY(0)}}
 
