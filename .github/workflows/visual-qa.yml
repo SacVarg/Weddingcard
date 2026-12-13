@@ -12,6 +12,9 @@ on:
       - '.github/workflows/visual-qa.yml'
 permissions:
   contents: read
+concurrency:
+  group: invitation-visual-qa-${{ github.ref }}
+  cancel-in-progress: true
 jobs:
   browser-qa:
     runs-on: ubuntu-latest
