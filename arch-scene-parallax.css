@@ -19,3 +19,16 @@
 
 /* Keep the hero couple and peacock in front of the balustrade, outside the copy wash. */
 .room-world[data-world-room="1"]:before{height:720px}
+
+/* The closing room lets the butterflies settle and slows the garden's ambient sway. */
+.room-world[data-world-room="8"]:before{height:720px}
+@keyframes fern-soft{to{transform:rotate(1.5deg)}}
+@keyframes leaves-soft{to{transform:rotate(1deg)}}
+@keyframes lotus-soft{to{transform:rotate(1deg)}}
+@keyframes peacock-soft{50%{transform:translateY(-2px)}}
+@keyframes butterfly-settle{to{transform:rotate(1deg) scaleX(1.02)}}
+#stage.is-open .scene-layer-room[data-layer-room="8"].is-nearby .scene-asset[data-id="fern"]{animation:fern-soft 8s ease-in-out infinite alternate}
+#stage.is-open .scene-layer-room[data-layer-room="8"].is-nearby .scene-asset[data-id="foliage-left"],#stage.is-open .scene-layer-room[data-layer-room="8"].is-nearby .scene-asset[data-id="foliage-right"]{animation:leaves-soft 10s ease-in-out infinite alternate}
+#stage.is-open .scene-layer-room[data-layer-room="8"].is-nearby .scene-asset[data-id="lotus"]{animation:lotus-soft 9s ease-in-out infinite alternate}
+#stage.is-open .scene-layer-room[data-layer-room="8"].is-nearby .scene-asset[data-id="peacock"]{animation:peacock-soft 8s ease-in-out infinite}
+#stage.is-open .scene-layer-room[data-layer-room="8"].is-nearby .scene-asset[data-id^="butterfly-closing"] img{animation:butterfly-settle 4s ease-in-out infinite alternate}
