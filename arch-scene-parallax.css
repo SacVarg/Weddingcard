@@ -4,7 +4,7 @@
 #scene-world{z-index:20}
 .room-world{background:radial-gradient(ellipse at 50% 45%,#EBC9AE35,transparent 58%)}
 .room-world:nth-child(even){background:radial-gradient(ellipse at 50% 45%,#D98A8F20,transparent 60%)}
-#stage.scene-zoom{scale:1.035;transform-origin:center;transition:scale 2600ms ease-in-out}
+#stage.scene-zoom{scale:1.035;transition:scale 2600ms ease-in-out}
 @media(prefers-reduced-motion:reduce){.scene-layer-track{transition:opacity .35s ease!important}#stage.scene-zoom{scale:1!important;transition:none!important}}
 
 #scene-loader{position:absolute;inset:0;z-index:95;display:grid;place-items:center;background:var(--paper);color:var(--gold);font-size:46px;pointer-events:auto}
