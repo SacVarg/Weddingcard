@@ -150,7 +150,9 @@ try {
       // Hash refresh and browser back/forward support.
       await page.goto(base + '#blessing', { waitUntil: 'domcontentloaded' });
       await page.reload({ waitUntil: 'domcontentloaded' });
-      if (await page.locator('[data-room="blessing"][aria-hidden="false"]').count() !== 1) throw new Error('Hard refresh with #blessing did not restore the correct room');
+      await page.waitForFunction(() => location.hash === '#blessing' && document.querySelector('[data-room="blessing"][aria-hidden="false"]')?.closest('.room-world')?.getAttribute('aria-hidden') === 'false', undefined, { timeout: 8000 });
+      const restored = await page.evaluate(() => ({ hash:location.hash, stageOpen:document.querySelector('#stage')?.classList.contains('is-open'), roomHidden:document.querySelector('[data-room="blessing"]')?.closest('.room-world')?.getAttribute('aria-hidden'), pending:document.querySelector('[data-room="blessing"]')?.className }));
+      if (!restored.stageOpen || restored.roomHidden !== 'false') throw new Error('Hard refresh with #blessing did not restore the correct room: ' + JSON.stringify(restored));
       await page.goto(base, { waitUntil: 'domcontentloaded' });
       await page.reload({ waitUntil: 'domcontentloaded' });
       if (await page.locator('#landing:visible').count() !== 1) throw new Error('Hard refresh without a hash did not restore landing');
