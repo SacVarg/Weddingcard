@@ -38,3 +38,10 @@
 @keyframes fern-sway{0%,100%{rotate:-3deg}50%{rotate:3deg}}
 
 .garden-lotus{z-index:6}
+
+.garden-one .garden-arch,.garden-one .garden-bushes,.garden-one .garden-water{transition:translate 3s ease-in-out,opacity 1.2s}
+.garden-pan-right .garden-one .garden-arch{translate:-8% 0}
+.garden-pan-right .garden-one .garden-bushes{translate:-18% 0}
+.garden-pan-right .garden-one .garden-water{translate:-28% 0}
+.garden-one.heart-dissolve .garden-butterflies{transform:translateX(-38%);transition:opacity 1.4s,transform 1.4s}
+.garden-two .garden-lotus{left:38%;width:62%;bottom:4%}
