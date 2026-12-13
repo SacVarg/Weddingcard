@@ -31,7 +31,7 @@ try {
       await page.evaluate(() => document.fonts.ready);
       await page.waitForFunction(() => {
         const img = document.querySelector('.landing-crest');
-        const assets = [...document.querySelectorAll('.scene-asset img')];
+        const assets = [...document.querySelectorAll('.scene-layer-room.is-nearby .scene-asset img[src]')];
         return img?.complete && img.naturalWidth > 0 && assets.length > 0 && assets.every(x => x.complete && x.naturalWidth > 0);
       });
       await page.waitForSelector('#scene-loader', { state: 'detached', timeout: 10000 });
