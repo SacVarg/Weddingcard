@@ -46,7 +46,7 @@ try {
 
       for (const room of rooms) {
         const responseRoom = await page.goto(base + '#' + room, { waitUntil: 'domcontentloaded', timeout: 60000 });
-        if (!responseRoom || responseRoom.status() !== 200) throw new Error(`#${room} navigation returned HTTP ${responseRoom?.status()}`);
+        if (responseRoom && responseRoom.status() !== 200) throw new Error(`#${room} navigation returned HTTP ${responseRoom.status()}`);
         await page.waitForFunction(expected => {
           const stage = document.querySelector('#stage');
           const active = document.querySelector(`[data-room="${expected}"]`);
