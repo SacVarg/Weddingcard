@@ -169,7 +169,7 @@ try {
         await page.mouse.wheel(0, 180);
         await page.waitForTimeout(150);
         const scrollTop = await safeBox.evaluate(el => el.scrollTop);
-        if (scrollTop <= 0 || location.hash !== '#blessing') throw new Error('Room safe-area wheel scrolling did not work before room navigation');
+        if (scrollTop <= 0 || new URL(page.url()).hash !== '#blessing') throw new Error('Room safe-area wheel scrolling did not work before room navigation');
         checks.interactions.safeAreaScroll = { ...safeMetrics, scrollTop };
       } else checks.interactions.safeAreaScroll = { ...safeMetrics, note:'content fits without internal scrolling' };
 
