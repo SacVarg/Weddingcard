@@ -34,7 +34,19 @@ function startCanvas(){fitCanvas();if(!particles.length)initParticles();const fr
 function animate(el,keyframes,duration,delay=0,easing="cubic-bezier(.22,1,.36,1)"){if(!el||reduced)return;el.animate(keyframes,{duration,delay,easing,fill:"both"})}
 function show(el){if(el)el.classList.add("is-visible")}
 function finish(){if(done)return;done=true;sessionStorage.setItem("royalGardenIntroPlayed","1");cancelAnimationFrame(raf);stage.classList.add("garden-exit");document.body.classList.remove("garden-intro-active");setTimeout(()=>{stage.remove();revealContent()},900)}
-function revealContent(){const sections=[...document.querySelectorAll("main>section")];if(reduced){sections.forEach(s=>s.classList.add("garden-content-in"));return}sections.forEach((s,i)=>{s.classList.add("garden-content-in");s.style.setProperty("--garden-delay",(i*120)+"ms")})}
+function revealContent(){
+ const sections=[...document.querySelectorAll("main>section")];
+ sections.forEach(section=>{
+  section.classList.add("garden-scroll-scene");
+  const frame=document.createElement("div");frame.className="garden-scroll-arch";frame.setAttribute("aria-hidden","true");section.prepend(frame);
+ });
+ if(reduced){sections.forEach(section=>section.classList.add("garden-scroll-in"));return}
+ if(!("IntersectionObserver"in window)){sections.forEach(section=>section.classList.add("garden-scroll-in"));return}
+ const io=new IntersectionObserver(entries=>entries.forEach(entry=>{
+  if(entry.isIntersecting){entry.target.classList.add("garden-scroll-in");io.unobserve(entry.target)}
+ }),{threshold:.12,rootMargin:"0px 0px -8% 0px"});
+ sections.forEach(section=>io.observe(section));
+}
 function runTimeline(){
  if(started)return;started=true;introStartedAt=performance.now();document.body.classList.add("garden-intro-active");stage.classList.add("garden-running");
  if(reduced){stage.classList.add("garden-reduced");setTimeout(finish,2100);return}
