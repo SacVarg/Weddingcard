@@ -11,7 +11,7 @@ let stage,canvas,ctx,raf=0,started=false,done=false,particles=[],introStartedAt=
 function preload(){return Promise.all(ASSETS.map(src=>new Promise(resolve=>{const im=new Image();im.onload=resolve;im.onerror=resolve;im.src=asset(src)})))}
 function makeStage(){
  stage=document.createElement("div");stage.className="garden-intro";stage.setAttribute("aria-label","Royal garden wedding invitation opening");
- stage.innerHTML='<div class="garden-paper"></div><div class="garden-track"><div class="garden-panel garden-one"><img class="garden-arch" src="'+asset("arch.svg")+'" alt=""><img class="garden-crest" src="'+asset("crest.svg")+'" alt=""><div class="garden-hashtag">#MerinAndGheevar<span></span></div><img class="garden-left" src="'+asset("foliage-left.svg")+'" alt=""><img class="garden-right" src="'+asset("foliage-right.svg")+'" alt=""><img class="garden-parrot" src="'+asset("parrot.svg")+'" alt=""><img class="garden-balustrade" src="'+asset("balustrade.svg")+'" alt=""><img class="garden-bushes" src="'+asset("bushes.svg")+'" alt=""><img class="garden-peacock" src="'+asset("peacock.svg")+'" alt=""><img class="garden-water" src="'+asset("water-lotus.svg")+'" alt=""><canvas class="garden-butterflies" aria-hidden="true"></canvas></div><div class="garden-panel garden-two"><img class="garden-arch" src="'+asset("arch.svg")+'" alt=""><img class="garden-left" src="'+asset("foliage-left.svg")+'" alt=""><img class="garden-right" src="'+asset("foliage-right.svg")+'" alt=""><img class="garden-balustrade terracotta" src="'+asset("balustrade.svg")+'" alt=""><img class="garden-water" src="'+asset("water-lotus.svg")+'" alt=""><img class="garden-couple" src="'+asset("couple.svg")+'" alt=""></div></div><div class="garden-caption"><span>MERIN &amp; GHEEVAR</span><small>A CELEBRATION OF LOVE &amp; FAITH</small></div><button class="garden-skip" type="button">Skip intro ↗</button>';
+ stage.innerHTML='<div class="garden-paper"></div><div class="garden-track"><div class="garden-panel garden-one"><img class="garden-arch" src="'+asset("arch.svg")+'" alt=""><img class="garden-crest" src="'+asset("crest.svg")+'" alt=""><div class="garden-hashtag">MERIN &amp; GHEEVAR<span></span></div><img class="garden-left" src="'+asset("foliage-left.svg")+'" alt=""><img class="garden-right" src="'+asset("foliage-right.svg")+'" alt=""><img class="garden-parrot" src="'+asset("parrot.svg")+'" alt=""><img class="garden-balustrade" src="'+asset("balustrade.svg")+'" alt=""><img class="garden-bushes" src="'+asset("bushes.svg")+'" alt=""><img class="garden-peacock" src="'+asset("peacock.svg")+'" alt=""><img class="garden-water" src="'+asset("water-lotus.svg")+'" alt=""><canvas class="garden-butterflies" aria-hidden="true"></canvas></div><div class="garden-panel garden-two"><img class="garden-arch" src="'+asset("arch.svg")+'" alt=""><img class="garden-left" src="'+asset("foliage-left.svg")+'" alt=""><img class="garden-right" src="'+asset("foliage-right.svg")+'" alt=""><img class="garden-balustrade terracotta" src="'+asset("balustrade.svg")+'" alt=""><img class="garden-water" src="'+asset("water-lotus.svg")+'" alt=""><img class="garden-couple" src="'+asset("couple.svg")+'" alt=""></div></div><div class="garden-caption"><span>MERIN &amp; GHEEVAR</span><small>A CELEBRATION OF LOVE &amp; FAITH</small></div><button class="garden-skip" type="button">Skip intro ↗</button>';
  document.body.append(stage);canvas=$(".garden-butterflies",stage);ctx=canvas.getContext("2d",{alpha:true});
 }
 function fitCanvas(){if(!canvas||!ctx)return;const r=canvas.getBoundingClientRect(),d=Math.min(devicePixelRatio||1,1.5);canvas.width=Math.round(r.width*d);canvas.height=Math.round(r.height*d);ctx.setTransform(d,0,0,d,0,0)}
@@ -40,7 +40,7 @@ function runTimeline(){
  if(reduced){stage.classList.add("garden-reduced");setTimeout(finish,2100);return}
  const one=$(".garden-one",stage),two=$(".garden-two",stage);
  setTimeout(()=>show($(".garden-crest",one)),INTRO_TIMING.crest*1000);
- setTimeout(()=>{$(".garden-crest",one)?.classList.add("crest-bloom")},(INTRO_TIMING.crest+.7)*1000);
+ setTimeout(()=>{$(".garden-crest",one)?.classList.add("crest-bloom");one.classList.add("crest-florals")},(INTRO_TIMING.crest+.7)*1000);
  setTimeout(()=>one.classList.add("letter-reveal"),INTRO_TIMING.lettering*1000);
  setTimeout(()=>one.classList.add("garden-pullback"),INTRO_TIMING.pullback*1000);
  setTimeout(()=>{one.classList.add("flowers-bloom");one.classList.add("garden-rise")},INTRO_TIMING.columns*1000);
@@ -67,5 +67,6 @@ function init(){
  if(sessionStorage.getItem("royalGardenIntroPlayed")==="1"){stage.remove();done=true;revealContent();return}
  // finish() records the session flag for both the full sequence and Skip intro.
 }
+window.setupAurora=()=>{};window.setupFinale=()=>{};
 document.addEventListener("DOMContentLoaded",init,{once:true});
 })();
