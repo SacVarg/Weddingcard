@@ -34,6 +34,7 @@ try {
         const assets = [...document.querySelectorAll('.scene-asset img')];
         return img?.complete && img.naturalWidth > 0 && assets.length > 0 && assets.every(x => x.complete && x.naturalWidth > 0);
       });
+      await page.waitForSelector('#scene-loader', { state: 'detached', timeout: 10000 });
       const stageInfo = await page.locator('#stage').evaluate(el => {
         const r = el.getBoundingClientRect();
         return { x:r.x, y:r.y, width:r.width, height:r.height, scale:getComputedStyle(el).transform };
