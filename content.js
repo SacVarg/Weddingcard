@@ -51,7 +51,7 @@ window.WEDDING_CONTENT = {
   calendarDescription:"The Varghese family warmly invites you to celebrate the engagement of Merin and Gheevar. The wedding celebrations follow on 2 January 2027.",
   sourceCopy: {
     gateEyebrow:"AN ENGAGEMENT CELEBRATION", gateLine:"The Varghese family invites you", gateDate:"28 DECEMBER 2026 · KERALA, INDIA",
-    heroEyebrow:"✧ WITH THE BLESSINGS OF THE VAR​​GHESE FAMILY ✧", heroLocation:"KERALA · INDIA",
+    heroEyebrow:"✧ WITH THE BLESSINGS OF THE VARGHESE FAMILY ✧", heroLocation:"KERALA · INDIA",
     blessingEyebrow:"A THREEFOLD CORD", brideIndex:"I · THE BRIDE", groomIndex:"II · THE GROOM",
     eventsEyebrow:"THE ENGAGEMENT · WITH WEDDING CELEBRATIONS TO FOLLOW", eventsIntro:"We would be honoured to have you with us.", eventsHint:"SCROLL TO MOVE THROUGH THE CELEBRATIONS →",
     countdownEyebrow:"THE MOMENT WE HAVE BEEN WAITING FOR", calendarButton:"Add to Calendar ↓",
