@@ -49,5 +49,17 @@ window.WEDDING_CONTENT = {
     german:"Mit Liebe aus Deutschland"
   },
   calendarDescription:"With love, Merin & Gheevar invite you to celebrate with their families.",
+  sourceCopy: {
+    gateEyebrow:"A CELEBRATION OF LOVE & FAITH", gateLine:"A moment made for you", gateDate:"02 JANUARY 2027 · KERALA, INDIA",
+    heroEyebrow:"✧ WITH THE BLESSINGS OF OUR FAMILIES ✧", heroLocation:"KERALA · INDIA",
+    blessingEyebrow:"A THREEFOLD CORD", brideIndex:"I · THE BRIDE", groomIndex:"II · THE GROOM",
+    eventsEyebrow:"FOUR MOMENTS · ONE BEAUTIFUL BEGINNING", eventsIntro:"We would be honoured to have you with us.", eventsHint:"SCROLL TO MOVE THROUGH THE CELEBRATIONS →",
+    countdownEyebrow:"THE MOMENT WE HAVE BEEN WAITING FOR", calendarButton:"Add to Calendar ↓",
+    venuesEyebrow:"FIND YOUR WAY TO THE CELEBRATIONS", venuesIntro:"Scan a venue code or open the map for directions.", mapButton:"Open in Maps ↗", qrCaption:"SCAN FOR DIRECTIONS",
+    galleryEyebrow:"LITTLE MOMENTS, A LIFETIME OF LOVE", galleryButton:"Open the photo gallery ＋", galleryClose:"Close the photo gallery −",
+    liveEyebrow:"TO THOSE NEAR & FAR", liveReady:"Watch Live ↗", livePending:"Link coming soon ✧",
+    closingEyebrow:"WITH GRATITUDE & JOY", footer:"MERIN & GHEEVAR · 2027", footerLine:"MADE WITH LOVE & BLESSINGS",
+    music:"Music", musicPlaying:"Playing", musicPrompt:"Tap for music", musicPaused:"Paused"
+  },
   musicSrc:"assets/music.mp3"
 };
