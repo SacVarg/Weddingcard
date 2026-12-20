@@ -1,4 +1,0 @@
-html,body{height:100%;overflow:hidden}body{height:100dvh;overflow:hidden;overscroll-behavior:none}#stage-viewport{height:100dvh}
-/* Keep vertical gestures available to the invitation controller on the landing screen. */
-#landing{touch-action:none}
-.room-safe{touch-action:pan-y}
