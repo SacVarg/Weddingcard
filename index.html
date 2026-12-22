@@ -1974,6 +1974,108 @@ body{background:var(--nav1);color:#E9DFC6;}
   .closing-heart-wrap.in .heart-fill{opacity:1!important;transform:none!important;filter:none!important;}
 }
 
+/* ============================================================
+   PAGE TRANSITIONS — cinematic page-turn / fold / glide
+   ============================================================ */
+
+/* Each section gets a transition layer */
+.section{position:relative;overflow:hidden;}
+
+/* Page turn overlay — sits on top during navigation */
+.page-turn{
+  position:fixed;inset:0;z-index:9999;pointer-events:none;
+  background:
+    linear-gradient(180deg,rgba(5,12,26,.95) 0%,rgba(8,16,34,.9) 50%,rgba(5,12,26,.95) 100%),
+    var(--damask);
+  background-repeat:no-repeat,repeat;
+  background-size:cover,140px;
+  transform-origin:center right;
+  transform:scaleX(0);
+  will-change:transform;
+}
+.page-turn.reverse{transform-origin:center left;}
+.page-turn.active{
+  animation:pageTurnForward 1.2s var(--ease-luxe) forwards;
+}
+.page-turn.reverse.active{
+  animation:pageTurnReverse 1.2s var(--ease-luxe) forwards;
+}
+
+/* Fold variant — diagonal fold */
+.page-fold{
+  position:fixed;inset:0;z-index:9999;pointer-events:none;
+  background:
+    linear-gradient(135deg,rgba(5,12,26,.95) 0%,rgba(8,16,34,.9) 50%,rgba(5,12,26,.95) 100%),
+    var(--damask);
+  background-repeat:no-repeat,repeat;
+  background-size:cover,140px;
+  clip-path:polygon(0 0,100% 0,100% 0,0 100%);
+  will-change:clip-path;
+}
+.page-fold.active{
+  animation:pageFold 1.1s var(--ease-spring) forwards;
+}
+
+/* Glide variant — horizontal slide with depth */
+.page-glide{
+  position:fixed;inset:0;z-index:9999;pointer-events:none;
+  display:flex;align-items:center;justify-content:center;
+  background:rgba(5,12,26,.92);
+}
+.page-glide::before{
+  content:"";width:100%;height:100%;
+  background:
+    linear-gradient(90deg,rgba(201,162,39,.12) 1px,transparent 1px),
+    linear-gradient(rgba(201,162,39,.12) 1px,transparent 1px);
+  background-size:40px 40px;
+  mask-image:linear-gradient(90deg,transparent,black 20%,black 80%,transparent);
+  transform:translateX(-100%);
+  will-change:transform;
+  animation:glideSweep 1s var(--ease-luxe) forwards;
+}
+.page-glide.reverse::before{transform:translateX(100%);animation:glideSweepRev 1s var(--ease-luxe) forwards;}
+.page-glide .glide-content{
+  position:relative;z-index:1;
+  display:flex;flex-direction:column;align-items:center;gap:16px;color:var(--gild-hi);
+  text-align:center;padding:0 40px;
+}
+.page-glide .glide-title{font-family:var(--display);font-size:clamp(2rem,5vw,3.5rem);font-weight:400;line-height:1.1;}
+.page-glide .glide-sub{color:var(--gild-soft);font-size:clamp(1rem,1.5vw,1.2rem);}
+
+/* Keyframes */
+@keyframes pageTurnForward{
+  0%{transform:scaleX(0);opacity:1}
+  45%{transform:scaleX(1);opacity:1}
+  55%{transform:scaleX(1);opacity:1}
+  100%{transform:scaleX(0);transform-origin:center left;opacity:0}
+}
+@keyframes pageTurnReverse{
+  0%{transform:scaleX(0);opacity:1}
+  45%{transform:scaleX(1);opacity:1}
+  55%{transform:scaleX(1);opacity:1}
+  100%{transform:scaleX(0);transform-origin:center right;opacity:0}
+}
+@keyframes pageFold{
+  0%{clip-path:polygon(0 0,100% 0,100% 0,0 100%);opacity:1}
+  50%{clip-path:polygon(0 0,100% 0,0 100%,0 100%);opacity:1}
+  100%{clip-path:polygon(0 0,0 0,0 100%,0 100%);opacity:0}
+}
+@keyframes glideSweep{
+  0%{transform:translateX(-100%)}
+  50%{transform:translateX(0)}
+  100%{transform:translateX(100%)}
+}
+@keyframes glideSweepRev{
+  0%{transform:translateX(100%)}
+  50%{transform:translateX(0)}
+  100%{transform:translateX(-100%)}
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion:reduce){
+  .page-turn,.page-fold,.page-glide{display:none!important;}
+}
+
 </style>
 <noscript><style>.opening{display:none!important}body.locked{overflow:auto!important}.js .reveal,.js .reveal-fade,.js .reveal-scale{opacity:1!important;transform:none!important}.story-viewport{overflow-x:auto}.music-control{display:none!important}</style></noscript>
 </head>
@@ -2318,7 +2420,6 @@ body{background:var(--nav1);color:#E9DFC6;}
     <a class="nav-link nav-featured" href="#engagement" data-nav-link="engagement">Engagement</a>
     <a class="nav-link" href="#wedding" data-nav-link="wedding">Wedding</a>
     <a class="nav-link" href="#story" data-nav-link="story">Our Story</a>
-    <a class="nav-link" href="#venues" data-nav-link="venues">Venues</a>
   </nav>
 
   <div class="nav-actions">
@@ -2348,7 +2449,6 @@ body{background:var(--nav1);color:#E9DFC6;}
       <a href="#engagement" class="m-featured"><small>04</small>Engagement</a>
       <a href="#wedding"><small>05</small>Wedding</a>
       <a href="#story"><small>06</small>Our Story</a>
-      <a href="#venues"><small>07</small>Venues</a>
     </nav>
     <p class="mobile-menu-foot">28 December 2026 &nbsp;·&nbsp; 02 January 2027<br>Kerala, India</p>
   </div>
@@ -2974,72 +3074,6 @@ body{background:var(--nav1);color:#E9DFC6;}
         <button class="story-arrow next" id="storyNext" type="button" aria-label="Next moment"><svg class="icon" aria-hidden="true"><use href="#ic-chevron-right"/></svg></button>
       </div>
     </div>
-  </div>
-</section>
-
-<!-- VENUES -->
-<section class="section venues" id="venues" data-nav="venues" aria-labelledby="venues-title">
-  <svg class="venues-floral left" viewBox="0 0 420 560" aria-hidden="true"><use href="#wd-bouquet"/></svg>
-  <svg class="venues-floral right" viewBox="0 0 420 560" aria-hidden="true"><use href="#wd-bouquet"/></svg>
-
-  <div class="container">
-    <div class="section-head">
-      <p class="eyebrow reveal-fade">Find Your Way</p>
-      <h2 class="display reveal" id="venues-title">The places where <em>we celebrate.</em></h2>
-      <p class="lede reveal">Four cherished destinations, each waiting to welcome you with open arms.</p>
-    </div>
-
-    <div class="venue-grid">
-      <article class="venue-card reveal" aria-labelledby="venue-1-name">
-        <div class="venue-top"><span class="venue-num">01</span><span class="venue-badge"><svg class="icon" aria-hidden="true"><use href="#ic-ring"/></svg> Engagement</span></div>
-        <span class="venue-icon" aria-hidden="true"><svg viewBox="0 0 48 48"><use href="#ic-church"/></svg></span>
-        <h3 class="venue-name" id="venue-1-name">Little Flower Syro-Malabar Church</h3>
-        <address class="venue-address">Kurumassery, Angamaly, Kerala</address>
-        <p class="venue-event"><span>Monday, 28 December 2026</span><span class="sep" aria-hidden="true"></span><span>4:30 PM</span></p>
-        <div class="venue-actions">
-          <a class="btn btn-gold btn-sm" href="https://www.google.com/maps/dir/?api=1&amp;destination=Little%20Flower%20Syro-Malabar%20Church%2C%20Kurumassery%2C%20Angamaly%2C%20Kerala&amp;destination_place_id=ChIJzTuAVrsFCDsRaEX6I_jol-o" target="_blank" rel="noopener noreferrer"><svg class="icon" aria-hidden="true"><use href="#ic-pin"/></svg> Get Directions</a>
-          <button class="text-link" type="button" data-ics="engagement-ceremony">Add to calendar <svg class="icon" aria-hidden="true"><use href="#ic-calendar"/></svg></button>
-        </div>
-      </article>
-
-      <article class="venue-card reveal" aria-labelledby="venue-2-name">
-        <div class="venue-top"><span class="venue-num">02</span><span class="venue-badge"><svg class="icon" aria-hidden="true"><use href="#ic-heart"/></svg> Engagement Reception</span></div>
-        <span class="venue-icon" aria-hidden="true"><svg viewBox="0 0 48 48"><use href="#ic-hall"/></svg></span>
-        <h3 class="venue-name" id="venue-2-name">Kurumassery Panchayath Community Hall</h3>
-        <address class="venue-address">Kurumassery, Kerala</address>
-        <p class="venue-event"><span>Monday, 28 December 2026</span><span class="sep" aria-hidden="true"></span><span>6:30 PM</span></p>
-        <div class="venue-actions">
-          <a class="btn btn-gold btn-sm" href="https://www.google.com/maps/dir/?api=1&amp;destination=Kurumassery%20Panchayath%20Community%20Hall%2C%20Kurumassery%2C%20Kerala&amp;destination_place_id=ChIJTUrssaQFCDsRwMat_Pi7Cm0" target="_blank" rel="noopener noreferrer"><svg class="icon" aria-hidden="true"><use href="#ic-pin"/></svg> Get Directions</a>
-          <button class="text-link" type="button" data-ics="engagement-reception">Add to calendar <svg class="icon" aria-hidden="true"><use href="#ic-calendar"/></svg></button>
-        </div>
-      </article>
-
-      <article class="venue-card reveal" aria-labelledby="venue-3-name">
-        <div class="venue-top"><span class="venue-num">03</span><span class="venue-badge"><svg class="icon" aria-hidden="true"><use href="#ic-ring"/></svg> The Wedding</span></div>
-        <span class="venue-icon" aria-hidden="true"><svg viewBox="0 0 48 48"><use href="#ic-church"/></svg></span>
-        <h3 class="venue-name" id="venue-3-name">Galeelakunnu St. Mary's Jacobite Syrian Church</h3>
-        <address class="venue-address">Ooramana, Ernakulam, Kerala</address>
-        <p class="venue-event"><span>Saturday, 02 January 2027</span><span class="sep" aria-hidden="true"></span><span>2:30 PM</span></p>
-        <div class="venue-actions">
-          <a class="btn btn-gold btn-sm" href="https://www.google.com/maps/dir/?api=1&amp;destination=Galeelakunnu%20St.%20Mary%27s%20Jacobite%20Syrian%20Church%2C%20Ooramana%2C%20Ernakulam%2C%20Kerala&amp;destination_place_id=ChIJUU5LSkzeBzsRW2PwLwfTf78" target="_blank" rel="noopener noreferrer"><svg class="icon" aria-hidden="true"><use href="#ic-pin"/></svg> Get Directions</a>
-          <button class="text-link" type="button" data-ics="wedding-ceremony">Add to calendar <svg class="icon" aria-hidden="true"><use href="#ic-calendar"/></svg></button>
-        </div>
-      </article>
-
-      <article class="venue-card reveal" aria-labelledby="venue-4-name">
-        <div class="venue-top"><span class="venue-num">04</span><span class="venue-badge"><svg class="icon" aria-hidden="true"><use href="#ic-heart"/></svg> Wedding Reception</span></div>
-        <span class="venue-icon" aria-hidden="true"><svg viewBox="0 0 48 48"><use href="#ic-hall"/></svg></span>
-        <h3 class="venue-name" id="venue-4-name">The ARC Convention Center</h3>
-        <address class="venue-address">Poothrika, Aikaranad South, Kerala</address>
-        <p class="venue-event"><span>Saturday, 02 January 2027</span><span class="sep" aria-hidden="true"></span><span>6:30 PM</span></p>
-        <div class="venue-actions">
-          <a class="btn btn-gold btn-sm" href="https://www.google.com/maps/dir/?api=1&amp;destination=The%20ARC%20Convention%20Center%2C%20Poothrika%2C%20Aikaranad%20South%2C%20Kerala&amp;destination_place_id=ChIJGX9h5yDfBzsR5VAuLADnUQY" target="_blank" rel="noopener noreferrer"><svg class="icon" aria-hidden="true"><use href="#ic-pin"/></svg> Get Directions</a>
-          <button class="text-link" type="button" data-ics="wedding-reception">Add to calendar <svg class="icon" aria-hidden="true"><use href="#ic-calendar"/></svg></button>
-        </div>
-      </article>
-    </div>
-
-    <p class="venues-note reveal-fade"><svg class="icon" aria-hidden="true"><use href="#ic-pin"/></svg> Tap “Get Directions” to open Google Maps on your phone.</p>
   </div>
 </section>
 
