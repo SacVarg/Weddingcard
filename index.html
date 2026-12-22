@@ -2312,6 +2312,55 @@ html{overscroll-behavior-y:none;}
   .page-transition{display:none!important;}
 }
 
+/* ============================================================
+   3D PAGE-TURN LEAF — mirrors the opening hardcover turn
+   ============================================================ */
+.js #main > section{touch-action:pan-y;}
+.js #main > section#story{touch-action:auto;}
+body.page-turning{-webkit-user-select:none;user-select:none;cursor:grabbing;}
+
+.pt-stage{
+  perspective:clamp(1500px,150vw,2400px);
+  perspective-origin:50% 50%;
+  touch-action:none;
+}
+.pt-stage .pt-leaf{
+  position:absolute;inset:0;
+  transform-origin:left center;
+  transform-style:preserve-3d;
+  -webkit-backface-visibility:hidden;backface-visibility:hidden;
+  will-change:transform;
+  background:#071226;
+  box-shadow:0 0 90px rgba(0,0,0,.6);
+  pointer-events:none;
+}
+.pt-leaf-page{
+  position:absolute;inset:0;overflow:hidden;background:#071226;
+  pointer-events:none;
+}
+.pt-leaf-page > section{
+  display:block!important;visibility:visible!important;
+  position:relative;width:100%;margin:0;
+}
+.pt-leaf-shade{
+  position:absolute;inset:0;pointer-events:none;opacity:0;
+  background:linear-gradient(90deg,rgba(2,6,16,0) 26%,rgba(2,6,16,.5) 72%,rgba(2,6,16,.88) 100%);
+}
+.pt-leaf-edge{
+  position:absolute;top:0;bottom:0;right:0;width:clamp(14px,2vw,26px);
+  pointer-events:none;opacity:0;
+  background:linear-gradient(90deg,rgba(231,199,106,0),rgba(231,199,106,.62) 55%,rgba(255,246,214,.92));
+  box-shadow:0 0 28px rgba(231,199,106,.45);
+}
+.pt-leaf-spine{
+  position:absolute;top:0;bottom:0;left:0;width:clamp(18px,2.6vw,34px);
+  pointer-events:none;opacity:0;
+  background:linear-gradient(90deg,rgba(0,0,0,.65),rgba(0,0,0,.22) 45%,transparent);
+}
+@media (prefers-reduced-motion:reduce){
+  .pt-stage{display:none!important;}
+}
+
 </style>
 <noscript><style>.opening{display:none!important}body.locked{overflow:auto!important}.js .reveal,.js .reveal-fade,.js .reveal-scale{opacity:1!important;transform:none!important}.story-viewport{overflow-x:auto}.music-control{display:none!important}</style></noscript>
 </head>
@@ -5158,10 +5207,12 @@ html{overscroll-behavior-y:none;}
       }
     });
 
-    /* ----- Interactive page-turn book -----
-       Each top-level section is its own page. Only the current page is
-       rendered; readers move through the invitation with an explicit
-       page-turn (tap, drag, swipe, keyboard) or the navigation menu. */
+    /* ----- Interactive 3D page-turn book -----
+       Each top-level section is its own page. Readers move through the
+       invitation by tapping the page, pulling it across the screen,
+       swiping, arrow keys, the dock, or the navigation menu. The turning
+       leaf is a 3D copy of the page hinged at the spine, echoing the
+       opening hardcover's turn. */
     var pages = $$('#main > section');
     var pageById = {};
     var pageLabels = {
@@ -5179,7 +5230,9 @@ html{overscroll-behavior-y:none;}
     var currentPage = -1;
     var activePageId = '';
     var transitioning = false;
-    var TRANSITION_MS = 1200;
+    var TURN_MS = 1200;
+    var activeStage = null;
+    var gesture = null;
 
     pages.forEach(function (el, i) { pageById[el.id] = i; });
 
@@ -5191,13 +5244,15 @@ html{overscroll-behavior-y:none;}
       rootEl.style.scrollBehavior = previous;
     }
 
-    function scrollPageTop() {
+    function setScrollInstant(y) {
       var rootEl = document.documentElement;
       var previous = rootEl.style.scrollBehavior;
       rootEl.style.scrollBehavior = 'auto';
-      try { window.scrollTo(0, 0); } catch (err) {}
+      try { window.scrollTo(0, Math.max(0, y || 0)); } catch (err) { window.scrollTo(0, 0); }
       rootEl.style.scrollBehavior = previous;
     }
+
+    function scrollPageTop() { setScrollInstant(0); }
 
     function writeHash(href, page) {
       if (!history.replaceState || !page) return;
@@ -5304,12 +5359,120 @@ html{overscroll-behavior-y:none;}
       }
     }
 
-    function buildPageTurn(reverse) {
-      var root = document.createElement('div');
-      root.className = 'page-transition pt-turn' + (reverse ? ' reverse' : '');
-      root.setAttribute('aria-hidden', 'true');
-      root.innerHTML = '<div class="pt-sheet"><span class="pt-sheet-curl"></span></div>';
-      return root;
+    /* ---------- 3D turning leaf ---------- */
+    function prepClone(pageEl, scrollY) {
+      var clone = pageEl.cloneNode(true);
+      clone.classList.remove('page-hidden');
+      clone.removeAttribute('aria-hidden');
+      clone.style.marginTop = (-Math.max(0, scrollY || 0)) + 'px';
+      clone.style.minHeight = '100vh';
+      var reveals = clone.querySelectorAll('.reveal, .reveal-fade, .reveal-scale');
+      for (var i = 0; i < reveals.length; i++) {
+        reveals[i].classList.add('in');
+        reveals[i].style.transition = 'none';
+      }
+      return clone;
+    }
+
+    function buildTurnStage(pageEl, scrollY, reverse) {
+      var stage = document.createElement('div');
+      stage.className = 'page-transition pt-stage' + (reverse ? ' reverse' : ' forward');
+      stage.setAttribute('aria-hidden', 'true');
+      var leaf = document.createElement('div');
+      leaf.className = 'pt-leaf';
+      var pageWrap = document.createElement('div');
+      pageWrap.className = 'pt-leaf-page';
+      pageWrap.appendChild(prepClone(pageEl, scrollY));
+      var shade = document.createElement('span'); shade.className = 'pt-leaf-shade';
+      var edge = document.createElement('span'); edge.className = 'pt-leaf-edge';
+      var spine = document.createElement('span'); spine.className = 'pt-leaf-spine';
+      leaf.appendChild(pageWrap);
+      leaf.appendChild(shade);
+      leaf.appendChild(edge);
+      leaf.appendChild(spine);
+      stage.appendChild(leaf);
+      return stage;
+    }
+
+    function applyTurnVisual(stage, angle) {
+      if (!stage) return;
+      var leaf = stage.querySelector('.pt-leaf');
+      if (!leaf) return;
+      var shade = leaf.querySelector('.pt-leaf-shade');
+      var edge = leaf.querySelector('.pt-leaf-edge');
+      var spine = leaf.querySelector('.pt-leaf-spine');
+      var p = clamp(Math.abs(angle) / 92, 0, 1);
+      leaf.style.transform = 'rotateY(' + angle.toFixed(2) + 'deg)';
+      if (shade) shade.style.opacity = (p * 0.62).toFixed(3);
+      if (edge) edge.style.opacity = (p * 0.9).toFixed(3);
+      if (spine) spine.style.opacity = (p * 0.85).toFixed(3);
+    }
+
+    function tweenTurn(stage, fromAngle, toAngle, duration, done) {
+      if (!stage) { if (done) done(); return; }
+      var leaf = stage.querySelector('.pt-leaf');
+      var parts = leaf ? leaf.querySelectorAll('.pt-leaf-shade, .pt-leaf-edge, .pt-leaf-spine') : [];
+      var ease = 'cubic-bezier(.55,.04,.26,1)';
+      applyTurnVisual(stage, fromAngle);
+      if (leaf) leaf.style.transition = 'transform ' + duration + 'ms ' + ease;
+      for (var i = 0; i < parts.length; i++) parts[i].style.transition = 'opacity ' + duration + 'ms ' + ease;
+      void (leaf && leaf.offsetWidth);
+      var finished = false;
+      var timer = 0;
+      function finish() {
+        if (finished) return;
+        finished = true;
+        window.clearTimeout(timer);
+        if (done) done();
+      }
+      window.requestAnimationFrame(function () {
+        if (!stage.parentNode) { finish(); return; }
+        applyTurnVisual(stage, toAngle);
+      });
+      timer = window.setTimeout(finish, duration + 80);
+      if (leaf) {
+        leaf.addEventListener('transitionend', function onEnd(ev) {
+          if (ev.target !== leaf || ev.propertyName !== 'transform') return;
+          leaf.removeEventListener('transitionend', onEnd);
+          finish();
+        });
+      }
+    }
+
+    function finishTurn(stage) {
+      if (stage && stage.parentNode) stage.parentNode.removeChild(stage);
+      if (activeStage === stage) activeStage = null;
+      document.body.classList.remove('page-turning');
+      transitioning = false;
+      requestScrollUpdate();
+    }
+
+    function runProgrammaticTurn(index, reverse, href) {
+      transitioning = true;
+      document.body.classList.add('page-turning');
+      var fromIndex = currentPage;
+      var dest = pages[index];
+      var scrollY = window.scrollY || 0;
+      var stage;
+      if (!reverse) {
+        stage = buildTurnStage(pages[fromIndex], scrollY, false);
+        activeStage = stage;
+        document.body.appendChild(stage);
+        applyTurnVisual(stage, 0);
+        showPage(index);
+        writeHash(href, dest);
+        tweenTurn(stage, 0, -163, TURN_MS, function () { finishTurn(stage); });
+      } else {
+        stage = buildTurnStage(pages[index], 0, true);
+        activeStage = stage;
+        document.body.appendChild(stage);
+        applyTurnVisual(stage, -110);
+        tweenTurn(stage, -110, 0, TURN_MS, function () {
+          showPage(index);
+          writeHash(href, dest);
+          finishTurn(stage);
+        });
+      }
     }
 
     function goToPage(index, opts) {
@@ -5330,30 +5493,7 @@ html{overscroll-behavior-y:none;}
         writeHash(opts.href, page);
         return;
       }
-
-      transitioning = true;
-      document.body.classList.add('page-turning');
-      var overlay = buildPageTurn(reverse);
-      document.body.appendChild(overlay);
-
-      var swapped = false;
-      function swapPage() {
-        if (swapped) return;
-        swapped = true;
-        showPage(index);
-        writeHash(opts.href, page);
-      }
-
-      // The page is swapped while the turning leaf fully covers the viewport.
-      var swapTimer = window.setTimeout(swapPage, Math.round(TRANSITION_MS * 0.5));
-      window.setTimeout(function () {
-        swapPage();
-        window.clearTimeout(swapTimer);
-        if (overlay.parentNode) overlay.parentNode.removeChild(overlay);
-        document.body.classList.remove('page-turning');
-        transitioning = false;
-        requestScrollUpdate();
-      }, TRANSITION_MS + 40);
+      runProgrammaticTurn(index, reverse, opts.href);
     }
 
     function nudgeTurn(dir) {
@@ -5384,12 +5524,100 @@ html{overscroll-behavior-y:none;}
       goToPage(currentPage - 1, { reverse: true });
     }
 
-    function swipeAllowed(target) {
-      if (!target || !target.closest) return true;
-      return !target.closest('.story-viewport, .story-carousel, .tassel, .tassel-stage, .lightbox, .mobile-menu, input, textarea, select, button, a, [role="button"], [contenteditable="true"]');
+    /* ---------- Pull-the-page drag sessions ---------- */
+    function beginDragSession(dir, startX) {
+      var fromIndex = currentPage;
+      var destIndex = dir === 'next'
+        ? (currentPage >= pages.length - 1 ? 0 : currentPage + 1)
+        : currentPage - 1;
+      if (destIndex < 0 || destIndex === fromIndex) return null;
+
+      var savedScroll = window.scrollY || 0;
+      transitioning = true;
+      document.body.classList.add('page-turning');
+      var stage;
+      if (dir === 'next') {
+        stage = buildTurnStage(pages[fromIndex], savedScroll, false);
+        document.body.appendChild(stage);
+        applyTurnVisual(stage, 0);
+        showPage(destIndex);
+      } else {
+        stage = buildTurnStage(pages[destIndex], 0, true);
+        document.body.appendChild(stage);
+        applyTurnVisual(stage, -90);
+      }
+      activeStage = stage;
+      return {
+        dir: dir,
+        fromIndex: fromIndex,
+        destIndex: destIndex,
+        stage: stage,
+        startX: startX,
+        savedScroll: savedScroll,
+        range: Math.max(260, Math.min(window.innerWidth * 0.55, 470)),
+        progress: 0,
+        angle: dir === 'next' ? 0 : -90
+      };
     }
 
-    /* ---------- Page-turner controls: click, drag, swipe, keys ---------- */
+    function updateDragSession(s, x) {
+      if (!s) return;
+      var dx = x - s.startX;
+      if (s.dir === 'next') {
+        s.progress = clamp(-dx / s.range, 0, 1);
+        s.angle = -112 * s.progress;
+      } else {
+        s.progress = clamp(dx / s.range, 0, 1);
+        s.angle = -90 + 90 * s.progress;
+      }
+      applyTurnVisual(s.stage, s.angle);
+    }
+
+    function cancelDragSession(s) {
+      if (!s) return;
+      if (s.dir === 'next') {
+        tweenTurn(s.stage, s.angle, 0, 420, function () {
+          showPage(s.fromIndex);
+          finishTurn(s.stage);
+          setScrollInstant(s.savedScroll);
+        });
+      } else {
+        tweenTurn(s.stage, s.angle, -92, 360, function () {
+          finishTurn(s.stage);
+        });
+      }
+    }
+
+    function completeDragSession(s) {
+      if (!s) return;
+      var target = s.dir === 'next' ? -163 : 0;
+      var duration = s.dir === 'next' ? 520 : 460;
+      tweenTurn(s.stage, s.angle, target, duration, function () {
+        if (s.dir === 'prev') {
+          showPage(s.destIndex);
+          writeHash(null, pages[s.destIndex]);
+        } else {
+          writeHash(null, pages[s.destIndex]);
+        }
+        finishTurn(s.stage);
+      });
+    }
+
+    function finishDragSession(s, vx) {
+      var complete;
+      if (s.dir === 'next') complete = s.progress >= 0.26 || vx < -0.42;
+      else complete = s.progress >= 0.26 || vx > 0.42;
+      if (complete) completeDragSession(s);
+      else cancelDragSession(s);
+    }
+
+    /* ---------- Tap, pull, swipe, keys ---------- */
+    function gestureAllowed(target) {
+      if (!target || !target.closest) return false;
+      if (!target.closest('#main')) return false;
+      return !target.closest('a, button, input, textarea, select, label, summary, [contenteditable="true"], [role="button"], [role="slider"], .page-turner, .site-header, .mobile-menu, .lightbox, .story-viewport, .story-carousel, .story-dots, .tassel, .tassel-stage, .skip-link, .site-footer');
+    }
+
     buildPageTurner();
     var suppressNextClick = false;
     var nextDrag = null;
@@ -5450,24 +5678,77 @@ html{overscroll-behavior-y:none;}
       pageNextBtn.addEventListener('pointercancel', endNextDrag);
     }
 
-    // Horizontal swipe on the page itself (touch & pen) — controls and carousels are left alone.
-    var swipeStart = null;
     document.addEventListener('pointerdown', function (e) {
-      if (transitioning || e.pointerType === 'mouse') return;
-      if (!swipeAllowed(e.target)) return;
-      swipeStart = { id: e.pointerId, x: e.clientX, y: e.clientY, time: Date.now() };
+      if (transitioning || !pages.length || gesture) return;
+      if (document.body.classList.contains('locked') || menuOpen) return;
+      var lb = $('#lightbox');
+      if (lb && lb.classList.contains('open')) return;
+      if (e.pointerType === 'mouse' && e.button !== 0) return;
+      if (e.isPrimary === false) return;
+      if (!gestureAllowed(e.target)) return;
+      gesture = {
+        id: e.pointerId, x: e.clientX, y: e.clientY,
+        lastX: e.clientX, lastY: e.clientY, lastT: performance.now(),
+        vx: 0, t: Date.now(), mode: 'pending', session: null
+      };
     }, { passive: true });
-    document.addEventListener('pointerup', function (e) {
-      if (!swipeStart || e.pointerId !== swipeStart.id) return;
-      var s = swipeStart;
-      swipeStart = null;
-      if (Date.now() - s.time > 900) return;
-      var dx = e.clientX - s.x;
-      var dy = e.clientY - s.y;
-      if (Math.abs(dx) < 72 || Math.abs(dx) < Math.abs(dy) * 1.5) return;
-      if (dx < 0) nextPage(); else prevPage();
-    }, { passive: true });
-    document.addEventListener('pointercancel', function () { swipeStart = null; }, { passive: true });
+
+    document.addEventListener('pointermove', function (e) {
+      if (!gesture || e.pointerId !== gesture.id) return;
+      var now = performance.now();
+      var dt = now - gesture.lastT;
+      if (dt > 0) gesture.vx = (e.clientX - gesture.lastX) / dt;
+      gesture.lastX = e.clientX;
+      gesture.lastY = e.clientY;
+      gesture.lastT = now;
+      var dx = e.clientX - gesture.x;
+      var dy = e.clientY - gesture.y;
+      if (gesture.mode === 'pending') {
+        var adx = Math.abs(dx), ady = Math.abs(dy);
+        if (adx < 10 && ady < 10) return;
+        if (ady > adx * 1.1) { gesture = null; return; }
+        if (adx < ady) return;
+        if (prefersReduced) { gesture = null; return; }
+        var session = null;
+        if (dx < 0) {
+          session = beginDragSession('next', gesture.x);
+        } else if (currentPage <= 0) {
+          nudgeTurn('prev');
+        } else {
+          session = beginDragSession('prev', gesture.x);
+        }
+        if (!session) { gesture = null; return; }
+        gesture.session = session;
+        gesture.mode = 'drag';
+        if (e.cancelable) e.preventDefault();
+        updateDragSession(session, e.clientX);
+        return;
+      }
+      if (gesture.mode === 'drag') {
+        if (e.cancelable) e.preventDefault();
+        updateDragSession(gesture.session, e.clientX);
+      }
+    }, { passive: false });
+
+    function endGesture(e, cancelled) {
+      if (!gesture || (e && e.pointerId !== undefined && e.pointerId !== gesture.id)) return;
+      var g = gesture;
+      gesture = null;
+      if (g.mode === 'drag' && g.session) {
+        var vx = (performance.now() - g.lastT > 140) ? 0 : g.vx;
+        if (cancelled) cancelDragSession(g.session);
+        else finishDragSession(g.session, vx);
+        return;
+      }
+      if (cancelled) return;
+      var dx = (e.clientX || 0) - g.x;
+      var dy = (e.clientY || 0) - g.y;
+      if (Math.abs(dx) > 12 || Math.abs(dy) > 12) return;
+      if (Date.now() - g.t > 750) return;
+      nextPage();
+    }
+    document.addEventListener('pointerup', function (e) { endGesture(e, false); }, { passive: true });
+    document.addEventListener('pointercancel', function (e) { endGesture(e, true); }, { passive: true });
 
     // Arrow keys turn pages unless the guest is inside a gallery, tassel, menu, or lightbox.
     document.addEventListener('keydown', function (e) {
