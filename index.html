@@ -5350,7 +5350,7 @@ body.page-turning{-webkit-user-select:none;user-select:none;cursor:grabbing;}
       }
       scrollPageTop();
       updatePageTurner();
-      requestScrollUpdate();
+      updateOnScroll();
       if (lostFocus) {
         var mainEl = $('#main');
         if (mainEl) {
@@ -5461,13 +5461,13 @@ body.page-turning{-webkit-user-select:none;user-select:none;cursor:grabbing;}
         applyTurnVisual(stage, 0);
         showPage(index);
         writeHash(href, dest);
-        tweenTurn(stage, 0, -163, TURN_MS, function () { finishTurn(stage); });
+        tweenTurn(stage, 0, 163, TURN_MS, function () { finishTurn(stage); });
       } else {
         stage = buildTurnStage(pages[index], 0, true);
         activeStage = stage;
         document.body.appendChild(stage);
-        applyTurnVisual(stage, -110);
-        tweenTurn(stage, -110, 0, TURN_MS, function () {
+        applyTurnVisual(stage, 110);
+        tweenTurn(stage, 110, 0, TURN_MS, function () {
           showPage(index);
           writeHash(href, dest);
           finishTurn(stage);
@@ -5544,7 +5544,7 @@ body.page-turning{-webkit-user-select:none;user-select:none;cursor:grabbing;}
       } else {
         stage = buildTurnStage(pages[destIndex], 0, true);
         document.body.appendChild(stage);
-        applyTurnVisual(stage, -90);
+        applyTurnVisual(stage, 90);
       }
       activeStage = stage;
       return {
@@ -5556,7 +5556,7 @@ body.page-turning{-webkit-user-select:none;user-select:none;cursor:grabbing;}
         savedScroll: savedScroll,
         range: Math.max(260, Math.min(window.innerWidth * 0.55, 470)),
         progress: 0,
-        angle: dir === 'next' ? 0 : -90
+        angle: dir === 'next' ? 0 : 90
       };
     }
 
@@ -5565,10 +5565,10 @@ body.page-turning{-webkit-user-select:none;user-select:none;cursor:grabbing;}
       var dx = x - s.startX;
       if (s.dir === 'next') {
         s.progress = clamp(-dx / s.range, 0, 1);
-        s.angle = -112 * s.progress;
+        s.angle = 112 * s.progress;
       } else {
         s.progress = clamp(dx / s.range, 0, 1);
-        s.angle = -90 + 90 * s.progress;
+        s.angle = 90 - 90 * s.progress;
       }
       applyTurnVisual(s.stage, s.angle);
     }
@@ -5582,7 +5582,7 @@ body.page-turning{-webkit-user-select:none;user-select:none;cursor:grabbing;}
           setScrollInstant(s.savedScroll);
         });
       } else {
-        tweenTurn(s.stage, s.angle, -92, 360, function () {
+        tweenTurn(s.stage, s.angle, 92, 360, function () {
           finishTurn(s.stage);
         });
       }
@@ -5590,7 +5590,7 @@ body.page-turning{-webkit-user-select:none;user-select:none;cursor:grabbing;}
 
     function completeDragSession(s) {
       if (!s) return;
-      var target = s.dir === 'next' ? -163 : 0;
+      var target = s.dir === 'next' ? 163 : 0;
       var duration = s.dir === 'next' ? 520 : 460;
       tweenTurn(s.stage, s.angle, target, duration, function () {
         if (s.dir === 'prev') {
