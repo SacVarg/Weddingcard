@@ -2153,6 +2153,165 @@ body{background:var(--nav1);color:#E9DFC6;}
   .page-transition,.page-sweep{display:none!important;}
 }
 
+/* ============================================================
+   INTERACTIVE PAGE-TURN BOOK — one section per page
+   ============================================================ */
+.js .page-hidden{display:none!important;}
+body.page-turning{overflow:hidden!important;}
+html{overscroll-behavior-y:none;}
+.section{padding-bottom:calc(clamp(84px,10vw,140px) + 24px);}
+.js #main > section:not(.page-hidden){min-height:100vh;min-height:100svh;}
+
+/* The turning leaf sweeps right-to-left forward, left-to-right back */
+.page-transition{pointer-events:auto;z-index:9999;}
+.pt-turn .pt-sheet{animation:ptTurnNext 1.2s var(--ease-luxe) both;}
+.pt-turn.reverse .pt-sheet{animation-name:ptTurnBack;}
+@keyframes ptTurnNext{
+  0%{transform-origin:right center;transform:rotateY(-88deg);opacity:0;}
+  10%{opacity:1;}
+  46%{transform-origin:right center;transform:rotateY(0deg);opacity:1;}
+  54%{transform-origin:left center;transform:rotateY(0deg);opacity:1;}
+  88%{opacity:1;}
+  100%{transform-origin:left center;transform:rotateY(88deg);opacity:0;}
+}
+@keyframes ptTurnBack{
+  0%{transform-origin:left center;transform:rotateY(88deg);opacity:0;}
+  10%{opacity:1;}
+  46%{transform-origin:left center;transform:rotateY(0deg);opacity:1;}
+  54%{transform-origin:right center;transform:rotateY(0deg);opacity:1;}
+  88%{opacity:1;}
+  100%{transform-origin:right center;transform:rotateY(-88deg);opacity:0;}
+}
+.pt-sheet-curl{
+  position:absolute;right:0;bottom:0;width:clamp(110px,20vw,200px);height:clamp(110px,20vw,200px);
+  background:linear-gradient(135deg,transparent 49%,rgba(231,199,106,.52) 50%,rgba(231,199,106,.14) 52%,rgba(9,22,46,.96) 54%,#27437f 100%);
+  border-top:1px solid rgba(231,199,106,.5);
+  border-left:1px solid rgba(231,199,106,.45);
+  box-shadow:-18px -18px 42px rgba(0,0,0,.45);
+  pointer-events:none;
+}
+
+/* ---------- Page-turner dock ---------- */
+.page-turner{
+  position:fixed;left:50%;bottom:max(18px,env(safe-area-inset-bottom));z-index:740;
+  display:flex;align-items:center;gap:7px;max-width:calc(100vw - 24px);
+  padding:7px 8px;border-radius:999px;
+  background:
+    var(--damask),
+    linear-gradient(135deg,rgba(10,24,48,.98),rgba(4,10,23,.99));
+  background-repeat:repeat,no-repeat;
+  background-size:140px,cover;
+  border:1px solid rgba(206,172,84,.38);
+  box-shadow:0 18px 46px rgba(0,0,0,.55),0 0 34px rgba(201,162,39,.08),inset 0 1px 0 rgba(255,240,200,.12);
+  backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
+  opacity:0;visibility:hidden;transform:translate(-50%,22px);
+  transition:opacity .6s ease,transform .8s var(--ease-luxe),visibility 0s linear .6s;
+  -webkit-user-select:none;user-select:none;
+}
+.page-turner.ready{
+  opacity:1;visibility:visible;transform:translate(-50%,0);
+  transition:opacity .6s ease,transform .8s var(--ease-luxe);
+}
+.page-prev{
+  flex:none;width:42px;height:42px;border-radius:50%;
+  display:inline-flex;align-items:center;justify-content:center;
+  color:var(--gild-soft);background:rgba(231,199,106,.06);
+  border:1px solid rgba(206,172,84,.3);
+  transition:background .3s ease,color .3s ease,border-color .3s ease,transform .4s var(--ease-luxe);
+}
+.page-prev:hover:not(:disabled),.page-prev:focus-visible{
+  background:rgba(231,199,106,.16);color:#FFF3C9;border-color:rgba(231,199,106,.65);transform:translateX(-2px);
+}
+.page-prev:disabled{opacity:.25;cursor:default;pointer-events:none;}
+.page-prev .icon{width:17px;height:17px;}
+
+.page-next{
+  position:relative;flex:0 1 auto;min-width:0;display:flex;align-items:center;gap:12px;
+  min-height:46px;padding:7px 9px 7px 20px;border-radius:999px;overflow:hidden;
+  color:#1A1404;background:linear-gradient(135deg,#F1D996 0%,#D2AA34 46%,#A27D20 100%);
+  border:1px solid rgba(255,243,200,.68);
+  box-shadow:0 8px 22px rgba(0,0,0,.4),inset 0 1px 0 rgba(255,248,220,.7);
+  cursor:pointer;touch-action:none;
+  transition:transform .35s var(--ease-luxe),box-shadow .35s var(--ease-luxe),filter .35s ease;
+}
+.page-next::before{
+  content:"";position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(105deg,transparent 34%,rgba(255,251,232,.48) 50%,transparent 66%);
+  transform:translateX(-140%) skewX(-14deg);transition:transform .9s var(--ease-luxe);
+}
+.page-next:hover::before,.page-next:focus-visible::before{transform:translateX(250%) skewX(-14deg);}
+.page-next:hover,.page-next:focus-visible{
+  transform:translateY(-2px);
+  box-shadow:0 13px 28px rgba(0,0,0,.48),0 0 24px rgba(201,162,39,.25),inset 0 1px 0 rgba(255,250,228,.85);
+}
+.page-next:active{transform:translateY(0) scale(.985);}
+.page-next.is-dragging{
+  transform:translate(var(--drag-x,0px),var(--drag-y,0px)) rotate(-1.6deg);
+  transition:none;
+  box-shadow:0 18px 36px rgba(0,0,0,.5),0 0 28px rgba(201,162,39,.3);
+}
+.page-next.is-nudged,.page-prev.is-nudged{animation:ptDockNudge .55s var(--ease-spring);}
+@keyframes ptDockNudge{
+  0%,100%{transform:translate(0,0);}
+  30%{transform:translate(-4px,0) scale(1.015);}
+  65%{transform:translate(4px,0) scale(1.015);}
+}
+.page-next-copy{
+  position:relative;z-index:1;display:flex;flex-direction:column;align-items:flex-start;gap:2px;
+  min-width:0;text-align:left;line-height:1.05;
+}
+.page-next-kicker{
+  font-family:var(--sans);font-weight:500;font-size:7.5px;letter-spacing:.26em;text-transform:uppercase;
+  color:rgba(26,20,4,.62);white-space:nowrap;
+}
+.page-next-title{
+  font-family:var(--serif);font-weight:500;font-size:clamp(1rem,1.35vw,1.13rem);letter-spacing:.01em;
+  color:#1A1404;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:min(46vw,260px);
+}
+.page-next-icon{
+  position:relative;z-index:1;flex:none;width:33px;height:33px;border-radius:50%;
+  display:inline-flex;align-items:center;justify-content:center;
+  background:radial-gradient(circle at 35% 28%,#25437D 0%,#0A1830 75%);
+  color:var(--gild-hi);border:1px solid rgba(255,240,190,.32);
+  box-shadow:inset 0 1px 0 rgba(255,240,190,.2),0 4px 10px rgba(0,0,0,.3);
+  transition:transform .45s var(--ease-luxe);
+}
+.page-next:hover .page-next-icon{transform:translateX(3px);}
+.page-next-icon .icon{width:15px;height:15px;}
+.page-count{
+  flex:none;font-family:var(--sans);font-size:8.5px;font-weight:400;letter-spacing:.2em;
+  color:rgba(231,199,106,.62);padding:0 12px 0 8px;white-space:nowrap;
+}
+.page-count b{font-weight:500;color:var(--gild-hi);}
+
+/* Keep the closing footer clear of the dock */
+.site-footer{padding-bottom:calc(clamp(30px,4vw,44px) + 78px);}
+
+@media (max-width:900px){
+  .music-control{right:12px;bottom:calc(86px + max(12px,env(safe-area-inset-bottom)));}
+  .toast{bottom:154px;}
+  .site-footer{padding-bottom:calc(clamp(30px,4vw,44px) + 90px);}
+}
+@media (max-width:560px){
+  .page-turner{gap:5px;padding:6px 7px;bottom:max(12px,env(safe-area-inset-bottom));}
+  .page-prev{width:37px;height:37px;}
+  .page-next{min-height:44px;padding:6px 7px 6px 15px;gap:9px;}
+  .page-next-kicker{font-size:7px;letter-spacing:.2em;}
+  .page-next-title{font-size:.97rem;max-width:42vw;}
+  .page-next-icon{width:29px;height:29px;}
+  .page-count{font-size:8px;letter-spacing:.12em;padding:0 7px 0 5px;}
+}
+@media (max-width:370px){
+  .page-count{display:none;}
+  .page-next-title{max-width:50vw;}
+}
+@media (prefers-reduced-motion:reduce){
+  .page-turner,.page-next,.page-prev{transition:none!important;}
+  .page-next::before{display:none;}
+  .page-next.is-nudged,.page-prev.is-nudged{animation:none!important;}
+  .page-transition{display:none!important;}
+}
+
 </style>
 <noscript><style>.opening{display:none!important}body.locked{overflow:auto!important}.js .reveal,.js .reveal-fade,.js .reveal-scale{opacity:1!important;transform:none!important}.story-viewport{overflow-x:auto}.music-control{display:none!important}</style></noscript>
 </head>
@@ -2574,9 +2733,9 @@ body{background:var(--nav1);color:#E9DFC6;}
       </div>
     </figure>
 
-    <a class="welcome-scroll reveal-fade" href="#couple" aria-label="Scroll down to meet the bride and groom">
-      <span>Meet the bride &amp; groom</span>
-      <span class="ring" aria-hidden="true"><svg class="icon"><use href="#ic-arrow-down"/></svg></span>
+    <a class="welcome-scroll reveal-fade" href="#couple" aria-label="Turn the page to meet the bride and groom">
+      <span>Turn the page · Meet the bride &amp; groom</span>
+      <span class="ring" aria-hidden="true"><svg class="icon"><use href="#ic-arrow-right"/></svg></span>
     </a>
   </div>
 </section>
@@ -4999,24 +5158,31 @@ body{background:var(--nav1);color:#E9DFC6;}
       }
     });
 
-    // Smooth anchor scrolling with cinematic page transitions
-    var navOrder = ['welcome', 'couple', 'madhura', 'engagement', 'wedding', 'story', 'blessing'];
-    var transitionTitles = {
-      welcome: 'A Promise Before God',
-      couple: 'The Bride & Groom',
+    /* ----- Interactive page-turn book -----
+       Each top-level section is its own page. Only the current page is
+       rendered; readers move through the invitation with an explicit
+       page-turn (tap, drag, swipe, keyboard) or the navigation menu. */
+    var pages = $$('#main > section');
+    var pageById = {};
+    var pageLabels = {
+      welcome: 'Welcome',
+      couple: 'Bride & Groom',
       madhura: 'Madhuramveppu',
       engagement: 'Engagement',
-      wedding: 'The Sacred Wedding',
+      'date-reveal': 'A Sealed Secret',
+      wedding: 'The Wedding',
+      countdown: 'The Countdown',
       story: 'Our Story',
       blessing: 'With Grateful Hearts'
     };
-    var transitionCurve = ['turn', 'glide', 'fold'];
-    var transitionStep = 0;
+    var footer = $('.site-footer');
+    var currentPage = -1;
+    var activePageId = '';
     var transitioning = false;
-    var lastSection = '';
     var TRANSITION_MS = 1200;
 
-    // Instant jump that still honours scroll-padding-top on anchored sections
+    pages.forEach(function (el, i) { pageById[el.id] = i; });
+
     function jumpToSection(target) {
       var rootEl = document.documentElement;
       var previous = rootEl.style.scrollBehavior;
@@ -5025,135 +5191,345 @@ body{background:var(--nav1);color:#E9DFC6;}
       rootEl.style.scrollBehavior = previous;
     }
 
-    function buildTransition(kind, reverse, targetId) {
-      var root = document.createElement('div');
-      root.className = 'page-transition pt-' + kind + (reverse ? ' reverse' : '');
-      root.setAttribute('aria-hidden', 'true');
-      if (kind === 'glide') {
-        var title = transitionTitles[targetId] || 'Merin & Gheevar';
-        root.innerHTML =
-          '<div class="pt-glide-grid"></div>' +
-          '<div class="pt-glide-inner">' +
-            '<span class="pt-glide-mono">M<span class="amp">&amp;</span>G</span>' +
-            '<span class="pt-glide-rule"></span>' +
-            '<span class="pt-glide-title">' + title + '</span>' +
-            '<span class="pt-glide-sub">A Promise Before God</span>' +
-          '</div>';
-      } else {
-        root.innerHTML = '<div class="pt-sheet"></div>';
+    function scrollPageTop() {
+      var rootEl = document.documentElement;
+      var previous = rootEl.style.scrollBehavior;
+      rootEl.style.scrollBehavior = 'auto';
+      try { window.scrollTo(0, 0); } catch (err) {}
+      rootEl.style.scrollBehavior = previous;
+    }
+
+    function writeHash(href, page) {
+      if (!history.replaceState || !page) return;
+      try { history.replaceState(null, '', href || ('#' + page.id)); } catch (err) {}
+    }
+
+    /* ---------- Page-turner dock ---------- */
+    var pageTurner = null;
+    var pagePrevBtn = null;
+    var pageNextBtn = null;
+    var pageNextKicker = null;
+    var pageNextTitle = null;
+    var pageCountEl = null;
+    var nudgeTimer = 0;
+    var lastNudgeAt = 0;
+
+    function buildPageTurner() {
+      pageTurner = document.createElement('div');
+      pageTurner.className = 'page-turner';
+      pageTurner.id = 'pageTurner';
+      pageTurner.setAttribute('role', 'group');
+      pageTurner.setAttribute('aria-label', 'Page turning controls');
+      pageTurner.innerHTML =
+        '<button class="page-prev" id="pagePrev" type="button" aria-label="Turn back to the previous page">' +
+          '<svg class="icon" aria-hidden="true"><use href="#ic-chevron-left"/></svg>' +
+        '</button>' +
+        '<button class="page-next" id="pageNext" type="button" aria-label="Turn the page">' +
+          '<span class="page-next-copy">' +
+            '<span class="page-next-kicker" id="pageNextKicker">Turn the page</span>' +
+            '<span class="page-next-title" id="pageNextTitle"></span>' +
+          '</span>' +
+          '<span class="page-next-icon" aria-hidden="true"><svg class="icon"><use href="#ic-chevron-right"/></svg></span>' +
+        '</button>' +
+        '<span class="page-count" id="pageCount" aria-live="polite"></span>';
+      document.body.appendChild(pageTurner);
+      pagePrevBtn = $('#pagePrev');
+      pageNextBtn = $('#pageNext');
+      pageNextKicker = $('#pageNextKicker');
+      pageNextTitle = $('#pageNextTitle');
+      pageCountEl = $('#pageCount');
+      outsideEls.push(pageTurner);
+      if (document.body.classList.contains('locked')) {
+        pageTurner.setAttribute('inert', '');
+        pageTurner.setAttribute('aria-hidden', 'true');
       }
+      window.requestAnimationFrame(function () {
+        if (pageTurner) pageTurner.classList.add('ready');
+      });
+    }
+
+    function updatePageTurner() {
+      if (!pageTurner || currentPage < 0) return;
+      var total = pages.length;
+      var first = currentPage === 0;
+      var last = currentPage === total - 1;
+      var prevPage = pages[currentPage - 1];
+      var nextPage = pages[currentPage + 1];
+
+      if (pagePrevBtn) {
+        pagePrevBtn.disabled = first;
+        pagePrevBtn.setAttribute('aria-label', first ? 'First page' : 'Turn back to ' + (pageLabels[prevPage.id] || 'the previous page'));
+      }
+      if (pageCountEl) pageCountEl.innerHTML = '<b>' + pad2(currentPage + 1) + '</b> / ' + pad2(total);
+      if (last) {
+        if (pageNextKicker) pageNextKicker.textContent = 'Return to the beginning';
+        if (pageNextTitle) pageNextTitle.textContent = pageLabels.welcome || 'Welcome';
+        if (pageNextBtn) pageNextBtn.setAttribute('aria-label', 'Return to the first page — Welcome');
+      } else if (nextPage) {
+        if (pageNextKicker) pageNextKicker.textContent = 'Turn the page';
+        if (pageNextTitle) pageNextTitle.textContent = pageLabels[nextPage.id] || 'Continue';
+        if (pageNextBtn) pageNextBtn.setAttribute('aria-label', 'Turn the page to ' + (pageLabels[nextPage.id] || 'the next section'));
+      }
+    }
+
+    function showPage(index) {
+      if (!pages.length) return;
+      index = clamp(index, 0, pages.length - 1);
+      var activeBefore = document.activeElement;
+      var lostFocus = false;
+      if (currentPage >= 0 && currentPage !== index && activeBefore && pages[currentPage] && pages[currentPage].contains(activeBefore)) {
+        lostFocus = true;
+      }
+      currentPage = index;
+      var page = pages[index];
+      activePageId = page.id;
+      pages.forEach(function (p, i) {
+        var on = i === index;
+        p.classList.toggle('page-hidden', !on);
+        if (on) p.removeAttribute('aria-hidden'); else p.setAttribute('aria-hidden', 'true');
+      });
+      if (footer) {
+        var showFooter = index === pages.length - 1;
+        footer.classList.toggle('page-hidden', !showFooter);
+        if (showFooter) footer.removeAttribute('aria-hidden'); else footer.setAttribute('aria-hidden', 'true');
+      }
+      scrollPageTop();
+      updatePageTurner();
+      requestScrollUpdate();
+      if (lostFocus) {
+        var mainEl = $('#main');
+        if (mainEl) {
+          try { mainEl.focus({ preventScroll: true }); } catch (err) { mainEl.focus(); }
+        }
+      }
+    }
+
+    function buildPageTurn(reverse) {
+      var root = document.createElement('div');
+      root.className = 'page-transition pt-turn' + (reverse ? ' reverse' : '');
+      root.setAttribute('aria-hidden', 'true');
+      root.innerHTML = '<div class="pt-sheet"><span class="pt-sheet-curl"></span></div>';
       return root;
     }
 
-    function navigateWithTransition(target, href, targetId) {
-      if (prefersReduced) {
-        jumpToSection(target);
-        if (history.replaceState) history.replaceState(null, '', href);
+    function goToPage(index, opts) {
+      opts = opts || {};
+      if (!pages.length || transitioning) return;
+      if (index < 0 || index >= pages.length) return;
+      var page = pages[index];
+
+      if (index === currentPage) {
+        writeHash(opts.href, page);
+        try { window.scrollTo({ top: 0, behavior: prefersReduced ? 'auto' : 'smooth' }); } catch (err) { window.scrollTo(0, 0); }
         return;
       }
-      if (transitioning) return;
+
+      var reverse = typeof opts.reverse === 'boolean' ? opts.reverse : index < currentPage;
+      if (prefersReduced) {
+        showPage(index);
+        writeHash(opts.href, page);
+        return;
+      }
+
       transitioning = true;
-
-      var fromIdx = navOrder.indexOf(lastSection);
-      var toIdx = navOrder.indexOf(targetId);
-      var reverse = fromIdx !== -1 && toIdx !== -1 && toIdx < fromIdx;
-      var kind = transitionCurve[transitionStep % transitionCurve.length];
-      transitionStep++;
-
-      var overlay = buildTransition(kind, reverse, targetId);
+      document.body.classList.add('page-turning');
+      var overlay = buildPageTurn(reverse);
       document.body.appendChild(overlay);
 
       var swapped = false;
       function swapPage() {
         if (swapped) return;
         swapped = true;
-        jumpToSection(target);
-        if (history.replaceState) history.replaceState(null, '', href);
-        lastSection = targetId;
-        window.setTimeout(requestScrollUpdate, 60);
+        showPage(index);
+        writeHash(opts.href, page);
       }
 
-      // Swap the page while the leaf / card fully covers the viewport
+      // The page is swapped while the turning leaf fully covers the viewport.
       var swapTimer = window.setTimeout(swapPage, Math.round(TRANSITION_MS * 0.5));
       window.setTimeout(function () {
         swapPage();
         window.clearTimeout(swapTimer);
         if (overlay.parentNode) overlay.parentNode.removeChild(overlay);
+        document.body.classList.remove('page-turning');
         transitioning = false;
+        requestScrollUpdate();
       }, TRANSITION_MS + 40);
     }
 
-    var lastScrollY = 0;
-    var lastSweepAt = 0;
-    var sweepEl = null;
-    var sweepTimer = null;
-    function playSectionSweep(reverse) {
-      if (prefersReduced) return;
+    function nudgeTurn(dir) {
+      var btn = dir === 'prev' ? pagePrevBtn : pageNextBtn;
+      if (!btn || btn.disabled || transitioning) return;
       var now = Date.now();
-      if (now - lastSweepAt < 700) return;
-      lastSweepAt = now;
-      if (sweepEl && sweepEl.parentNode) sweepEl.parentNode.removeChild(sweepEl);
-      window.clearTimeout(sweepTimer);
-      sweepEl = document.createElement('div');
-      sweepEl.className = 'page-sweep' + (reverse ? ' reverse' : '');
-      sweepEl.setAttribute('aria-hidden', 'true');
-      sweepEl.innerHTML = '<i></i><i></i>';
-      document.body.appendChild(sweepEl);
-      sweepTimer = window.setTimeout(function () {
-        if (sweepEl && sweepEl.parentNode) sweepEl.parentNode.removeChild(sweepEl);
-        sweepEl = null;
-      }, 1350);
+      if (now - lastNudgeAt < 650) return;
+      lastNudgeAt = now;
+      btn.classList.remove('is-nudged');
+      void btn.offsetWidth;
+      btn.classList.add('is-nudged');
+      window.clearTimeout(nudgeTimer);
+      nudgeTimer = window.setTimeout(function () { btn.classList.remove('is-nudged'); }, 620);
     }
 
+    function nextPage() {
+      if (transitioning || !pages.length) return;
+      if (currentPage >= pages.length - 1) {
+        goToPage(0, { reverse: false, href: '#welcome' });
+      } else {
+        goToPage(currentPage + 1, { reverse: false });
+      }
+    }
+
+    function prevPage() {
+      if (transitioning || !pages.length) return;
+      if (currentPage <= 0) { nudgeTurn('prev'); return; }
+      goToPage(currentPage - 1, { reverse: true });
+    }
+
+    function swipeAllowed(target) {
+      if (!target || !target.closest) return true;
+      return !target.closest('.story-viewport, .story-carousel, .tassel, .tassel-stage, .lightbox, .mobile-menu, input, textarea, select, button, a, [role="button"], [contenteditable="true"]');
+    }
+
+    /* ---------- Page-turner controls: click, drag, swipe, keys ---------- */
+    var suppressNextClick = false;
+    var nextDrag = null;
+
+    if (pagePrevBtn) {
+      pagePrevBtn.addEventListener('click', function () {
+        if (transitioning) return;
+        prevPage();
+      });
+    }
+
+    if (pageNextBtn) {
+      pageNextBtn.addEventListener('click', function (e) {
+        if (suppressNextClick) {
+          suppressNextClick = false;
+          e.preventDefault();
+          return;
+        }
+        if (transitioning) return;
+        nextPage();
+      });
+
+      pageNextBtn.addEventListener('pointerdown', function (e) {
+        if (transitioning || (e.pointerType === 'mouse' && e.button !== 0)) return;
+        nextDrag = { id: e.pointerId, x: e.clientX, y: e.clientY, moved: false };
+        try { pageNextBtn.setPointerCapture(e.pointerId); } catch (err) {}
+      });
+      pageNextBtn.addEventListener('pointermove', function (e) {
+        if (!nextDrag || e.pointerId !== nextDrag.id) return;
+        var dx = e.clientX - nextDrag.x;
+        var dy = e.clientY - nextDrag.y;
+        if (!nextDrag.moved && Math.sqrt(dx * dx + dy * dy) < 8) return;
+        nextDrag.moved = true;
+        pageNextBtn.classList.add('is-dragging');
+        pageNextBtn.style.setProperty('--drag-x', clamp(dx, -88, 24).toFixed(1) + 'px');
+        pageNextBtn.style.setProperty('--drag-y', clamp(dy, -66, 18).toFixed(1) + 'px');
+      });
+      function endNextDrag(e) {
+        if (!nextDrag || (e && e.pointerId !== undefined && e.pointerId !== nextDrag.id)) return;
+        var d = nextDrag;
+        nextDrag = null;
+        pageNextBtn.classList.remove('is-dragging');
+        pageNextBtn.style.removeProperty('--drag-x');
+        pageNextBtn.style.removeProperty('--drag-y');
+        try {
+          if (d.id !== null && pageNextBtn.hasPointerCapture && pageNextBtn.hasPointerCapture(d.id)) {
+            pageNextBtn.releasePointerCapture(d.id);
+          }
+        } catch (err) {}
+        if (!d.moved) return;
+        suppressNextClick = true;
+        window.setTimeout(function () { suppressNextClick = false; }, 360);
+        var dx = (e && typeof e.clientX === 'number') ? e.clientX - d.x : 0;
+        var dy = (e && typeof e.clientY === 'number') ? e.clientY - d.y : 0;
+        if (dx < -38 || dy < -34) nextPage();
+      }
+      pageNextBtn.addEventListener('pointerup', endNextDrag);
+      pageNextBtn.addEventListener('pointercancel', endNextDrag);
+    }
+
+    // Horizontal swipe on the page itself (touch & pen) — controls and carousels are left alone.
+    var swipeStart = null;
+    document.addEventListener('pointerdown', function (e) {
+      if (transitioning || e.pointerType === 'mouse') return;
+      if (!swipeAllowed(e.target)) return;
+      swipeStart = { id: e.pointerId, x: e.clientX, y: e.clientY, time: Date.now() };
+    }, { passive: true });
+    document.addEventListener('pointerup', function (e) {
+      if (!swipeStart || e.pointerId !== swipeStart.id) return;
+      var s = swipeStart;
+      swipeStart = null;
+      if (Date.now() - s.time > 900) return;
+      var dx = e.clientX - s.x;
+      var dy = e.clientY - s.y;
+      if (Math.abs(dx) < 72 || Math.abs(dx) < Math.abs(dy) * 1.5) return;
+      if (dx < 0) nextPage(); else prevPage();
+    }, { passive: true });
+    document.addEventListener('pointercancel', function () { swipeStart = null; }, { passive: true });
+
+    // Arrow keys turn pages unless the guest is inside a gallery, tassel, menu, or lightbox.
+    document.addEventListener('keydown', function (e) {
+      if (transitioning || e.defaultPrevented) return;
+      if (e.metaKey || e.ctrlKey || e.altKey) return;
+      if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
+      if (menuOpen || document.body.classList.contains('locked')) return;
+      var lb = $('#lightbox');
+      if (lb && lb.classList.contains('open')) return;
+      var t = e.target;
+      if (t && t.closest && t.closest('.story-viewport, .story-carousel, .tassel-stage, .tassel, .mobile-menu, input, textarea, select, [contenteditable="true"]')) return;
+      e.preventDefault();
+      if (e.key === 'ArrowRight') nextPage(); else prevPage();
+    });
+
+    // A gentle nudge when the reader reaches the end of a page with a wheel.
+    window.addEventListener('wheel', function (e) {
+      if (transitioning || !pages.length || document.body.classList.contains('locked')) return;
+      var y = window.scrollY || window.pageYOffset || 0;
+      var max = document.documentElement.scrollHeight - window.innerHeight;
+      if (e.deltaY > 6 && y >= max - 2) nudgeTurn('next');
+      else if (e.deltaY < -6 && y <= 2) nudgeTurn('prev');
+    }, { passive: true });
+
+    // Hash links become page turns to the matching page.
     document.addEventListener('click', function (e) {
       var a = e.target && e.target.closest ? e.target.closest('a[href^="#"]') : null;
       if (!a) return;
       var href = a.getAttribute('href');
       if (!href || href === '#') return;
-      var target = document.getElementById(href.slice(1));
+      var targetId = href.slice(1);
+      var target = document.getElementById(targetId);
       if (!target) return;
       e.preventDefault();
       if (transitioning) return;
       if (menuOpen) closeMenu(false);
-      var targetId = href.slice(1);
-      // Skip link should move focus/content immediately, without a showpiece
+      // Skip link moves focus/content immediately, without a showpiece.
       if (targetId === 'main') {
         jumpToSection(target);
-        if (history.replaceState) history.replaceState(null, '', href);
+        writeHash(href, pages[currentPage] || pages[0]);
         return;
       }
-      navigateWithTransition(target, href, targetId);
+      if (!pageById.hasOwnProperty(targetId)) {
+        jumpToSection(target);
+        return;
+      }
+      goToPage(pageById[targetId], { href: href });
     });
 
-    // Scroll progress, header state, active nav
-    var navSections = $$('[data-nav]');
+    // Scroll progress, header state and active nav follow the open page.
     var navLinks = $$('[data-nav-link]');
     var ticking = false;
 
     function updateOnScroll() {
       ticking = false;
       var y = window.scrollY || window.pageYOffset || 0;
-      var goingUp = y < lastScrollY;
-      lastScrollY = y;
-      var docH = document.documentElement.scrollHeight - window.innerHeight;
-      if (progress) {
-        var p = docH > 0 ? clamp(y / docH, 0, 1) : 0;
-        progress.style.transform = 'scaleX(' + p.toFixed(4) + ')';
-      }
       if (header) header.classList.toggle('scrolled', y > 36);
-
-      var probe = window.innerHeight * 0.38;
-      var active = '';
-      for (var i = 0; i < navSections.length; i++) {
-        var r = navSections[i].getBoundingClientRect();
-        if (r.top <= probe && r.bottom > probe) { active = navSections[i].getAttribute('data-nav') || ''; break; }
-      }
-      if (active) {
-        if (lastSection && active !== lastSection && !transitioning) {
-          playSectionSweep(goingUp);
-        }
-        lastSection = active;
-      }
+      var total = pages.length || 1;
+      var max = document.documentElement.scrollHeight - window.innerHeight;
+      var within = max > 4 ? clamp(y / max, 0, 1) : 0;
+      var p = (Math.max(0, currentPage) + within) / total;
+      if (progress) progress.style.transform = 'scaleX(' + clamp(p, 0, 1).toFixed(4) + ')';
+      var active = pages[currentPage] ? (pages[currentPage].getAttribute('data-nav') || '') : '';
       navLinks.forEach(function (link) {
         var on = link.getAttribute('data-nav-link') === active;
         link.classList.toggle('active', on);
@@ -5168,6 +5544,11 @@ body{background:var(--nav1);color:#E9DFC6;}
     }
     window.addEventListener('scroll', requestScrollUpdate, { passive: true });
     window.addEventListener('resize', requestScrollUpdate, { passive: true });
+
+    buildPageTurner();
+    var initialId = (window.location.hash || '').replace(/^#/, '');
+    var initialIndex = pageById.hasOwnProperty(initialId) ? pageById[initialId] : 0;
+    showPage(initialIndex);
     updateOnScroll();
   }
 
