@@ -1307,7 +1307,7 @@ button.text-link .icon{width:14px;height:14px;}
 /* ============================================================
    BAROQUE II · DARK BLUE — final override layer
    Deep navy damask · gilded gold · candle-lit luxe motion
-   (Appended after css-chateau.css; colors override, geometry kept)
+   Futuristic, minimal, animated elegance
    ============================================================ */
 :root{
   --damask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140' viewBox='0 0 140 140'%3E%3Cg fill='none' stroke='%23C9A961' stroke-opacity='.12' stroke-width='1'%3E%3Cpath d='M70 14c13 17 13 33 0 52-13-19-13-35 0-52Z'/%3E%3Cpath d='M70 126c-13-17-13-33 0-52 13 19 13 35 0 52Z'/%3E%3Cpath d='M14 70c17-13 33-13 52 0-17 13-33 13-52 0Z'/%3E%3Cpath d='M126 70c-17 13-33 13-52 0 17-13 33-13 52 0Z'/%3E%3Ccircle cx='70' cy='70' r='8'/%3E%3Ccircle cx='70' cy='70' r='26' stroke-opacity='.06'/%3E%3Cpath d='M16 16c9 2 14 7 16 16-9-2-14-7-16-16Z'/%3E%3Cpath d='M124 16c-9 2-14 7-16 16 9-2 14-7 16-16Z'/%3E%3Cpath d='M16 124c9-2 14-7 16-16-9 2-14 7-16 16Z'/%3E%3Cpath d='M124 124c-9-2-14-7-16-16 9 2 14 7 16 16Z'/%3E%3C/g%3E%3C/svg%3E");
@@ -1323,6 +1323,8 @@ button.text-link .icon{width:14px;height:14px;}
   --shadow-soft:0 30px 80px rgba(1,4,12,.55);
   --shadow-card:0 24px 60px rgba(1,4,12,.5),inset 0 1px 0 rgba(230,200,120,.12);
   --gold-line:var(--hairline);
+  --ease-luxe:cubic-bezier(.16,1,.3,1);
+  --ease-spring:cubic-bezier(.34,1.56,.64,1);
 }
 body{background:var(--nav1);color:#E9DFC6;}
 ::selection{background:rgba(201,162,39,.32);color:#FFF7DF;}
@@ -1330,15 +1332,15 @@ body{background:var(--nav1);color:#E9DFC6;}
 .skip-link{background:var(--nav3);color:var(--ivory);}
 .scroll-progress{background:linear-gradient(90deg,#8A6D1F,#E7C76A,#FBF0C8,#C9A227);}
 
-/* Gold rule between every section (baroque hallmark) */
-.section{border-top:1px solid rgba(206,172,84,.14);}
+/* Subtle section dividers */
+.section{border-top:1px solid rgba(206,172,84,.08);}
 .welcome::before,.couple::before,.story::before,.venues::before,.blessing::before{
-  border-left:1px solid rgba(206,172,84,.12)!important;border-right:1px solid rgba(206,172,84,.12)!important;
+  border-left:1px solid rgba(206,172,84,.08)!important;border-right:1px solid rgba(206,172,84,.08)!important;
 }
-.madhura::before,.madhura::after{border-color:rgba(206,172,84,.22);}
+.madhura::before,.madhura::after{border-color:rgba(206,172,84,.14);}
 
-/* Typography — gilded */
-.eyebrow{color:var(--gild-soft);}
+/* Typography — gilded, fluid */
+.eyebrow{color:var(--gild-soft);letter-spacing:.25em;font-size:clamp(9px,.7vw,10.5px);}
 .eyebrow::before{background:linear-gradient(90deg,transparent,rgba(206,172,84,.7));}
 .eyebrow::after{background:linear-gradient(90deg,rgba(206,172,84,.7),transparent);}
 .eyebrow.on-dark{color:var(--gild-hi);}
@@ -1349,42 +1351,44 @@ body{background:var(--nav1);color:#E9DFC6;}
   background-image:linear-gradient(115deg,#EFD9A0 0%,#C9A227 28%,#F7E9C3 50%,#D9B24C 72%,#EFD9A0 100%);
   background-size:220% auto;-webkit-background-clip:text;background-clip:text;
   color:transparent;-webkit-text-fill-color:transparent;
-  animation:shineSweep 9s linear infinite;
+  animation:shineSweep 12s linear infinite;
 }
 .display em{font-style:italic;color:transparent;-webkit-text-fill-color:transparent;}
 .gold-foil{
   background-image:linear-gradient(105deg,#8A6D1F 0%,#C9A227 22%,#F6E7B8 48%,#C9A227 74%,#8A6D1F 100%);
-  background-size:220% auto;animation:foilShift 8s ease-in-out infinite;
+  background-size:220% auto;animation:foilShift 10s ease-in-out infinite;
 }
-.ornament-divider{color:var(--gild);}
+.ornament-divider{color:var(--gild);max-width:300px;margin:20px auto;}
 .ornament-divider::before{background:linear-gradient(90deg,transparent,rgba(206,172,84,.4));}
 .ornament-divider::after{background:linear-gradient(90deg,rgba(206,172,84,.4),transparent);}
 .ornament-divider.on-dark{color:var(--gild-hi);}
 .ornament-divider.on-dark::before{background:linear-gradient(90deg,transparent,rgba(226,192,96,.4));}
 .ornament-divider.on-dark::after{background:linear-gradient(90deg,rgba(226,192,96,.4),transparent);}
-.section-head .lede{color:#B9AF91;}
+.section-head .lede{color:#B9AF91;font-size:clamp(1.05rem,1.4vw,1.24rem);}
 .section-head .display em{color:transparent;-webkit-text-fill-color:transparent;}
 
-/* Buttons — gilded bars with sheen sweep */
-.btn{border-radius:3px;letter-spacing:.2em;}
+/* Buttons — sleek gilded bars */
+.btn{
+  border-radius:4px;letter-spacing:.15em;font-size:11px;
+  min-height:46px;padding:0 24px;
+  transition:transform .45s var(--ease-luxe),box-shadow .45s var(--ease-luxe),background .4s;
+}
 .btn::after{
   content:"";position:absolute;inset:0;pointer-events:none;
-  background:linear-gradient(105deg,transparent 35%,rgba(255,246,214,.4) 50%,transparent 65%);
-  transform:translateX(-140%) skewX(-14deg);transition:transform 1s var(--ease);
+  background:linear-gradient(105deg,transparent 35%,rgba(255,246,214,.45) 50%,transparent 65%);
+  transform:translateX(-140%) skewX(-14deg);transition:transform 1s var(--ease-luxe);
 }
 .btn:hover::after,.btn:focus-visible::after{transform:translateX(260%) skewX(-14deg);}
-.btn-gold{background:linear-gradient(160deg,#E7C76A 0%,#C9A227 45%,#A57F1C 100%);color:#1B1503;border-color:#F2DDA2;box-shadow:0 12px 28px rgba(0,0,0,.5),0 0 26px rgba(201,162,39,.22),inset 0 1px 0 rgba(255,244,200,.6),inset 0 0 0 1px rgba(120,92,26,.5);}
+.btn-gold{background:linear-gradient(160deg,#E7C76A 0%,#C9A227 45%,#A57F1C 100%);color:#1B1503;border-color:#F2DDA2;box-shadow:0 10px 24px rgba(0,0,0,.45),0 0 20px rgba(201,162,39,.18),inset 0 1px 0 rgba(255,244,200,.6);}
 .btn-gold::before{background:linear-gradient(160deg,#F6E3AC 0%,#DDB94E 55%,#B78E22 100%);}
-.btn-gold:hover{box-shadow:0 18px 36px rgba(0,0,0,.55),0 0 34px rgba(201,162,39,.35),inset 0 1px 0 rgba(255,248,220,.75);}
-.btn-outline{background:rgba(8,16,34,.55);color:#E3C878;border-color:rgba(206,172,84,.55);}
-.btn-outline::before{background:linear-gradient(160deg,rgba(201,162,39,.24),rgba(201,162,39,.07));}
-.btn-outline:hover{color:#F6E7B8;border-color:var(--gild-soft);}
-.btn-ivory{background:linear-gradient(160deg,#FBF5E4 0%,#EDE0C0 100%);color:#241E08;border-color:#FFFDF2;box-shadow:0 12px 28px rgba(0,0,0,.5),inset 0 1px 0 #FFFDF2;}
-.btn-ivory::before{background:linear-gradient(160deg,#FFFFFF,#F2E9CC);}
-.btn-ghost{background:rgba(226,208,160,.05);color:#F2EAD8;border-color:rgba(226,208,160,.42);}
-.btn-ghost::before{background:rgba(226,208,160,.14);}
-.btn-ghost:hover{border-color:var(--gild-hi);color:#FBF0C8;}
-.text-link{color:#D9BC6A;border-bottom:1px solid rgba(217,188,106,.4);}
+.btn-gold:hover{transform:translateY(-2px);box-shadow:0 16px 32px rgba(0,0,0,.5),0 0 28px rgba(201,162,39,.3),inset 0 1px 0 rgba(255,248,220,.75);}
+.btn-outline{background:rgba(8,16,34,.45);color:#E3C878;border-color:rgba(206,172,84,.45);}
+.btn-outline::before{background:linear-gradient(160deg,rgba(201,162,39,.2),rgba(201,162,39,.05));}
+.btn-outline:hover{color:#F6E7B8;border-color:var(--gild-soft);transform:translateY(-2px);}
+.btn-ghost{background:rgba(226,208,160,.05);color:#F2EAD8;border-color:rgba(226,208,160,.35);}
+.btn-ghost::before{background:rgba(226,208,160,.12);}
+.btn-ghost:hover{border-color:var(--gild-hi);color:#FBF0C8;transform:translateY(-2px);}
+.text-link{color:#D9BC6A;border-bottom:1px solid rgba(217,188,106,.35);font-size:11px;}
 .text-link:hover{color:#F6E7B8;border-color:#F6E7B8;}
 
 /* ============================================================
@@ -1393,392 +1397,388 @@ body{background:var(--nav1);color:#E9DFC6;}
 .opening{
   background:
     var(--damask),
-    radial-gradient(ellipse 64% 58% at 48% 40%,rgba(45,74,142,.45) 0%,rgba(23,44,92,.18) 46%,transparent 74%),
-    radial-gradient(ellipse 42% 40% at 85% 88%,rgba(201,162,39,.14) 0%,transparent 70%),
+    radial-gradient(ellipse 64% 58% at 48% 40%,rgba(45,74,142,.4) 0%,rgba(23,44,92,.15) 46%,transparent 74%),
+    radial-gradient(ellipse 42% 40% at 85% 88%,rgba(201,162,39,.1) 0%,transparent 70%),
     linear-gradient(160deg,#0B1B3A 0%,#081226 42%,#050C19 100%);
   background-repeat:repeat,no-repeat,no-repeat,no-repeat;
   color:var(--creamx);
 }
-.opening.has-photo .opening-veil{background:linear-gradient(180deg,rgba(4,9,20,.74) 0%,rgba(7,14,30,.48) 48%,rgba(3,7,16,.8) 100%);}
-.opening-veil{background:radial-gradient(ellipse 74% 68% at 50% 46%,transparent 30%,rgba(2,5,14,.5) 100%);animation:veilBreathe 10s ease-in-out infinite;}
-.cover-particles i{background:radial-gradient(circle,rgba(248,232,178,.9) 0%,rgba(212,175,66,.5) 42%,rgba(212,175,66,0) 72%);}
+.opening.has-photo .opening-veil{background:linear-gradient(180deg,rgba(4,9,20,.7) 0%,rgba(7,14,30,.4) 48%,rgba(3,7,16,.75) 100%);}
+.opening-veil{background:radial-gradient(ellipse 74% 68% at 50% 46%,transparent 30%,rgba(2,5,14,.45) 100%);animation:veilBreathe 12s ease-in-out infinite;}
+.cover-particles i{background:radial-gradient(circle,rgba(248,232,178,.85) 0%,rgba(212,175,66,.45) 42%,rgba(212,175,66,0) 72%);}
 .cover-particles i.petal{
   background:
     radial-gradient(circle at 50% 50%,#F6E3AC 0 18%,transparent 20%),
-    radial-gradient(circle at 50% 20%,rgba(250,240,205,.95) 0 22%,transparent 24%),
-    radial-gradient(circle at 80% 50%,rgba(250,240,205,.9) 0 22%,transparent 24%),
-    radial-gradient(circle at 50% 80%,rgba(250,240,205,.9) 0 22%,transparent 24%),
-    radial-gradient(circle at 20% 50%,rgba(250,240,205,.9) 0 22%,transparent 24%);
-  box-shadow:0 0 12px rgba(233,196,101,.25);
+    radial-gradient(circle at 50% 20%,rgba(250,240,205,.9) 0 22%,transparent 24%),
+    radial-gradient(circle at 80% 50%,rgba(250,240,205,.85) 0 22%,transparent 24%),
+    radial-gradient(circle at 50% 80%,rgba(250,240,205,.85) 0 22%,transparent 24%),
+    radial-gradient(circle at 20% 50%,rgba(250,240,205,.85) 0 22%,transparent 24%);
+  box-shadow:0 0 10px rgba(233,196,101,.2);
 }
 
 /* Inner page — aged cream letter */
 .book-inside{
   background:var(--damask),radial-gradient(70% 58% at 50% 42%,#FCF8EC 0%,#F4EDD7 60%,#E9DFC2 100%);
   background-repeat:repeat,no-repeat;
-  box-shadow:inset 0 0 0 1px rgba(160,128,58,.45),inset 12px 0 24px -18px rgba(60,44,10,.3),0 34px 80px rgba(1,4,12,.6);
+  box-shadow:inset 0 0 0 1px rgba(160,128,58,.35),inset 12px 0 24px -18px rgba(60,44,10,.25),0 34px 80px rgba(1,4,12,.55);
   color:#2A2B1E;
 }
-.book-inside::before{border:1px solid rgba(160,128,58,.4);}
-.inside-corner{color:rgba(160,128,58,.8);}
-.inside-bouquet{opacity:.38;}
+.book-inside::before{border:1px solid rgba(160,128,58,.3);}
+.inside-corner{color:rgba(160,128,58,.7);}
+.inside-bouquet{opacity:.32;}
 .inside-cross{color:#8A6D1F;}
 .inside-kicker{color:#7A6B3F;}
 .inside-names{color:#232F52;}
 .inside-names .amp{color:#A8862C;}
-.inside-rule{color:rgba(160,128,58,.7);}
+.inside-rule{color:rgba(160,128,58,.6);}
 .inside-text{color:#6B6449;}
 .inside-date{color:#7A6B3F;}
 .inside-enter{
   position:relative;overflow:hidden;
   background:linear-gradient(160deg,#E7C76A 0%,#C9A227 48%,#A57F1C 100%);color:#1C1503;
-  box-shadow:0 12px 26px rgba(160,120,30,.45),0 0 24px rgba(201,162,39,.25),inset 0 1px 0 rgba(255,246,214,.65);
+  box-shadow:0 10px 22px rgba(160,120,30,.4),0 0 20px rgba(201,162,39,.2),inset 0 1px 0 rgba(255,246,214,.6);
 }
 .inside-enter::after{
   content:"";position:absolute;inset:0;pointer-events:none;
   background:linear-gradient(105deg,transparent 35%,rgba(255,255,255,.45) 50%,transparent 65%);
-  transform:translateX(-140%) skewX(-14deg);animation:luxeSheen 7s ease-in-out infinite;
+  transform:translateX(-140%) skewX(-14deg);animation:luxeSheen 8s ease-in-out infinite;
 }
-.inside-enter:hover{background:linear-gradient(160deg,#F2D98C 0%,#D9AF35 48%,#B78E22 100%);}
+.inside-enter:hover{transform:translateY(-2px);}
 
 /* Hardcover — midnight damask with gilded frame */
 .book-cover{
   background:var(--damask),radial-gradient(64% 52% at 50% 40%,#17305C 0%,#0D1D3B 52%,#081226 100%);
   background-repeat:repeat,no-repeat;
-  border:1px solid rgba(206,172,84,.5);
+  border:1px solid rgba(206,172,84,.4);
   box-shadow:
-    inset 0 0 0 1px rgba(244,222,150,.28),inset 0 0 0 2px rgba(120,92,26,.55),
-    inset 0 0 60px rgba(201,162,39,.07),
-    0 34px 74px rgba(1,4,12,.6),0 8px 20px rgba(1,4,12,.4);
+    inset 0 0 0 1px rgba(244,222,150,.22),inset 0 0 0 2px rgba(120,92,26,.45),
+    inset 0 0 50px rgba(201,162,39,.05),
+    0 30px 68px rgba(1,4,12,.55),0 6px 18px rgba(1,4,12,.35);
   color:var(--creamx);
 }
 .book-cover:hover{
   box-shadow:
-    inset 0 0 0 1px rgba(244,222,150,.36),inset 0 0 0 2px rgba(120,92,26,.6),
-    inset 0 0 60px rgba(201,162,39,.1),
-    0 40px 84px rgba(1,4,12,.66),0 10px 24px rgba(1,4,12,.45);
+    inset 0 0 0 1px rgba(244,222,150,.3),inset 0 0 0 2px rgba(120,92,26,.5),
+    inset 0 0 50px rgba(201,162,39,.08),
+    0 36px 78px rgba(1,4,12,.6),0 8px 22px rgba(1,4,12,.4);
 }
 .book-cover:focus-visible{outline:2px solid var(--gild-hi);outline-offset:5px;}
 .cover-inner::before{display:none;}
-.cover-bouquet{opacity:.5;filter:saturate(.5) sepia(.32) brightness(.92) drop-shadow(0 16px 26px rgba(0,0,0,.45));}
+.cover-bouquet{opacity:.4;filter:saturate(.45) sepia(.3) brightness(.9) drop-shadow(0 14px 22px rgba(0,0,0,.4));}
 .cover-emblem{
   position:relative;
   background:radial-gradient(circle at 36% 28%,#F4E0A4 0%,#C9A227 48%,#8A6D1F 100%);
-  box-shadow:0 0 0 1px rgba(20,14,2,.35),0 0 0 5px rgba(8,14,28,.85),0 0 0 6px rgba(206,172,84,.6),0 12px 26px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,248,214,.7);
+  box-shadow:0 0 0 1px rgba(20,14,2,.3),0 0 0 4px rgba(8,14,28,.8),0 0 0 5px rgba(206,172,84,.5),0 10px 22px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,248,214,.65);
 }
 .cover-emblem svg{color:#132347;}
 .cover-emblem::before{
-  content:"";position:absolute;inset:-9px;border-radius:50%;pointer-events:none;
-  border:1px solid transparent;border-top-color:rgba(235,210,135,.9);border-right-color:rgba(235,210,135,.28);
-  animation:ringSpin 10s linear infinite;
+  content:"";position:absolute;inset:-8px;border-radius:50%;pointer-events:none;
+  border:1px solid transparent;border-top-color:rgba(235,210,135,.85);border-right-color:rgba(235,210,135,.25);
+  animation:ringSpin 12s linear infinite;
 }
-.cover-blessing{color:var(--gild-hi);text-shadow:0 1px 8px rgba(201,162,39,.25);}
-.cover-names{color:#F6EFD9;text-shadow:0 2px 18px rgba(201,162,39,.22);}
-.cover-names .amp{color:var(--gild-soft);text-shadow:0 0 14px rgba(201,162,39,.4);}
-.cover-rules span{background:linear-gradient(90deg,transparent,rgba(206,172,84,.55));}
-.cover-rules span:last-child{background:linear-gradient(90deg,rgba(206,172,84,.55),transparent);}
+.cover-blessing{color:var(--gild-hi);text-shadow:0 1px 6px rgba(201,162,39,.2);}
+.cover-names{color:#F6EFD9;text-shadow:0 2px 14px rgba(201,162,39,.18);}
+.cover-names .amp{color:var(--gild-soft);text-shadow:0 0 10px rgba(201,162,39,.35);}
+.cover-rules span{background:linear-gradient(90deg,transparent,rgba(206,172,84,.45));}
+.cover-rules span:last-child{background:linear-gradient(90deg,rgba(206,172,84,.45),transparent);}
 .cover-rules i{background:var(--gild-soft);}
-.cover-tagline{color:#E5D9BC;text-shadow:0 1px 10px rgba(0,0,0,.45);}
-.cover-date{color:var(--gild-soft);text-shadow:0 1px 8px rgba(201,162,39,.2);}
-.cover-date i{color:rgba(226,192,96,.8);}
+.cover-tagline{color:#E5D9BC;text-shadow:0 1px 8px rgba(0,0,0,.4);}
+.cover-date{color:var(--gild-soft);text-shadow:0 1px 6px rgba(201,162,39,.18);}
+.cover-date i{color:rgba(226,192,96,.75);}
 .cover-invite{color:var(--creamx);}
 .cover-invite span{color:var(--gild-soft);}
 .cover-open-hint{
   position:relative;overflow:hidden;
   background:linear-gradient(135deg,#E7C76A 0%,#C9A227 55%,#A57F1C 100%);color:#1C1503;
-  box-shadow:0 12px 26px rgba(0,0,0,.45),0 0 26px rgba(201,162,39,.3),inset 0 1px 0 rgba(255,246,214,.65);
+  box-shadow:0 10px 22px rgba(0,0,0,.4),0 0 22px rgba(201,162,39,.25),inset 0 1px 0 rgba(255,246,214,.6);
 }
 .cover-open-hint::after{
   content:"";position:absolute;inset:0;pointer-events:none;
   background:linear-gradient(105deg,transparent 35%,rgba(255,255,255,.5) 50%,transparent 65%);
-  transform:translateX(-140%) skewX(-14deg);animation:luxeSheen 6.5s ease-in-out infinite;
+  transform:translateX(-140%) skewX(-14deg);animation:luxeSheen 7s ease-in-out infinite;
 }
-.cover-open-hint .hint-arrow{background:rgba(20,14,2,.16);color:#1C1503;}
-.book-cover:hover .cover-open-hint{color:#000;box-shadow:0 16px 30px rgba(0,0,0,.5),0 0 32px rgba(201,162,39,.38),inset 0 1px 0 rgba(255,252,230,.8);}
-.cover-sound-note{color:rgba(226,192,96,.8);text-shadow:0 1px 6px rgba(0,0,0,.5);}
-.skip-intro{color:rgba(246,231,183,.85);border-bottom:1px solid rgba(246,231,183,.35);}
+.cover-open-hint .hint-arrow{background:rgba(20,14,2,.14);color:#1C1503;}
+.book-cover:hover .cover-open-hint{color:#000;box-shadow:0 14px 26px rgba(0,0,0,.45),0 0 28px rgba(201,162,39,.32),inset 0 1px 0 rgba(255,252,230,.75);}
+.cover-sound-note{color:rgba(226,192,96,.7);text-shadow:0 1px 4px rgba(0,0,0,.45);}
+.skip-intro{color:rgba(246,231,183,.8);border-bottom:1px solid rgba(246,231,183,.3);}
 .skip-intro:hover{color:#FBF0C8;border-color:#FBF0C8;}
-.opening-footnote{color:rgba(226,208,160,.6);}
-.opening-side-note{color:rgba(226,208,160,.7);}
+.opening-footnote{color:rgba(226,208,160,.55);}
+.opening-side-note{color:rgba(226,208,160,.65);}
 
 /* ============================================================
    CHROME — header, nav, menu, music, overlays
    ============================================================ */
-.site-header{background:linear-gradient(180deg,rgba(6,12,26,.94),rgba(6,12,26,.84));border-bottom:1px solid rgba(206,172,84,.18);box-shadow:0 2px 18px rgba(1,4,12,.45);}
-.site-header.scrolled{background:rgba(6,12,26,.96);box-shadow:0 8px 26px rgba(1,4,12,.55);}
+.site-header{background:linear-gradient(180deg,rgba(6,12,26,.92),rgba(6,12,26,.8));border-bottom:1px solid rgba(206,172,84,.12);box-shadow:0 2px 16px rgba(1,4,12,.4);}
+.site-header.scrolled{background:rgba(6,12,26,.95);box-shadow:0 8px 24px rgba(1,4,12,.5);}
 .brand{color:var(--creamx);}
-.brand-mark{border:1px solid rgba(206,172,84,.5);color:var(--gild-hi);}
+.brand-mark{border:1px solid rgba(206,172,84,.4);color:var(--gild-hi);}
 .brand:hover .brand-mark{background:var(--gild);color:#141001;}
 .brand-amp{color:var(--gild);}
 .brand-text{color:var(--gild-soft);}
-.nav-link{color:#CFC6A9;}
+.nav-link{color:#CFC6A9;letter-spacing:.12em;font-size:10px;}
 .nav-link::after{background:var(--gild);}
 .nav-link:hover,.nav-link.active{color:var(--gild-hi);}
-.nav-link.nav-featured{color:var(--gild-hi);}
+.nav-link.nav-featured{color:var(--gild-hi);font-weight:500;}
 .nav-link.nav-featured.active{color:#F6E7B8;}
-.nav-calendar-btn{border:1px solid rgba(206,172,84,.45);color:var(--gild-soft);background:rgba(201,162,39,.07);}
+.nav-calendar-btn{border:1px solid rgba(206,172,84,.35);color:var(--gild-soft);background:rgba(201,162,39,.05);font-size:10px;}
 .nav-calendar-btn:hover{background:var(--gild);border-color:var(--gild);color:#141001;}
-.menu-toggle{color:var(--gild-soft);border:1px solid rgba(206,172,84,.4);}
+.menu-toggle{color:var(--gild-soft);border:1px solid rgba(206,172,84,.35);}
 .mobile-menu{background:radial-gradient(120% 80% at 50% 0%,#152C58 0%,#0A1830 58%,#050C19 100%);color:var(--creamx);}
-.mobile-menu::before{border:1px solid rgba(206,172,84,.22);}
-.mobile-menu-bg{color:rgba(226,192,96,.5);opacity:.07;}
-.menu-close{color:var(--gild-hi);border:1px solid rgba(206,172,84,.4);}
+.mobile-menu::before{border:1px solid rgba(206,172,84,.18);}
+.mobile-menu-bg{color:rgba(226,192,96,.45);opacity:.06;}
+.menu-close{color:var(--gild-hi);border:1px solid rgba(206,172,84,.35);}
 .mobile-menu .eyebrow{color:var(--gild-soft);}
 .mobile-menu-brand{color:#F6EFD9;}
 .mobile-nav a{color:#EFE6CF;}
-.mobile-nav a small{color:rgba(206,172,84,.55);}
+.mobile-nav a small{color:rgba(206,172,84,.5);}
 .mobile-nav a:hover,.mobile-nav a:focus-visible{color:var(--gild-hi);}
 .mobile-nav a.m-featured{color:var(--gild-hi);}
-.mobile-menu-foot{border-top:1px solid rgba(206,172,84,.22);color:rgba(226,208,160,.6);}
+.mobile-menu-foot{border-top:1px solid rgba(206,172,84,.18);color:rgba(226,208,160,.55);}
 
-.music-control{background:rgba(8,16,34,.94);border:1px solid rgba(206,172,84,.35);box-shadow:0 12px 34px rgba(1,4,12,.55),inset 0 1px 0 rgba(230,200,120,.15);}
+.music-control{background:rgba(8,16,34,.92);border:1px solid rgba(206,172,84,.3);box-shadow:0 10px 30px rgba(1,4,12,.5),inset 0 1px 0 rgba(230,200,120,.12);}
 .music-btn{color:var(--gild-soft);}
-.music-btn:hover{background:rgba(201,162,39,.14);}
-.music-btn.play{background:linear-gradient(160deg,#E7C76A,#C9A227 55%,#A57F1C);color:#1C1503;box-shadow:0 6px 16px rgba(160,120,30,.4);animation:glowPulse 2.8s ease-in-out infinite;}
+.music-btn:hover{background:rgba(201,162,39,.12);}
+.music-btn.play{background:linear-gradient(160deg,#E7C76A,#C9A227 55%,#A57F1C);color:#1C1503;box-shadow:0 4px 14px rgba(160,120,30,.35);animation:glowPulse 3.2s ease-in-out infinite;}
 .music-btn.play:hover{background:linear-gradient(160deg,#F2D98C,#D9AF35 55%,#B78E22);}
 .music-eq i{background:var(--gild-hi);}
-.music-tooltip{background:rgba(6,12,26,.96);color:#EFE6CF;border:1px solid rgba(206,172,84,.3);}
+.music-tooltip{background:rgba(6,12,26,.95);color:#EFE6CF;border:1px solid rgba(206,172,84,.25);}
 
-.lightbox{background:rgba(3,7,16,.96);}
-.lightbox::before{border:1px solid rgba(206,172,84,.24);}
-.lb-count{color:rgba(233,223,198,.75);}
+.lightbox{background:rgba(3,7,16,.95);}
+.lightbox::before{border:1px solid rgba(206,172,84,.2);}
+.lb-count{color:rgba(233,223,198,.7);}
 .lb-count b{color:var(--gild-hi);}
-.lb-close,.lb-arrow{border-color:rgba(206,172,84,.45);color:var(--creamx);}
-.lb-close:hover,.lb-arrow:hover{background:rgba(201,162,39,.16);border-color:var(--gild-hi);}
-.lb-frame{background:rgba(247,240,220,.96);border:1px solid rgba(160,128,58,.7);box-shadow:0 30px 90px rgba(0,0,0,.6);}
-.lb-frame::before{border:1px solid rgba(160,128,58,.5);}
+.lb-close,.lb-arrow{border-color:rgba(206,172,84,.4);color:var(--creamx);}
+.lb-close:hover,.lb-arrow:hover{background:rgba(201,162,39,.14);border-color:var(--gild-hi);}
+.lb-frame{background:rgba(247,240,220,.95);border:1px solid rgba(160,128,58,.6);box-shadow:0 28px 80px rgba(0,0,0,.55);}
+.lb-frame::before{border:1px solid rgba(160,128,58,.45);}
 .lb-media{background:#0D1930;}
 .lb-caption{color:#F2EAD8;}
-.lb-dots i{background:rgba(233,223,198,.28);}
+.lb-dots i{background:rgba(233,223,198,.25);}
 .lb-dots i.on{background:var(--gild-hi);}
-.toast{background:rgba(8,16,34,.97);color:#F2EAD8;border:1px solid rgba(206,172,84,.45);}
+.toast{background:rgba(8,16,34,.96);color:#F2EAD8;border:1px solid rgba(206,172,84,.4);}
 .toast .icon{color:var(--gild-hi);}
 
 /* ============================================================
-   PAGE — midnight damask editorial sections
+   PAGE — midnight damask editorial sections (minimal)
    ============================================================ */
 .welcome,.couple,.engagement,.madhura,.story,.venues,.blessing{
   background-image:
     var(--damask),
-    radial-gradient(52% 40% at 50% 0%,rgba(27,53,104,.4),transparent 72%),
-    radial-gradient(38% 34% at 96% 92%,rgba(201,162,39,.08),transparent 72%),
+    radial-gradient(52% 40% at 50% 0%,rgba(27,53,104,.3) 0%,transparent 72%),
+    radial-gradient(38% 34% at 96% 92%,rgba(201,162,39,.06) 0%,transparent 72%),
     linear-gradient(180deg,#0C1B38 0%,#081226 55%,#060D1C 100%);
   background-repeat:repeat,no-repeat,no-repeat,no-repeat;
 }
 .tassel-section,.wedding,.countdown-section{
   background-image:
     var(--damask),
-    radial-gradient(52% 46% at 50% 38%,rgba(45,74,142,.35) 0%,rgba(20,38,80,.16) 44%,transparent 74%),
+    radial-gradient(52% 46% at 50% 38%,rgba(45,74,142,.28) 0%,rgba(20,38,80,.12) 44%,transparent 74%),
     linear-gradient(170deg,#0B1B3A 0%,#081226 50%,#050C19 100%);
   background-repeat:repeat,no-repeat,no-repeat;
   color:var(--creamx);
 }
-.family-card,.eng-card,.venue-card,.wed-detail-card,.story-media,.madhura-art-frame,.count-box{
-  transition:transform .55s var(--ease),box-shadow .55s var(--ease),border-color .55s var(--ease);
+.family-card,.eng-card,.venue-card,.wed-detail-card,.story-media,.madhura-lamp-wrap,.count-box{
+  transition:transform .55s var(--ease-luxe),box-shadow .55s var(--ease-luxe),border-color .55s var(--ease-luxe);
 }
 
-/* Welcome */
-.welcome-crest{color:var(--gild);}
-.welcome-message{color:#F2EAD8;}
+/* Welcome — clean, spacious */
+.welcome-crest{color:var(--gild);opacity:.9;}
+.welcome-message{color:#F2EAD8;font-size:clamp(2rem,4.5vw,3.5rem);line-height:1.2;}
 .welcome-message em,.welcome-message .accent{color:var(--gild-hi);}
 .welcome-verse{
-  background:linear-gradient(150deg,rgba(26,48,92,.55) 0%,rgba(10,21,42,.85) 100%);
-  border:1px solid rgba(206,172,84,.32);
-  box-shadow:0 30px 70px rgba(1,4,12,.55),inset 0 1px 0 rgba(230,200,120,.14);
+  background:linear-gradient(150deg,rgba(26,48,92,.45) 0%,rgba(10,21,42,.75) 100%);
+  border:1px solid rgba(206,172,84,.24);
+  box-shadow:0 24px 55px rgba(1,4,12,.5),inset 0 1px 0 rgba(230,200,120,.12);
+  padding:clamp(28px,4vw,44px) clamp(22px,4vw,52px);
 }
-.welcome-verse::before,.welcome-verse::after{background:rgba(206,172,84,.25);}
-.verse-number{color:transparent;-webkit-text-stroke:1px rgba(226,192,96,.8);}
-.verse-number::after{background:linear-gradient(180deg,transparent,rgba(206,172,84,.5),transparent);}
+.welcome-verse::before,.welcome-verse::after{background:rgba(206,172,84,.2);}
+.verse-number{color:transparent;-webkit-text-stroke:1px rgba(226,192,96,.75);}
+.verse-number::after{background:linear-gradient(180deg,transparent,rgba(206,172,84,.45),transparent);}
 .verse-number small{color:var(--gild-soft);}
-.verse-body blockquote{color:#F2EAD8;}
+.verse-body blockquote{color:#F2EAD8;font-size:clamp(1.2rem,2vw,1.7rem);}
 .verse-body blockquote em{color:var(--gild-hi);}
 .verse-body figcaption{color:var(--gild-soft);}
 .verse-body figcaption::before{background:var(--gild);}
 .welcome-scroll{color:var(--gild-soft);}
-.welcome-scroll .ring{border:1px solid rgba(206,172,84,.5);color:var(--gild-hi);background:rgba(10,21,42,.5);}
+.welcome-scroll .ring{border:1px solid rgba(206,172,84,.45);color:var(--gild-hi);background:rgba(10,21,42,.45);}
 
-/* Bride & Groom — gilded oval mirror portraits */
-.blessing-note{color:var(--gild-soft);}
+/* Bride & Groom — sleek portrait cards */
+.blessing-note{color:var(--gild-soft);font-size:9px;}
 .blessing-note .icon{color:var(--gild);}
 .family-card{
-  background:linear-gradient(168deg,rgba(27,49,96,.5) 0%,rgba(12,25,50,.85) 58%,rgba(8,16,34,.95) 100%);
-  border:1px solid rgba(206,172,84,.26);box-shadow:var(--shadow-card);
+  background:linear-gradient(168deg,rgba(27,49,96,.4) 0%,rgba(12,25,50,.75) 58%,rgba(8,16,34,.9) 100%);
+  border:1px solid rgba(206,172,84,.2);box-shadow:var(--shadow-card);
+  border-radius:200px 200px 16px 16px / 120px 120px 16px 16px;
 }
-.family-card::before{background:radial-gradient(70% 45% at 50% 0%,rgba(201,162,39,.12),transparent 72%);}
-.family-card.bride{border-color:rgba(206,172,84,.4);box-shadow:0 30px 80px rgba(1,4,12,.6),inset 0 0 0 1px rgba(230,200,120,.16),inset 0 1px 0 rgba(230,200,120,.14);}
-.card-corner{color:rgba(206,172,84,.55);}
-.bride-ribbon{border:1px solid rgba(206,172,84,.4);background:rgba(201,162,39,.08);color:var(--gild-hi);}
+.family-card::before{background:radial-gradient(70% 45% at 50% 0%,rgba(201,162,39,.08),transparent 72%);}
+.family-card.bride{border-color:rgba(206,172,84,.32);box-shadow:0 26px 65px rgba(1,4,12,.55),inset 0 0 0 1px rgba(230,200,120,.12);}
+.card-corner{color:rgba(206,172,84,.5);}
+.bride-ribbon{border:1px solid rgba(206,172,84,.3);background:rgba(201,162,39,.06);color:var(--gild-hi);font-size:8px;}
 .bride-ribbon .icon{color:var(--gild);}
 .portrait-arch{
   border-radius:50%;
-  border:2px solid rgba(231,199,122,.9);
+  border:2px solid rgba(231,199,122,.8);
   background:radial-gradient(75% 65% at 50% 32%,#1E3868 0%,#0E2145 55%,#081530 100%);
-  box-shadow:0 0 0 6px rgba(6,12,26,.9),0 0 0 7px rgba(206,172,84,.55),0 26px 55px rgba(1,4,12,.6);
+  box-shadow:0 0 0 5px rgba(6,12,26,.85),0 0 0 6px rgba(206,172,84,.5),0 22px 48px rgba(1,4,12,.55);
 }
-.portrait-arch::before{inset:11px;border:1px solid rgba(231,199,122,.45);border-radius:50%;}
+.portrait-arch::before{inset:10px;border:1px solid rgba(231,199,122,.4);border-radius:50%;}
 .portrait-arch-inner{border-radius:50%;background:radial-gradient(75% 65% at 50% 30%,#223F73 0%,#122952 60%,#0B1B3A 100%);}
 .portrait-arch.groom .portrait-arch-inner{background:radial-gradient(75% 65% at 50% 30%,#1D3A68 0%,#101F42 60%,#091631 100%);}
 .portrait-initials{color:var(--gild-hi);}
-.portrait-initials::before{border:1px solid rgba(206,172,84,.35);border-radius:50%;}
+.portrait-initials::before{border:1px solid rgba(206,172,84,.3);border-radius:50%;}
 .portrait-initials .initial{background:linear-gradient(120deg,#F6E7B8 0%,#C9A227 40%,#FBF0C8 60%,#B78E22 100%);-webkit-background-clip:text;background-clip:text;color:transparent;}
 .portrait-arch.groom .portrait-initials .initial{background:linear-gradient(120deg,#EDF2FB 0%,#9FB2D6 40%,#F6F9FE 60%,#8FA0C4 100%);-webkit-background-clip:text;background-clip:text;}
 .portrait-initials .mini-cross{color:var(--gild-soft);}
-.portrait-initials .sprig{opacity:.5;}
-.role-label{color:var(--gild-soft);}
-.family-name{color:#F2EAD8;}
-.family-card.bride .family-name{background:linear-gradient(105deg,#F6E7B8 0%,#E7C76A 26%,#FDF4D8 48%,#C9A227 74%,#F6E7B8 100%);background-size:220% auto;-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;animation:foilShift 10s ease-in-out infinite;}
-.family-card.groom .family-name{background:linear-gradient(105deg,#EDF2FB 0%,#C4D3EC 26%,#FBFDFF 48%,#9FB2D6 74%,#EDF2FB 100%);background-size:220% auto;-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;animation:foilShift 12s ease-in-out infinite;}
-.family-divider{color:rgba(206,172,84,.6);}
-.family-divider::before{background:linear-gradient(90deg,transparent,rgba(206,172,84,.4));}
-.family-divider::after{background:linear-gradient(90deg,rgba(206,172,84,.4),transparent);}
-.parents-label{color:#B9AF91;}
-.parents-names{color:#EFE6CF;}
+.portrait-initials .sprig{opacity:.45;}
+.role-label{color:var(--gild-soft);font-size:9px;letter-spacing:.25em;}
+.family-name{color:#F2EAD8;font-size:clamp(3rem,6vw,4.8rem);}
+.family-card.bride .family-name{background:linear-gradient(105deg,#F6E7B8 0%,#E7C76A 26%,#FDF4D8 48%,#C9A227 74%,#F6E7B8 100%);background-size:220% auto;-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;animation:foilShift 12s ease-in-out infinite;}
+.family-card.groom .family-name{background:linear-gradient(105deg,#EDF2FB 0%,#C4D3EC 26%,#FBFDFF 48%,#9FB2D6 74%,#EDF2FB 100%);background-size:220% auto;-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;animation:foilShift 14s ease-in-out infinite;}
+.family-divider{color:rgba(206,172,84,.55);max-width:180px;}
+.family-divider::before{background:linear-gradient(90deg,transparent,rgba(206,172,84,.35));}
+.family-divider::after{background:linear-gradient(90deg,rgba(206,172,84,.35),transparent);}
+.parents-label{color:#B9AF91;font-size:1rem;}
+.parents-names{color:#EFE6CF;font-size:clamp(1.1rem,1.5vw,1.3rem);}
 .parents-names .amp{color:var(--gild-soft);}
 .parents-names .late{color:#B9AF91;}
-.parents-names .late::after{background:rgba(206,172,84,.5);}
-.family-address{border-top:1px solid rgba(206,172,84,.2);color:#B9AF91;}
+.parents-names .late::after{background:rgba(206,172,84,.45);}
+.family-address{border-top:1px solid rgba(206,172,84,.16);color:#B9AF91;font-size:10px;letter-spacing:.12em;}
 .family-address .icon{color:var(--gild);}
-.family-center::before{background:linear-gradient(180deg,transparent,rgba(206,172,84,.45));}
-.family-center::after{background:linear-gradient(180deg,rgba(206,172,84,.45),transparent);}
-.family-monogram{border:1px solid rgba(231,199,122,.65);background:radial-gradient(circle at 35% 30%,#1B3568,#0A1526);box-shadow:0 12px 30px rgba(1,4,12,.55),inset 0 0 0 4px rgba(8,16,34,.9),inset 0 0 0 5px rgba(206,172,84,.45);color:var(--gild-hi);}
-.family-center .center-label{color:var(--gild-soft);}
+.family-center::before{background:linear-gradient(180deg,transparent,rgba(206,172,84,.35));}
+.family-center::after{background:linear-gradient(180deg,rgba(206,172,84,.35),transparent);}
+.family-monogram{border:1px solid rgba(231,199,122,.55);background:radial-gradient(circle at 35% 30%,#1B3568,#0A1526);box-shadow:0 10px 26px rgba(1,4,12,.5),inset 0 0 0 4px rgba(8,16,34,.85),inset 0 0 0 5px rgba(206,172,84,.4);color:var(--gild-hi);}
+.family-center .center-label{color:var(--gild-soft);font-size:9px;}
 
-/* ============================================================
-   ENGAGEMENT — gilded arch
-   ============================================================ */
-.engagement::before{background-image:radial-gradient(rgba(206,172,84,.14) 1px,transparent 1.2px);background-size:30px 30px;opacity:.3;}
+/* Madhuramveppu — lamp centerpiece */
+.madhura-stack{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,6vw,80px);align-items:center;max-width:1100px;margin:0 auto;}
+.madhura-lamp-wrap{display:flex;flex-direction:column;align-items:center;gap:16px;}
+.madhura-lamp{width:min(100%,360px);filter:drop-shadow(0 20px 40px rgba(201,162,39,.18));}
+.lamp-flame{
+  transform-origin: 180px 100px;
+  animation:flameFlicker 3.8s ease-in-out infinite;
+}
+.madhura-lamp-caption{color:var(--gild-soft);font-size:10px;letter-spacing:.2em;text-transform:uppercase;}
+.madhura-info{text-align:center;}
+.madhura-title{font-size:clamp(2.8rem,5.5vw,4.5rem);line-height:1.05;}
+.madhura-lead{color:#C9C0A6;font-size:clamp(1.05rem,1.4vw,1.24rem);line-height:1.7;margin:16px 0 28px;max-width:520px;margin-left:auto;margin-right:auto;}
+.madhura-meta{list-style:none;padding:0;margin:0 0 28px;display:flex;flex-direction:column;gap:16px;align-items:center;}
+.madhura-meta li{display:flex;flex-direction:column;align-items:center;gap:6px;color:#B9AF91;font-size:14px;}
+.madhura-meta .meta-label{color:var(--gild-soft);font-size:10px;letter-spacing:.2em;text-transform:uppercase;}
+.madhura-actions{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;}
+
+/* Engagement — clean arch */
+.engagement::before{background-image:radial-gradient(rgba(206,172,84,.1) 1px,transparent 1.2px);background-size:30px 30px;opacity:.25;}
 .eng-arch{
   background:var(--damask),radial-gradient(74% 48% at 50% 18%,#1B3568 0%,#0D1D3B 48%,#081226 100%);
   background-repeat:repeat,no-repeat;
-  border:1px solid rgba(206,172,84,.5);
-  box-shadow:0 36px 90px rgba(1,4,12,.55),inset 0 0 80px rgba(201,162,39,.1);
+  border:1px solid rgba(206,172,84,.4);
+  box-shadow:0 32px 80px rgba(1,4,12,.5),inset 0 0 70px rgba(201,162,39,.08);
+  border-radius:50% 50% 18px 18px / 28% 28% 18px 18px;
 }
-.eng-arch::before{border:1px solid rgba(206,172,84,.32);}
-.eng-arch::after{border:1px solid rgba(206,172,84,.14);}
-.eng-arch-glow{background:radial-gradient(ellipse at 50% 22%,rgba(201,162,39,.16),transparent 68%);animation:archGlow 7s ease-in-out infinite;}
-.eng-garland{filter:drop-shadow(0 12px 18px rgba(1,4,12,.5)) saturate(.55) sepia(.3);opacity:.9;}
-.eng-crest{color:var(--gild);}
-.eng-ring{filter:drop-shadow(0 12px 18px rgba(201,162,39,.25));}
-.eng-of{color:var(--gild-soft);}
-.eng-names{color:#F6EFD9;}
+.eng-arch::before{border:1px solid rgba(206,172,84,.28);inset:10px;border-radius:50% 50% 10px 10px / 28% 28% 10px 10px;}
+.eng-arch::after{border:1px solid rgba(206,172,84,.12);inset:20px;border-radius:50% 50% 6px 6px / 27% 27% 6px 6px;}
+.eng-arch-glow{background:radial-gradient(ellipse at 50% 22%,rgba(201,162,39,.12),transparent 68%);animation:archGlow 8s ease-in-out infinite;}
+.eng-garland{filter:drop-shadow(0 10px 16px rgba(1,4,12,.45)) saturate(.5) sepia(.28);opacity:.85;}
+.eng-crest{display:none;}
+.eng-ring{filter:drop-shadow(0 10px 16px rgba(201,162,39,.2));width:min(100%,120px);animation:ringFloat 6s ease-in-out infinite;}
+.eng-of{color:var(--gild-soft);letter-spacing:.3em;font-size:10px;}
+.eng-names{font-size:clamp(3rem,7vw,5.5rem);line-height:.95;}
 .eng-names .amp{color:var(--gild-soft);}
 .eng-names .name.gold-foil{background-image:linear-gradient(105deg,#F6E7B8 0%,#C9A227 26%,#FDF4D8 48%,#B78E22 74%,#F6E7B8 100%);}
-.eng-date-side{color:var(--gild-soft);}
-.eng-date-side::before{background:linear-gradient(90deg,transparent,rgba(206,172,84,.5));}
-.eng-date-side.right::before{background:linear-gradient(90deg,rgba(206,172,84,.5),transparent);}
-.eng-date-side small{color:#B9AF91;}
-.eng-day-number{color:var(--gild-hi);}
+.eng-date{display:flex;align-items:center;justify-content:center;gap:clamp(12px,3vw,28px);margin:16px 0;}
+.eng-date-side{color:var(--gild-soft);font-size:10px;letter-spacing:.2em;}
+.eng-date-side::before{background:linear-gradient(90deg,transparent,rgba(206,172,84,.45));}
+.eng-date-side.right::before{background:linear-gradient(90deg,rgba(206,172,84,.45),transparent);}
+.eng-date-side small{color:#B9AF91;font-size:8px;}
+.eng-day-number{font-size:clamp(5rem,12vw,8rem);line-height:.85;}
 .eng-day-number.gold-foil{background-image:linear-gradient(105deg,#F6E7B8 0%,#C9A227 26%,#FDF4D8 48%,#B78E22 74%,#F6E7B8 100%);}
-.eng-day-number::after{background:radial-gradient(ellipse,rgba(201,162,39,.3),transparent 70%);}
-.eng-time{color:var(--gild-soft);}
-.eng-time .dot{background:var(--gild);}
-.eng-church{color:#F2EAD8;}
-.eng-church span{color:#B9AF91;}
-.eng-sparkles i{color:var(--gild-hi);filter:drop-shadow(0 0 6px rgba(226,192,96,.55));}
-.eng-card{background:linear-gradient(165deg,rgba(27,49,96,.5) 0%,rgba(12,25,50,.85) 60%,rgba(8,16,34,.95) 100%);border:1px solid rgba(206,172,84,.26);box-shadow:var(--shadow-card);}
-.eng-card:hover{border-color:rgba(231,199,122,.55);box-shadow:0 32px 70px rgba(1,4,12,.62),inset 0 1px 0 rgba(230,200,120,.18);}
-.eng-card-icon{border:1px solid rgba(206,172,84,.35);color:var(--gild-hi);background:radial-gradient(circle at 35% 30%,#1B3568,#0A1526);box-shadow:0 8px 18px rgba(1,4,12,.4);}
-.eng-card-label{color:var(--gild-soft);}
-.eng-card-time{color:var(--gild-hi);}
-.eng-card-time::before,.eng-card-time::after{background:rgba(206,172,84,.4);}
-.eng-card-title{color:#F2EAD8;}
-.eng-card-sub{color:#B9AF91;}
-.eng-card-place{color:#B9AF91;}
+.eng-day-number::after{background:radial-gradient(ellipse,rgba(201,162,39,.22),transparent 70%);}
+.eng-time{color:var(--gild-soft);font-size:11px;letter-spacing:.2em;display:flex;align-items:center;gap:10px;}
+.eng-time .dot{width:5px;height:5px;background:var(--gild);border-radius:50%;animation:pulseDot 2s ease-in-out infinite;}
+.eng-church{color:#F2EAD8;font-size:1.1rem;}
+.eng-church span{color:#B9AF91;font-size:10px;letter-spacing:.15em;}
+.eng-cta{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin-top:16px;}
+.eng-card{
+  background:linear-gradient(165deg,rgba(27,49,96,.4) 0%,rgba(12,25,50,.75) 60%,rgba(8,16,34,.9) 100%);
+  border:1px solid rgba(206,172,84,.2);box-shadow:var(--shadow-card);border-radius:16px;
+  padding:clamp(24px,4vw,36px) clamp(20px,3vw,34px);
+}
+.eng-card:hover{border-color:rgba(231,199,122,.45);box-shadow:0 28px 60px rgba(1,4,12,.58),inset 0 1px 0 rgba(230,200,120,.15);transform:translateY(-4px);}
+.eng-card-icon{width:52px;height:52px;border-radius:50%;border:1px solid rgba(206,172,84,.3);color:var(--gild-hi);background:radial-gradient(circle at 35% 30%,#1B3568,#0A1526);box-shadow:0 6px 16px rgba(1,4,12,.35);display:inline-flex;align-items:center;justify-content:center;}
+.eng-card-label{color:var(--gild-soft);font-size:9px;letter-spacing:.2em;}
+.eng-card-time{color:var(--gild-hi);font-size:13px;}
+.eng-card-title{color:#F2EAD8;font-size:1.3rem;}
+.eng-card-place{color:#B9AF91;font-size:10px;letter-spacing:.12em;}
+.eng-card-buttons{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:14px;}
+@keyframes ringFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+@keyframes pulseDot{0%,100%{opacity:1}50%{opacity:.4}}
 
-/* ============================================================
-   TASSEL — gilded midnight cabinet
-   ============================================================ */
-.tassel-section::before{border:1px solid rgba(206,172,84,.2);}
-.tassel-section::after{background:repeating-radial-gradient(circle at 50% 50%,transparent 0 58px,rgba(206,172,84,.06) 59px 60px,transparent 61px 118px);}
-.tassel-ornament{color:rgba(226,192,96,.8);}
+/* Tassel */
+.tassel-section::before{border:1px solid rgba(206,172,84,.16);}
+.tassel-section::after{background:repeating-radial-gradient(circle at 50% 50%,transparent 0 58px,rgba(206,172,84,.05) 59px 60px,transparent 61px 118px);}
+.tassel-ornament{color:rgba(226,192,96,.75);}
 .tassel-head .display{color:#F6EFD9;}
 .tassel-head .display em{color:var(--gild-hi);}
-.tassel-head .lede{color:rgba(226,208,160,.8);font-style:italic;}
-.tassel-glow{background:radial-gradient(circle,rgba(201,162,39,.2) 0%,rgba(138,109,31,.12) 38%,transparent 68%);animation:archGlow 8s ease-in-out infinite;}
+.tassel-head .lede{color:rgba(226,208,160,.75);font-style:italic;}
+.tassel-glow{background:radial-gradient(circle,rgba(201,162,39,.16) 0%,rgba(138,109,31,.09) 38%,transparent 68%);animation:archGlow 9s ease-in-out infinite;}
 .tassel-reveal{
   background:var(--damask),radial-gradient(80% 56% at 50% 34%,#1B3568 0%,#0D1D3B 55%,#081530 100%);
   background-repeat:repeat,no-repeat;
-  border:1px solid rgba(206,172,84,.55);
-  box-shadow:inset 0 0 0 5px rgba(5,10,22,.9),inset 0 0 0 6px rgba(206,172,84,.45),0 34px 80px rgba(0,0,0,.5);
+  border:1px solid rgba(206,172,84,.45);
+  box-shadow:inset 0 0 0 4px rgba(5,10,22,.85),inset 0 0 0 5px rgba(206,172,84,.38),0 30px 70px rgba(0,0,0,.45);
   color:var(--creamx);
 }
-.tassel-reveal::before{border:1px solid rgba(206,172,84,.3);}
-.tassel-reveal::after{background:radial-gradient(circle,rgba(201,162,39,.18),transparent 68%);}
-.reveal-dust i{background:radial-gradient(circle,#F6E7B8 0%,rgba(212,175,66,.6) 45%,transparent 72%);}
+.tassel-reveal::before{border:1px solid rgba(206,172,84,.25);}
+.tassel-reveal::after{background:radial-gradient(circle,rgba(201,162,39,.14),transparent 68%);}
 .rv-cross{color:var(--gild-hi);}
 .rv-kicker{color:var(--gild-soft);}
 .rv-names{color:#F6EFD9;}
 .rv-names .amp{color:var(--gild-soft);}
-.rv-rule{color:rgba(206,172,84,.65);}
+.rv-rule{color:rgba(206,172,84,.6);}
 .rv-day{color:var(--gild-soft);}
 .rv-date .num.gold-foil{background-image:linear-gradient(105deg,#F6E7B8 0%,#C9A227 26%,#FDF4D8 48%,#B78E22 74%,#F6E7B8 100%);}
 .rv-date .monyr{color:var(--gild-soft);}
 .rv-time{color:var(--gild-hi);}
 .rv-venue{color:#CFC6A9;}
-.tassel-door{background:linear-gradient(150deg,#15294F 0%,#0C1B38 52%,#081226 100%);box-shadow:0 0 0 1px rgba(206,172,84,.4),inset 0 0 0 4px rgba(5,10,22,.8),inset 0 0 0 5px rgba(206,172,84,.3);}
-.tassel-door.left::after,.tassel-door.right::after{background:linear-gradient(180deg,rgba(206,172,84,.12),rgba(206,172,84,.6) 20%,rgba(206,172,84,.6) 80%,rgba(206,172,84,.12));}
-.tassel-door.left::before,.tassel-door.right::before{background:linear-gradient(90deg,rgba(0,0,0,.3),transparent 14%,transparent 86%,rgba(0,0,0,.25));}
-.tassel-front{
-  background:var(--damask),radial-gradient(80% 55% at 50% 28%,rgba(27,53,104,.95) 0%,rgba(10,21,40,.97) 60%,rgba(5,10,22,1) 100%);
-  background-repeat:repeat,no-repeat;color:var(--creamx);
-}
-.tassel-front::before{border:1px solid rgba(206,172,84,.4);}
-.tassel-front::after{border:1px solid rgba(206,172,84,.15);}
-.front-corner{color:rgba(206,172,84,.6);}
+.tassel-door{background:linear-gradient(150deg,#15294F 0%,#0C1B38 52%,#081226 100%);box-shadow:0 0 0 1px rgba(206,172,84,.35),inset 0 0 0 4px rgba(5,10,22,.75),inset 0 0 0 5px rgba(206,172,84,.25);}
+.tassel-front{background:var(--damask),radial-gradient(80% 55% at 50% 28%,rgba(27,53,104,.92) 0%,rgba(10,21,40,.95) 60%,rgba(5,10,22,1) 100%);background-repeat:repeat,no-repeat;color:var(--creamx);}
+.tassel-front::before{border:1px solid rgba(206,172,84,.35);}
+.tassel-front::after{border:1px solid rgba(206,172,84,.12);}
+.front-corner{color:rgba(206,172,84,.55);}
 .front-cross{color:var(--gild-hi);}
 .front-kicker{color:var(--gild-soft);}
-.front-emblem svg{color:rgba(226,192,96,.5);opacity:.4;}
-.front-monogram{background:linear-gradient(115deg,#F6E7B8 0%,#C9A227 42%,#FDF4D8 66%,#B78E22 100%);background-size:220% auto;-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;animation:foilShift 9s ease-in-out infinite;}
+.front-emblem svg{color:rgba(226,192,96,.45);opacity:.35;}
+.front-monogram{background:linear-gradient(115deg,#F6E7B8 0%,#C9A227 42%,#FDF4D8 66%,#B78E22 100%);background-size:220% auto;-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;animation:foilShift 11s ease-in-out infinite;}
 .front-monogram .amp{background:none;-webkit-text-fill-color:var(--gild-soft);color:var(--gild-soft);}
 .front-sub{color:#CFC6A9;}
 .front-pull{color:var(--gild-hi);}
 .front-pull .icon{color:var(--gild);}
 .front-hint{color:#B9AF91;}
-.tassel-hint{color:rgba(233,223,198,.75);}
+.tassel-hint{color:rgba(233,223,198,.7);}
 .tassel-hint .icon{color:var(--gild-hi);}
 .tassel-hint.is-open{color:var(--gild-hi);}
-.tassel-alt{border:1px solid rgba(206,172,84,.5);background:rgba(201,162,39,.06);color:var(--gild-hi);}
-.tassel-alt:hover{background:rgba(201,162,39,.16);border-color:var(--gild-hi);color:#FBF0C8;}
-.tassel-reset{color:rgba(233,223,198,.55);border-bottom:1px solid rgba(233,223,198,.3);}
+.tassel-alt{border:1px solid rgba(206,172,84,.45);background:rgba(201,162,39,.05);color:var(--gild-hi);}
+.tassel-alt:hover{background:rgba(201,162,39,.14);border-color:var(--gild-hi);color:#FBF0C8;}
+.tassel-reset{color:rgba(233,223,198,.5);border-bottom:1px solid rgba(233,223,198,.25);}
 .tassel-reset:hover{color:var(--gild-hi);border-color:var(--gild-hi);}
 
-/* ============================================================
-   MADHURAMVEPPU
-   ============================================================ */
-.madhura-art::before{background:radial-gradient(circle,rgba(201,162,39,.16) 0%,rgba(138,109,31,.08) 48%,transparent 72%);}
-.madhura-art-frame{background:radial-gradient(52% 50% at 50% 46%,#132855 0%,rgba(10,21,42,.95) 62%,rgba(8,16,34,.9) 100%);border:1px solid rgba(206,172,84,.4);box-shadow:0 26px 60px rgba(1,4,12,.55),inset 0 0 0 5px rgba(6,12,26,.85),inset 0 0 0 6px rgba(206,172,84,.3);}
-.madhura-art-caption{color:var(--gild-soft);}
-.madhura-art-caption::before{background:linear-gradient(180deg,rgba(206,172,84,.5),transparent);}
-.madhura-copy .eyebrow{color:var(--gild-soft);}
-.madhura-title{color:#F6EFD9;}
-.madhura-title .gold-foil{background-image:linear-gradient(105deg,#F6E7B8 0%,#C9A227 26%,#FDF4D8 48%,#B78E22 74%,#F6E7B8 100%);}
-.madhura-sub{color:var(--gild-hi);}
-.madhura-desc{color:#B9AF91;}
-.madhura-details{border-top:1px solid rgba(206,172,84,.3);}
-.madhura-row{border-bottom:1px solid rgba(206,172,84,.16);}
-.madhura-row dt{color:var(--gild-soft);}
-.madhura-row dd{color:#F2EAD8;}
-.madhura-row dd small{color:#B9AF91;}
-
-/* ============================================================
-   WEDDING
-   ============================================================ */
-.wedding::before{border:1px solid rgba(206,172,84,.22);}
-.wedding-light{background:radial-gradient(ellipse at 50% 42%,rgba(60,92,168,.18) 0%,rgba(30,50,110,.08) 40%,transparent 70%);}
+/* Wedding */
+.wedding::before{border:1px solid rgba(206,172,84,.18);}
+.wedding-light{background:radial-gradient(ellipse at 50% 42%,rgba(60,92,168,.14) 0%,rgba(30,50,110,.06) 40%,transparent 70%);}
 .wedding-head .eyebrow{color:var(--gild-soft);}
 .wedding-heading{color:#F6EFD9;}
 .wedding-heading .line.italic{color:var(--gild-hi);}
 .wedding-heading .dot{color:var(--gild);}
 .wedding-heading .line.italic .gold-foil{background-image:linear-gradient(105deg,#FBF0C8 0%,#E7C76A 26%,#FDF6DE 48%,#D9AF35 74%,#FBF0C8 100%);}
-.wedding-arch{border:1px solid rgba(206,172,84,.5);background:radial-gradient(80% 56% at 50% 26%,rgba(27,53,104,.5) 0%,rgba(12,25,50,.55) 48%,rgba(4,9,20,.75) 100%);box-shadow:0 42px 100px rgba(0,0,0,.5),inset 0 0 90px rgba(201,162,39,.08),inset 0 0 0 1px rgba(244,222,150,.1);}
-.wedding-arch::before{border:1px solid rgba(206,172,84,.3);}
-.wedding-arch::after{border:1px solid rgba(206,172,84,.12);}
-.wedding-arch-svg{color:rgba(226,192,96,.5);}
-.wedding-arch-glow{background:radial-gradient(ellipse at 50% 40%,rgba(201,162,39,.16),transparent 68%);animation:archGlow 9s ease-in-out infinite;}
-.wed-emblem{border:1px solid rgba(206,172,84,.55);background:linear-gradient(160deg,rgba(246,231,184,.1),rgba(246,231,184,.02));box-shadow:0 16px 34px rgba(0,0,0,.4),inset 0 0 0 3px rgba(5,10,22,.8),inset 0 0 0 4px rgba(206,172,84,.3);}
-.wed-emblem-inner{background:radial-gradient(75% 65% at 50% 34%,rgba(201,162,39,.2),rgba(8,16,34,.9) 74%);}
-.wed-monogram{color:#F6E7B8;text-shadow:0 2px 16px rgba(201,162,39,.35);}
-.wed-emblem-inner::after{background:rgba(226,192,96,.5);}
+.wedding-arch{border:1px solid rgba(206,172,84,.4);background:radial-gradient(80% 56% at 50% 26%,rgba(27,53,104,.45) 0%,rgba(12,25,50,.5) 48%,rgba(4,9,20,.65) 100%);box-shadow:0 38px 90px rgba(0,0,0,.45),inset 0 0 80px rgba(201,162,39,.07),inset 0 0 0 1px rgba(244,222,150,.08);}
+.wedding-arch::before{border:1px solid rgba(206,172,84,.25);}
+.wedding-arch::after{border:1px solid rgba(206,172,84,.1);}
+.wedding-arch-svg{color:rgba(226,192,96,.45);}
+.wedding-arch-glow{background:radial-gradient(ellipse at 50% 40%,rgba(201,162,39,.12),transparent 68%);animation:archGlow 10s ease-in-out infinite;}
+.wed-emblem{border:1px solid rgba(206,172,84,.5);background:linear-gradient(160deg,rgba(246,231,184,.08),rgba(246,231,184,.02));box-shadow:0 14px 30px rgba(0,0,0,.35),inset 0 0 0 3px rgba(5,10,22,.75),inset 0 0 0 4px rgba(206,172,84,.25);}
+.wed-emblem-inner{background:radial-gradient(75% 65% at 50% 34%,rgba(201,162,39,.16),rgba(8,16,34,.88) 74%);}
+.wed-monogram{color:#F6E7B8;text-shadow:0 2px 14px rgba(201,162,39,.3);}
+.wed-emblem-inner::after{background:rgba(226,192,96,.45);}
 .wedding-of{color:var(--gild-soft);}
 .wedding-names{background:linear-gradient(108deg,#F8EFCF 0%,#E3C26B 24%,#FBF3DA 44%,#CFA536 65%,#F8EFCF 86%,#F2E2B0 100%);}
 .wedding-names .amp{-webkit-text-fill-color:var(--gild-hi);color:var(--gild-hi);}
@@ -1786,214 +1786,191 @@ body{background:var(--nav1);color:#E9DFC6;}
 .wedding-date .wd-main{color:#F6EFD9;}
 .wedding-date .wd-main b{color:var(--gild-hi);}
 .wedding-time{color:var(--gild-hi);}
-.wedding-time::before,.wedding-time::after{background:rgba(206,172,84,.5);}
+.wedding-time::before,.wedding-time::after{background:rgba(206,172,84,.45);}
 .wedding-place{color:#CFC6A9;}
-.wed-detail-card{background:linear-gradient(160deg,rgba(27,49,96,.4),rgba(10,21,42,.6));border:1px solid rgba(206,172,84,.3);box-shadow:0 22px 50px rgba(1,4,12,.5),inset 0 0 0 4px rgba(5,10,22,.6),inset 0 0 0 1px rgba(244,222,150,.08);}
-.wed-detail-card:hover{border-color:rgba(231,199,122,.6);background:linear-gradient(160deg,rgba(27,49,96,.55),rgba(10,21,42,.7));}
-.wed-card-icon{border:1px solid rgba(206,172,84,.45);color:var(--gild-hi);background:rgba(201,162,39,.08);}
-.wed-card-label{color:var(--gild-soft);}
-.wed-card-date{color:#CFC6A9;}
-.wed-card-title{color:#F2EAD8;}
-.wed-card-place{color:#B9AF91;}
-.wed-card-time{color:var(--gild-hi);}
-.wed-card-time::before,.wed-card-time::after{background:rgba(206,172,84,.4);}
+.wed-detail-card{background:linear-gradient(160deg,rgba(27,49,96,.35),rgba(10,21,42,.55));border:1px solid rgba(206,172,84,.25);box-shadow:0 20px 45px rgba(1,4,12,.45),inset 0 0 0 4px rgba(5,10,22,.55),inset 0 0 0 1px rgba(244,222,150,.06);}
+.wed-detail-card:hover{border-color:rgba(231,199,122,.5);background:linear-gradient(160deg,rgba(27,49,96,.5),rgba(10,21,42,.65));}
 
-/* ============================================================
-   COUNTDOWN — ornate gilded calendar
-   ============================================================ */
-.countdown-section::before{background:linear-gradient(90deg,transparent,rgba(206,172,84,.5),transparent);}
-.countdown-ornament{color:rgba(226,192,96,.85);}
+/* Countdown */
+.countdown-section::before{background:linear-gradient(90deg,transparent,rgba(206,172,84,.4),transparent);}
+.countdown-ornament{color:rgba(226,192,96,.8);}
 .countdown-head .eyebrow{color:var(--gild-soft);}
 .countdown-title{color:#F6EFD9;}
 .countdown-title em{color:var(--gild-hi);}
-.countdown-sub{color:#CFC6A9;}
-.count-box{border:1px solid rgba(206,172,84,.42);background:linear-gradient(165deg,rgba(27,49,96,.45),rgba(8,16,34,.7));box-shadow:inset 0 0 0 4px rgba(5,10,22,.85),inset 0 0 0 5px rgba(206,172,84,.32),0 18px 40px rgba(1,4,12,.5);}
-.count-box::before,.count-box::after{background:var(--gild-hi);opacity:.6;}
-.count-num{background:linear-gradient(110deg,#F8EFCF 0%,#E3C26B 36%,#FDF6DE 55%,#C9A227 82%,#F8EFCF 100%);background-size:220% auto;-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;animation:foilShift 9s ease-in-out infinite;}
-.count-label{color:#CFC6A9;}
-.countdown-done{border-top:1px solid rgba(206,172,84,.4);border-bottom:1px solid rgba(206,172,84,.4);}
+.countdown-sub{color:#CFC6A9;letter-spacing:.25em;font-size:10px;}
+.count-box{border:1px solid rgba(206,172,84,.35);background:linear-gradient(165deg,rgba(27,49,96,.4),rgba(8,16,34,.65));box-shadow:inset 0 0 0 4px rgba(5,10,22,.8),inset 0 0 0 5px rgba(206,172,84,.28),0 16px 35px rgba(1,4,12,.45);border-radius:12px;}
+.count-box::before,.count-box::after{background:var(--gild-hi);opacity:.55;}
+.count-num{background:linear-gradient(110deg,#F8EFCF 0%,#E3C26B 36%,#FDF6DE 55%,#C9A227 82%,#F8EFCF 100%);background-size:220% auto;-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill_color:transparent;animation:foilShift 11s ease-in-out infinite;}
+.count-label{color:#CFC6A9;font-size:10px;letter-spacing:.2em;}
+.countdown-done{border-top:1px solid rgba(206,172,84,.35);border-bottom:1px solid rgba(206,172,84,.35);}
 .countdown-done .done-cross{color:var(--gild-hi);}
-.countdown-done strong{background:linear-gradient(110deg,#F8EFCF 0%,#E3C26B 36%,#FDF6DE 55%,#C9A227 82%,#F8EFCF 100%);background-size:220% auto;-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;animation:foilShift 7s ease-in-out infinite;}
+.countdown-done strong{background:linear-gradient(110deg,#F8EFCF 0%,#E3C26B 36%,#FDF6DE 55%,#C9A227 82%,#F8EFCF 100%);background-size:220% auto;-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text_fill_color:transparent;animation:foilShift 8s ease-in-out infinite;}
 .countdown-done span{color:#CFC6A9;}
 
-/* ============================================================
-   OUR STORY — gilded gallery
-   ============================================================ */
-.story-frame-wrap::before,.story-frame-wrap::after{border-color:rgba(226,192,96,.6);opacity:.8;}
-.story-media{background:linear-gradient(145deg,#14294F,#0B1730);border:1px solid rgba(206,172,84,.35);box-shadow:0 28px 64px rgba(1,4,12,.55),inset 0 0 0 1px rgba(244,222,150,.1);}
-.story-open:hover .story-media{box-shadow:0 36px 76px rgba(1,4,12,.65),inset 0 0 0 1px rgba(244,222,150,.16);}
-.story-media-inner{background:#0D1930;}
-.story-open-icon{border:1px solid rgba(244,222,150,.7);background:rgba(6,12,26,.72);color:#F6E7B8;}
-.story-open:hover .story-open-icon{background:rgba(6,12,26,.95);}
+/* Our Story — gallery */
+.story-frame-wrap::before,.story-frame-wrap::after{border-color:rgba(226,192,96,.55);opacity:.75;}
+.story-media{background:linear-gradient(145deg,#14294F,#0B1730);border:1px solid rgba(206,172,84,.3);box-shadow:0 24px 55px rgba(1,4,12,.5),inset 0 0 0 1px rgba(244,222,150,.08);border-radius:10px;}
+.story-open:hover .story-media{box-shadow:0 32px 68px rgba(1,4,12,.6),inset 0 0 0 1px rgba(244,222,150,.14);transform:translateY(-4px);}
+.story-media-inner{background:#0D1930;border-radius:6px;}
+.story-open-icon{border:1px solid rgba(244,222,150,.65);background:rgba(6,12,26,.65);color:#F6E7B8;}
+.story-open:hover .story-open-icon{background:rgba(6,12,26,.9);}
 .story-slide-caption .cap-num{color:var(--gild-soft);}
 .story-slide-caption .cap-text{color:#EFE6CF;}
-.story-arrow{border:1px solid rgba(206,172,84,.5);color:var(--gild-hi);background:rgba(8,16,34,.8);}
+.story-arrow{border:1px solid rgba(206,172,84,.45);color:var(--gild-hi);background:rgba(8,16,34,.75);}
 .story-arrow:hover{background:var(--gild);border-color:var(--gild);color:#141001;}
 .story-count{color:var(--gild-soft);}
 .story-count b{color:#F2EAD8;}
-.story-dot::before{background:rgba(206,172,84,.35);}
-.story-dot:hover::before{background:rgba(206,172,84,.65);}
-.story-dot.active::before{background:var(--gild-hi);}
+.story-dot::before{background:rgba(206,172,84,.3);transition:all .35s var(--ease-luxe);}
+.story-dot:hover::before{background:rgba(206,172,84,.6);}
+.story-dot.active::before{background:var(--gild-hi);transform:scale(1.25);}
 .story-hint{color:#B9AF91;}
 .story-hint .icon{color:var(--gild);}
 .story-album-note{color:#B9AF91;}
 
-/* ============================================================
-   VENUES
-   ============================================================ */
-.venues-compass{color:var(--gild);opacity:.05;}
-.venue-card{background:linear-gradient(160deg,rgba(27,49,96,.5) 0%,rgba(12,25,50,.85) 62%,rgba(8,16,34,.95) 100%);border:1px solid rgba(206,172,84,.26);box-shadow:var(--shadow-card);}
-.venue-card:hover{border-color:rgba(231,199,122,.55);box-shadow:0 32px 70px rgba(1,4,12,.62),inset 0 1px 0 rgba(230,200,120,.18);}
-.venue-card::before{background:radial-gradient(circle,rgba(201,162,39,.14),transparent 68%);}
-.venue-watermark{color:var(--gild);opacity:.08;}
-.venue-num{color:var(--gild-soft);}
+/* Venues */
+.venues-compass{color:var(--gild);opacity:.04;}
+.venue-card{background:linear-gradient(160deg,rgba(27,49,96,.4) 0%,rgba(12,25,50,.75) 62%,rgba(8,16,34,.9) 100%);border:1px solid rgba(206,172,84,.2);box-shadow:var(--shadow-card);border-radius:16px;}
+.venue-card:hover{border-color:rgba(231,199,122,.45);box-shadow:0 28px 60px rgba(1,4,12,.58),inset 0 1px 0 rgba(230,200,120,.15);transform:translateY(-4px);}
+.venue-card::before{background:radial-gradient(circle,rgba(201,162,39,.1),transparent 68%);}
+.venue-watermark{color:var(--gild);opacity:.07;}
+.venue-num{color:var(--gild-soft);font-size:10px;letter-spacing:.2em;}
 .venue-num::before{background:var(--gild);}
-.venue-badge{border:1px solid rgba(206,172,84,.4);color:var(--gild-hi);background:rgba(201,162,39,.08);}
+.venue-badge{border:1px solid rgba(206,172,84,.35);color:var(--gild-hi);background:rgba(201,162,39,.06);font-size:8px;letter-spacing:.15em;}
 .venue-badge .icon{color:var(--gild);}
-.venue-icon{border:1px solid rgba(206,172,84,.4);color:var(--gild-hi);background:radial-gradient(circle at 35% 30%,#1B3568,#0A1526);box-shadow:0 8px 18px rgba(1,4,12,.4);}
-.venue-name{color:#F2EAD8;}
-.venue-address{color:#B9AF91;}
-.venue-event{border-top:1px solid rgba(206,172,84,.2);color:var(--gild-soft);}
+.venue-icon{width:52px;height:52px;border-radius:50%;border:1px solid rgba(206,172,84,.3);color:var(--gild-hi);background:radial-gradient(circle at 35% 30%,#1B3568,#0A1526);box-shadow:0 6px 16px rgba(1,4,12,.35);display:inline-flex;align-items:center;justify-content:center;}
+.venue-name{color:#F2EAD8;font-size:1.25rem;}
+.venue-address{color:#B9AF91;font-size:10px;letter-spacing:.12em;line-height:1.8;}
+.venue-event{border-top:1px solid rgba(206,172,84,.16);color:var(--gild-soft);font-size:11px;}
 .venue-event .sep{background:var(--gild);}
 .venues-note{color:#B9AF91;}
 .venues-note .icon{color:var(--gild);}
 
-/* ============================================================
-   CLOSING BLESSING & FOOTER
-   ============================================================ */
-.blessing-cross{color:var(--gild-hi);}
-.blessing-cross-wrap::before{background:radial-gradient(circle,rgba(201,162,39,.22),transparent 68%);}
+/* Blessing & Footer */
+.blessing-cross{color:var(--gild-hi);filter:drop-shadow(0 4px 8px rgba(201,162,39,.25));}
+.blessing-cross-wrap::before{background:radial-gradient(circle,rgba(201,162,39,.18),transparent 68%);}
 .blessing-inner .eyebrow{color:var(--gild-soft);}
-.blessing-quote{color:#F6EFD9;}
+.blessing-quote{color:#F6EFD9;font-size:clamp(2rem,4.5vw,3.8rem);line-height:1.2;}
 .blessing-quote .gold-foil{background-image:linear-gradient(105deg,#F6E7B8 0%,#C9A227 26%,#FDF4D8 48%,#B78E22 74%,#F6E7B8 100%);}
-.blessing-message{color:#C9C0A6;}
-.blessing-love{color:var(--gild-soft);}
-.blessing-families{color:#B9AF91;}
-.blessing-names{color:#F6EFD9;}
+.blessing-message{color:#C9C0A6;font-size:clamp(1.1rem,1.5vw,1.35rem);line-height:1.65;}
+.blessing-love{color:var(--gild-soft);letter-spacing:.25em;font-size:9px;}
+.blessing-families{color:#B9AF91;letter-spacing:.22em;font-size:9.5px;}
+.blessing-names{color:#F6EFD9;font-size:clamp(3rem,7vw,5.5rem);line-height:.95;}
 .blessing-names .amp{color:var(--gild-soft);}
 .blessing-names .name.gold-foil{background-image:linear-gradient(105deg,#F6E7B8 0%,#C9A227 26%,#FDF4D8 48%,#B78E22 74%,#F6E7B8 100%);}
-.closing-heart-wrap::before{background:radial-gradient(circle,rgba(201,162,39,.24),transparent 68%);}
-.closing-heart{filter:drop-shadow(0 8px 16px rgba(201,162,39,.3));}
+.closing-heart-wrap::before{background:radial-gradient(circle,rgba(201,162,39,.2),transparent 68%);}
+.closing-heart{filter:drop-shadow(0 8px 14px rgba(201,162,39,.25));}
 .closing-heart .heart-fill{fill:url(#heartFill);}
 .closing-heart .heart-line{stroke:#C9A227;}
 .closing-heart .heart-line+path,.closing-heart path[fill="#FFF8E8"]{fill:#FFF6DC;}
 .heart-spark{color:var(--gild-hi);}
 .blessing-tagline{color:#CFC6A9;}
-.blessing-tagline::before,.blessing-tagline::after{background:rgba(206,172,84,.45);}
-.site-footer{background:linear-gradient(180deg,#0A1526,#050C19);color:rgba(226,208,160,.6);}
-.site-footer::before{background:linear-gradient(90deg,transparent,rgba(206,172,84,.4),transparent);}
-.footer-mono{border:1px solid rgba(206,172,84,.5);color:var(--gild-hi);}
+.blessing-tagline::before,.blessing-tagline::after{background:rgba(206,172,84,.4);}
+.site-footer{background:linear-gradient(180deg,#0A1526,#050C19);color:rgba(226,208,160,.55);}
+.site-footer::before{background:linear-gradient(90deg,transparent,rgba(206,172,84,.35),transparent);}
+.footer-mono{border:1px solid rgba(206,172,84,.45);color:var(--gild-hi);}
 .footer-brand-text strong{color:var(--gild-hi);}
-.footer-brand-text span{color:rgba(226,208,160,.65);}
-.footer-center{color:rgba(226,208,160,.4);}
+.footer-brand-text span{color:rgba(226,208,160,.6);}
+.footer-center{color:rgba(226,208,160,.35);font-size:9px;}
 .footer-top{color:var(--gild-hi);}
 .footer-top:hover{border-color:var(--gild-hi);color:#FBF0C8;}
 
-/* ============================================================
-   BOTANICALS — antiqued gold-toned, gently adrift
-   ============================================================ */
+/* Botanicals — subtle, gilded */
 .welcome-floral,.couple-floral-left,.couple-floral-right,.eng-floral,.eng-garland,.madhura-floral,.story-floral,.venues-floral,.blessing-floral,.countdown-floral,.tassel-bg-floral,.wedding-floral,.wedding-arch-floral,.inside-bouquet,.cover-bouquet{
-  filter:saturate(.5) sepia(.32) brightness(.9) drop-shadow(0 14px 22px rgba(1,4,12,.4));
+  filter:saturate(.45) sepia(.3) brightness(.88) drop-shadow(0 12px 20px rgba(1,4,12,.35));
 }
-.welcome-floral.left{opacity:.3;}
-.welcome-floral.right{opacity:.26;}
-.couple-floral-left,.couple-floral-right{opacity:.28;}
-.eng-floral.tl,.eng-floral.tr{opacity:.4;}
-.eng-floral.bl,.eng-floral.br{opacity:.36;}
-.eng-garland{opacity:.85;}
-.madhura-floral.tr,.madhura-floral.bl{opacity:.3;}
-.story-floral.tr,.story-floral.bl{opacity:.3;}
-.venues-floral{opacity:.26;}
-.blessing-floral.left,.blessing-floral.right{opacity:.26;}
-.countdown-floral{opacity:.12;}
-.tassel-bg-floral{opacity:.1;}
-.wedding-floral{opacity:.12;}
-.wedding-arch-floral{opacity:.6;}
-.cover-bouquet{opacity:.5;}
-.inside-bouquet{opacity:.38;}
+.welcome-floral.left{opacity:.25;}
+.welcome-floral.right{opacity:.22;}
+.couple-floral-left,.couple-floral-right{opacity:.24;}
+.eng-floral.tl,.eng-floral.tr{opacity:.35;}
+.eng-garland{opacity:.8;}
+.madhura-floral.tr,.madhura-floral.bl{opacity:.26;}
+.story-floral.tr,.story-floral.bl{opacity:.26;}
+.venues-floral{opacity:.22;}
+.blessing-floral.left,.blessing-floral.right{opacity:.22;}
+.countdown-floral{opacity:.1;}
+.tassel-bg-floral{opacity:.08;}
+.wedding-floral{opacity:.1;}
+.wedding-arch-floral{opacity:.55;}
+.cover-bouquet{opacity:.4;}
+.inside-bouquet{opacity:.32;}
 
 /* ============================================================
    LUXE MOTION LAYER
    ============================================================ */
 @keyframes luxeSheen{0%{transform:translateX(-140%) skewX(-14deg)}60%,100%{transform:translateX(260%) skewX(-14deg)}}
-@keyframes floatSlow{0%,100%{translate:0 0}50%{translate:0 -12px}}
-@keyframes floatSlow2{0%,100%{translate:0 0}50%{translate:0 9px}}
+@keyframes floatSlow{0%,100%{translate:0 0}50%{translate:0 -10px}}
+@keyframes floatSlow2{0%,100%{translate:0 0}50%{translate:0 8px}}
 @keyframes ringSpin{to{transform:rotate(360deg)}}
 @keyframes glowPulse{
-  0%,100%{box-shadow:0 6px 16px rgba(160,120,30,.4),0 0 12px rgba(201,162,39,.25),inset 0 1px 0 rgba(255,246,214,.5)}
-  50%{box-shadow:0 6px 20px rgba(160,120,30,.55),0 0 26px rgba(201,162,39,.5),inset 0 1px 0 rgba(255,252,230,.8)}
+  0%,100%{box-shadow:0 4px 14px rgba(160,120,30,.35),0 0 10px rgba(201,162,39,.2),inset 0 1px 0 rgba(255,246,214,.45)}
+  50%{box-shadow:0 4px 18px rgba(160,120,30,.5),0 0 22px rgba(201,162,39,.45),inset 0 1px 0 rgba(255,252,230,.7)}
 }
-@keyframes archGlow{0%,100%{opacity:.55}50%{opacity:1}}
-@keyframes veilBreathe{0%,100%{opacity:.75}50%{opacity:1}}
-@keyframes candleFlicker{
-  0%,100%{opacity:.82;filter:brightness(.92)}
-  18%{opacity:1;filter:brightness(1.1)}
-  42%{opacity:.86;filter:brightness(.98)}
-  63%{opacity:1;filter:brightness(1.05)}
-  81%{opacity:.9;filter:brightness(.96)}
+@keyframes archGlow{0%,100%{opacity:.5}50%{opacity:.95}}
+@keyframes veilBreathe{0%,100%{opacity:.7}50%{opacity:1}}
+@keyframes flameFlicker{
+  0%,100%{transform:scaleY(1) scaleX(1) translateY(0);opacity:.95}
+  15%{transform:scaleY(1.08) scaleX(.95) translateY(-2px);opacity:1}
+  32%{transform:scaleY(.92) scaleX(1.05) translateY(1px);opacity:.9}
+  58%{transform:scaleY(1.05) scaleX(.98) translateY(-1px);opacity:1}
+  76%{transform:scaleY(.97) scaleX(1.02) translateY(.5px);opacity:.93}
 }
-@keyframes ornGrow{from{transform:scaleX(.5);opacity:0}to{transform:scaleX(1);opacity:1}}
+@keyframes ornGrow{from{transform:scaleX(.4);opacity:0}to{transform:scaleX(1);opacity:1}}
 @keyframes shineSweep{0%{background-position:200% 50%}100%{background-position:-200% 50%}}
 @keyframes kenGlow{0%,100%{background-position:50% 30%}50%{background-position:50% 42%}}
+@keyframes foilShift{0%,100%{background-position:0% 50%}50%{background-position:100% 50%}}
 
-/* Candles flicker like living flames */
-.blessing-candle{animation:candleFlicker 4.6s ease-in-out infinite;}
-.blessing-candle.right{animation-delay:-2.3s;}
-.wed-candle{animation:candleFlicker 5.2s ease-in-out infinite;}
-.wed-candle.tall{animation-delay:-1.6s;}
+/* Botanicals adrift */
+.welcome-floral.left{animation:floatSlow 14s ease-in-out infinite;}
+.welcome-floral.right{animation:floatSlow2 16s ease-in-out infinite;}
+.couple-floral-left{animation:floatSlow 15s ease-in-out infinite;}
+.couple-floral.right{animation:floatSlow2 13s ease-in-out infinite;}
+.eng-garland{animation:floatSlow 18s ease-in-out infinite;}
+.eng-floral.tl{animation:floatSlow2 14s ease-in-out infinite;}
+.eng-floral.tr{animation:floatSlow 15s ease-in-out infinite;}
+.madhura-floral.tr{animation:floatSlow2 15s ease-in-out infinite;}
+.madhura-floral.bl{animation:floatSlow 13s ease-in-out infinite;}
+.story-floral.tr{animation:floatSlow2 14s ease-in-out infinite;}
+.story-floral.bl{animation:floatSlow 15.5s ease-in-out infinite;}
+.venues-floral.left{animation:floatSlow 14s ease-in-out infinite;}
+.venues-floral.right{animation:floatSlow2 13s ease-in-out infinite;}
+.blessing-floral.left{animation:floatSlow 16s ease-in-out infinite;}
+.blessing-floral.right{animation:floatSlow2 14s ease-in-out infinite;}
+.countdown-floral.left{animation:floatSlow 17s ease-in-out infinite;}
+.countdown-floral.right{animation:floatSlow2 15s ease-in-out infinite;}
+.wedding-arch-floral.left{animation:floatSlow 14s ease-in-out infinite;}
+.wedding-arch-floral.right{animation:floatSlow2 13s ease-in-out infinite;}
+.cover-bouquet{animation:floatSlow 16s ease-in-out infinite;}
+.cover-bouquet.right{animation:floatSlow2 18s ease-in-out infinite;}
+.inside-bouquet{animation:floatSlow2 17s ease-in-out infinite;}
 
-/* Botanicals adrift — each on its own tempo */
-.welcome-floral.left{animation:floatSlow 12s ease-in-out infinite;}
-.welcome-floral.right{animation:floatSlow2 14s ease-in-out infinite;}
-.couple-floral-left{animation:floatSlow 13s ease-in-out infinite;}
-.couple-floral-right{animation:floatSlow2 11s ease-in-out infinite;}
-.eng-garland{animation:floatSlow 16s ease-in-out infinite;}
-.eng-floral.tl{animation:floatSlow2 12s ease-in-out infinite;}
-.eng-floral.tr{animation:floatSlow 13s ease-in-out infinite;}
-.eng-floral.bl{animation:floatSlow 11s ease-in-out infinite;}
-.eng-floral.br{animation:floatSlow2 12.5s ease-in-out infinite;}
-.madhura-floral.tr{animation:floatSlow2 13s ease-in-out infinite;}
-.madhura-floral.bl{animation:floatSlow 11s ease-in-out infinite;}
-.story-floral.tr{animation:floatSlow2 12s ease-in-out infinite;}
-.story-floral.bl{animation:floatSlow 13.5s ease-in-out infinite;}
-.venues-floral.left{animation:floatSlow 12s ease-in-out infinite;}
-.venues-floral.right{animation:floatSlow2 11s ease-in-out infinite;}
-.blessing-floral.left{animation:floatSlow 14s ease-in-out infinite;}
-.blessing-floral.right{animation:floatSlow2 12s ease-in-out infinite;}
-.countdown-floral.left{animation:floatSlow 15s ease-in-out infinite;}
-.countdown-floral.right{animation:floatSlow2 13s ease-in-out infinite;}
-.wedding-arch-floral.left{animation:floatSlow 12s ease-in-out infinite;}
-.wedding-arch-floral.right{animation:floatSlow2 11s ease-in-out infinite;}
-.cover-bouquet{animation:floatSlow 14s ease-in-out infinite;}
-.cover-bouquet.right{animation:floatSlow2 16s ease-in-out infinite;}
-.inside-bouquet{animation:floatSlow2 15s ease-in-out infinite;}
+/* Reveal animations — fluid, staggered */
+.js .reveal{opacity:0;transform:translateY(30px) scale(.98);filter:blur(8px);transition:opacity 1.1s var(--ease-luxe),transform 1.1s var(--ease-luxe),filter 1.1s ease;}
+.js .reveal-fade{opacity:0;filter:blur(8px);transition:opacity 1.3s var(--ease-luxe),filter 1.3s ease;}
+.js .reveal-scale{opacity:0;transform:scale(.92);filter:blur(8px);transition:opacity 1.1s var(--ease-luxe),transform 1.3s var(--ease-spring),filter 1.1s ease;}
+.js .reveal.in,.js .reveal-fade.in,.js .reveal-scale.in{opacity:1;transform:none;filter:blur(0);}
 
-/* Ornamental dividers unfurl when revealed */
-.ornament-divider.in,.welcome-crest.in,.tassel-ornament.in,.countdown-ornament.in{animation:ornGrow 1.2s var(--ease) both;}
+/* Ornamental unfurl */
+.ornament-divider.in,.welcome-crest.in,.tassel-ornament.in,.countdown-ornament.in{animation:ornGrow 1.4s var(--ease-luxe) both;}
 
-/* Portrait medallions breathe light */
-.portrait-arch-inner{animation:kenGlow 14s ease-in-out infinite;}
-.portrait-arch.groom .portrait-arch-inner{animation-duration:17s;}
-
-/* Richer reveal transitions on every screen */
-.js .reveal{transition:opacity .95s cubic-bezier(.22,1,.36,1),transform .95s cubic-bezier(.22,1,.36,1),filter .95s ease;}
-.js .reveal-fade{transition:opacity 1.15s cubic-bezier(.22,1,.36,1),filter 1.15s ease;}
-.js .reveal-scale{transition:opacity .95s cubic-bezier(.22,1,.36,1),transform 1.15s cubic-bezier(.34,1.4,.4,1);}
-.js .reveal,.js .reveal-fade{filter:blur(9px);}
-.js .reveal.in,.js .reveal-fade.in{filter:blur(0);}
+/* Portrait glow */
+.portrait-arch-inner{animation:kenGlow 16s ease-in-out infinite;}
+.portrait-arch.groom .portrait-arch-inner{animation-duration:19s;}
 
 /* ============================================================
-   REDUCED MOTION — calm, dignified, no motion
+   REDUCED MOTION — calm, dignified
    ============================================================ */
 @media (prefers-reduced-motion:reduce){
   .btn::after,.cover-open-hint::after,.inside-enter::after{display:none!important;}
   .cover-emblem::before{display:none!important;}
   .welcome-floral,.couple-floral-left,.couple-floral-right,.eng-garland,.eng-floral,.madhura-floral,.story-floral,.venues-floral,.blessing-floral,.countdown-floral,.tassel-bg-floral,.wedding-floral,.wedding-arch-floral,.inside-bouquet,.cover-bouquet{animation:none!important;translate:none!important;}
   .blessing-candle,.wed-candle,.music-btn.play,.eng-arch-glow,.wedding-arch-glow,.tassel-glow,.opening-veil,.portrait-arch-inner,.display,.gold-foil,.wedding-names,.family-card.bride .family-name,.family-card.groom .family-name,.count-num,.countdown-done strong,.front-monogram,.wedding-heading .line.italic .gold-foil{animation:none!important;}
+  .lamp-flame{animation:none!important;transform:none!important;opacity:1!important;}
+  .eng-ring{animation:none!important;}
+  .eng-time .dot{animation:none!important;}
   .ornament-divider.in,.welcome-crest.in,.tassel-ornament.in,.countdown-ornament.in{animation:none!important;transform:none!important;opacity:1!important;}
   .js .reveal,.js .reveal-fade,.js .reveal-scale{transition:none!important;}
   .js .reveal,.js .reveal-fade,.js .reveal-scale,.js .reveal.in,.js .reveal-fade.in,.js .reveal-scale.in{filter:none!important;opacity:1!important;transform:none!important;}
-  .book.is-open .inside-names .ltr,.book.is-open .inside-cross,.book.is-open .inside-kicker,.book.is-open .inside-names .amp,.book.is-open .inside-rule,.book.is-open .inside-text,.book.is-open .inside-date,.book.is-open .inside-enter{filter:none!important;}
+  .book.is-open .inside-names .ltr,.book.is-open .inside-cross,.book.is-open .inside-kicker,.book.is-open .inside-names .amp,.book.is.open .inside-rule,.book.is-open .inside-text,.book.is-open .inside-date,.book.is-open .inside-enter{filter:none!important;}
   .closing-heart-wrap.in .heart-fill{opacity:1!important;transform:none!important;filter:none!important;}
 }
 
@@ -2337,8 +2314,8 @@ body{background:var(--nav1);color:#E9DFC6;}
   <nav class="nav-links" aria-label="Primary navigation">
     <a class="nav-link" href="#welcome" data-nav-link="welcome">Welcome</a>
     <a class="nav-link" href="#couple" data-nav-link="couple">Bride &amp; Groom</a>
-    <a class="nav-link nav-featured" href="#engagement" data-nav-link="engagement">Engagement</a>
     <a class="nav-link" href="#madhura" data-nav-link="madhura">Madhuramveppu</a>
+    <a class="nav-link nav-featured" href="#engagement" data-nav-link="engagement">Engagement</a>
     <a class="nav-link" href="#wedding" data-nav-link="wedding">Wedding</a>
     <a class="nav-link" href="#story" data-nav-link="story">Our Story</a>
     <a class="nav-link" href="#venues" data-nav-link="venues">Venues</a>
@@ -2367,8 +2344,8 @@ body{background:var(--nav1);color:#E9DFC6;}
     <nav class="mobile-nav" aria-label="Mobile navigation">
       <a href="#welcome"><small>01</small>Welcome</a>
       <a href="#couple"><small>02</small>Bride &amp; Groom</a>
-      <a href="#engagement" class="m-featured"><small>03</small>Engagement</a>
-      <a href="#madhura"><small>04</small>Madhuramveppu</a>
+      <a href="#madhura"><small>03</small>Madhuramveppu</a>
+      <a href="#engagement" class="m-featured"><small>04</small>Engagement</a>
       <a href="#wedding"><small>05</small>Wedding</a>
       <a href="#story"><small>06</small>Our Story</a>
       <a href="#venues"><small>07</small>Venues</a>
@@ -2400,26 +2377,19 @@ body{background:var(--nav1);color:#E9DFC6;}
 
 <!-- 01 · WELCOME -->
 <section class="section welcome paper-texture" id="welcome" data-nav="welcome" aria-labelledby="welcome-title">
-  <svg class="welcome-arch-lines" viewBox="0 0 1120 520" aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round">
-    <path d="M60 520 V262 C60 126 262 24 560 24 C858 24 1060 126 1060 262 V520" stroke-width="1.3"/>
-    <path d="M86 520 V266 C86 146 276 50 560 50 C844 50 1034 146 1034 266 V520" stroke-width=".8" opacity=".7"/>
-    <path d="M34 520 V256 C34 106 248 0 560 0 C872 0 1086 106 1086 256 V520" stroke-width=".7" opacity=".55" stroke-dasharray="2 8"/>
-    <path d="M560 66 V96 M548 78 H572" stroke-width="2"/>
-    <circle cx="560" cy="84" r="24" stroke-width="1"/>
-  </svg>
   <svg class="welcome-floral left" viewBox="0 0 420 560" aria-hidden="true"><use href="#wd-bouquet"/></svg>
   <svg class="welcome-floral right" viewBox="0 0 420 560" aria-hidden="true"><use href="#wd-bouquet"/></svg>
 
   <div class="welcome-inner">
     <div class="welcome-crest reveal-fade" aria-hidden="true"><svg viewBox="0 0 320 40"><use href="#wd-divider"/></svg></div>
-    <p class="eyebrow reveal-fade" style="--d:80ms" id="welcome-title">A Promise Before God</p>
-    <p class="welcome-message reveal" style="--d:160ms">With <em>grateful hearts</em> and God's abundant blessings, we joyfully invite you to celebrate <span class="accent">the beautiful beginning of a lifetime together.</span></p>
+    <p class="eyebrow reveal-fade" id="welcome-title">A Promise Before God</p>
+    <p class="welcome-message reveal">With <em>grateful hearts</em> and God's abundant blessings, we joyfully invite you to celebrate <span class="accent">the beautiful beginning of a lifetime together.</span></p>
 
-    <div class="ornament-divider reveal-fade" style="--d:260ms" aria-hidden="true">
+    <div class="ornament-divider reveal-fade" aria-hidden="true">
       <svg viewBox="0 0 320 40"><use href="#wd-divider"/></svg>
     </div>
 
-    <figure class="welcome-verse reveal" style="--d:320ms">
+    <figure class="welcome-verse reveal">
       <div class="verse-number" aria-hidden="true">13<small>1 Corinthians</small></div>
       <div class="verse-body">
         <blockquote>“And now these three remain: faith, hope and love. But the greatest of these is <em>love</em>.”</blockquote>
@@ -2427,7 +2397,7 @@ body{background:var(--nav1);color:#E9DFC6;}
       </div>
     </figure>
 
-    <a class="welcome-scroll reveal-fade" style="--d:420ms" href="#couple" aria-label="Scroll down to meet the bride and groom">
+    <a class="welcome-scroll reveal-fade" href="#couple" aria-label="Scroll down to meet the bride and groom">
       <span>Meet the bride &amp; groom</span>
       <span class="ring" aria-hidden="true"><svg class="icon"><use href="#ic-arrow-down"/></svg></span>
     </a>
@@ -2449,14 +2419,14 @@ body{background:var(--nav1);color:#E9DFC6;}
   <div class="container">
     <div class="section-head">
       <p class="eyebrow reveal-fade">Two Families · One New Chapter</p>
-      <h2 class="display reveal" id="couple-title" style="--d:80ms">The Bride <em>&amp;</em> The Groom</h2>
-      <p class="lede reveal" style="--d:160ms">Brought together by grace, and surrounded by the love of those who raised them.</p>
-      <p class="blessing-note reveal-fade" style="--d:240ms"><svg class="icon" aria-hidden="true"><use href="#ic-sparkle"/></svg> With the blessings of both our families <svg class="icon" aria-hidden="true"><use href="#ic-sparkle"/></svg></p>
+      <h2 class="display reveal" id="couple-title">The Bride <em>&amp;</em> The Groom</h2>
+      <p class="lede reveal">Brought together by grace, and surrounded by the love of those who raised them.</p>
+      <p class="blessing-note reveal-fade"><svg class="icon" aria-hidden="true"><use href="#ic-sparkle"/></svg> With the blessings of both our families <svg class="icon" aria-hidden="true"><use href="#ic-sparkle"/></svg></p>
     </div>
 
     <div class="family-grid">
       <!-- Bride first -->
-      <article class="family-card bride reveal" style="--d:100ms" aria-labelledby="bride-name">
+      <article class="family-card bride reveal" aria-labelledby="bride-name">
         <svg class="card-corner tl" viewBox="0 0 80 80" aria-hidden="true"><use href="#corner-line"/></svg>
         <svg class="card-corner br" viewBox="0 0 80 80" aria-hidden="true"><use href="#corner-line"/></svg>
         <p class="bride-ribbon"><svg class="icon" aria-hidden="true"><use href="#ic-heart"/></svg> The Bride</p>
@@ -2483,13 +2453,13 @@ body{background:var(--nav1);color:#E9DFC6;}
       </article>
 
       <!-- Center monogram -->
-      <div class="family-center reveal-fade" style="--d:260ms" aria-hidden="true">
+      <div class="family-center reveal-fade" aria-hidden="true">
         <div class="family-monogram">M &amp; G</div>
         <span class="center-label">Two Families · One Faith</span>
       </div>
 
       <!-- Groom -->
-      <article class="family-card groom reveal" style="--d:200ms" aria-labelledby="groom-name">
+      <article class="family-card groom reveal" aria-labelledby="groom-name">
         <svg class="card-corner tl" viewBox="0 0 80 80" aria-hidden="true"><use href="#corner-line"/></svg>
         <svg class="card-corner br" viewBox="0 0 80 80" aria-hidden="true"><use href="#corner-line"/></svg>
         <p class="bride-ribbon"><svg class="icon" aria-hidden="true"><use href="#ic-sparkle"/></svg> The Groom</p>
@@ -2518,8 +2488,77 @@ body{background:var(--nav1);color:#E9DFC6;}
   </div>
 </section>
 
+<!-- MADHURAMVEPPU -->
+<section class="section madhura" id="madhura" data-nav="madhura" aria-labelledby="madhura-title">
+  <svg class="madhura-floral tr" viewBox="0 0 420 560" aria-hidden="true"><use href="#wd-bouquet"/></svg>
+  <svg class="madhura-floral bl" viewBox="0 0 420 560" aria-hidden="true"><use href="#wd-bouquet"/></svg>
 
-<!-- 03 · ENGAGEMENT (flagship celebration) -->
+  <div class="container">
+    <div class="madhura-stack">
+      <!-- Lamp illustration -->
+      <figure class="madhura-lamp-wrap reveal-scale">
+        <svg class="madhura-lamp" viewBox="0 0 360 460" role="img" aria-label="Traditional brass oil lamp with a softly flickering flame">
+          <defs>
+            <radialGradient id="gLampMetal" cx="50%" cy="30%" r="50%"><stop offset="0%" stop-color="#EBD287"/><stop offset="100%" stop-color="#8A6D1F"/></radialGradient>
+            <radialGradient id="gLampDark" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#5A4123"/><stop offset="100%" stop-color="#2D1E0A"/></radialGradient>
+            <radialGradient id="gFlameCore" cx="50%" cy="30%" r="50%"><stop offset="0%" stop-color="#FFF8E8"/><stop offset="60%" stop-color="#F6E3AC"/><stop offset="100%" stop-color="#C9A227"/></radialGradient>
+            <radialGradient id="gFlameGlow" cx="50%" cy="40%" r="50%"><stop offset="0%" stop-color="#F6E3AC"/><stop offset="100%" stop-color="rgba(201,162,39,0)"/></radialGradient>
+          </defs>
+          <!-- Base -->
+          <ellipse cx="180" cy="392" rx="84" ry="13" fill="url(#gLampDark)"/>
+          <ellipse cx="180" cy="382" rx="68" ry="9" fill="none" stroke="#EBD287" stroke-width="1" opacity=".55"/>
+          <!-- Stem sections -->
+          <path d="M164 354 C168 334 170 318 172 302 H188 C190 318 192 334 196 354Z" fill="url(#gLampMetal)"/>
+          <ellipse cx="180" cy="300" rx="34" ry="10" fill="url(#gLampMetal)"/>
+          <ellipse cx="180" cy="297" rx="26" ry="6" fill="#F1DAA9" opacity=".4"/>
+          <path d="M168 292 C171 272 173 256 175 238 H185 C187 256 189 272 192 292Z" fill="url(#gLampMetal)"/>
+          <ellipse cx="180" cy="236" rx="28" ry="9" fill="url(#gLampMetal)"/>
+          <ellipse cx="180" cy="233" rx="20" ry="5" fill="#F1DAA9" opacity=".4"/>
+          <!-- Bowl -->
+          <path d="M171 228 L176 184 H184 L189 228Z" fill="url(#gLampMetal)"/>
+          <path d="M128 190 C136 208 156 216 180 216 C204 216 224 208 232 190" fill="none" stroke="url(#gLampMetal)" stroke-width="4" stroke-linecap="round"/>
+          <ellipse cx="180" cy="190" rx="52" ry="8" fill="#7A5A30"/>
+          <ellipse cx="180" cy="189" rx="44" ry="5.5" fill="#5E4525"/>
+          <!-- Wick holder -->
+          <path d="M172 186 L176 150 H184 L188 186Z" fill="url(#gLampMetal)"/>
+          <path d="M88 148 C98 178 132 190 180 190 C228 190 262 178 272 148" fill="url(#gLampDark)"/>
+          <ellipse cx="180" cy="148" rx="92" ry="15" fill="url(#gLampDark)"/>
+          <ellipse cx="180" cy="148" rx="82" ry="11" fill="#5A4123"/>
+          <!-- Flame -->
+          <g class="lamp-flame" style="transform-origin: 180px 100px;">
+            <ellipse cx="180" cy="88" rx="28" ry="52" fill="url(#gFlameGlow)" opacity=".35"/>
+            <path d="M180 152 C174 130 168 100 180 72 C192 100 186 130 180 152Z" fill="url(#gFlameCore)" filter="blur(1.5px)"/>
+            <path d="M180 148 C176 128 172 96 180 68 C188 96 184 128 180 148Z" fill="#FFF8E8" opacity=".9"/>
+          </g>
+          <!-- Particles -->
+          <g fill="#F6E3AC" opacity=".7"><circle cx="150" cy="143" r="1.2"/><circle cx="210" cy="141" r="1.1"/><circle cx="190" cy="157" r="1"/></g>
+        </svg>
+        <figcaption class="madhura-lamp-caption">A lamp lit at home</figcaption>
+      </figure>
+
+      <!-- Details -->
+      <div class="madhura-info reveal-fade">
+        <p class="eyebrow">A Sweet Beginning</p>
+        <h2 class="madhura-title" id="madhura-title">Madhuram<span class="gold-foil">veppu</span></h2>
+        <p class="madhura-lead">Where sweetness is shared, and blessings are spoken over the home.</p>
+
+        <ul class="madhura-meta">
+          <li><span class="meta-label">When</span><time datetime="2026-12-27T18:30+05:30">Sunday, 27 December 2026 · 6:30 PM</time></li>
+          <li><span class="meta-label">Where</span>Bride's Residence — Kannampuzha House, Kurumassery, Angamaly</li>
+        </ul>
+
+        <div class="madhura-actions">
+          <button class="btn btn-gold" type="button" data-ics="madhura">
+            <svg class="icon" aria-hidden="true"><use href="#ic-calendar"/></svg> Add to Calendar
+          </button>
+          <a class="btn btn-ghost" href="#engagement">Engagement Details <svg class="icon" aria-hidden="true"><use href="#ic-arrow-right"/></svg></a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ENGAGEMENT -->
 <section class="section engagement" id="engagement" data-nav="engagement" aria-labelledby="engagement-title">
   <svg class="engagement-arch-bg" viewBox="0 0 1160 900" aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round">
     <path d="M40 900 V400 C40 170 290 20 580 20 C870 20 1120 170 1120 400 V900" stroke-width="1.4"/>
@@ -2530,10 +2569,10 @@ body{background:var(--nav1);color:#E9DFC6;}
   </svg>
 
   <div class="container">
-    <div class="engagement-top">
-      <p class="eyebrow reveal-fade">A Celebration of Love</p>
-      <h2 class="engagement-title reveal" id="engagement-title" style="--d:80ms">A CELEBRATION <em>OF LOVE</em></h2>
-      <div class="ornament-divider reveal-fade" style="--d:180ms" aria-hidden="true">
+    <div class="engagement-top reveal-fade">
+      <p class="eyebrow">A Celebration of Love</p>
+      <h2 class="engagement-title" id="engagement-title">A CELEBRATION <em>OF LOVE</em></h2>
+      <div class="ornament-divider" aria-hidden="true">
         <svg viewBox="0 0 320 40"><use href="#wd-divider"/></svg>
       </div>
     </div>
@@ -2541,25 +2580,11 @@ body{background:var(--nav1);color:#E9DFC6;}
     <div class="eng-stage">
       <svg class="eng-floral tl" viewBox="0 0 420 560" aria-hidden="true"><use href="#wd-bouquet"/></svg>
       <svg class="eng-floral tr" viewBox="0 0 420 560" aria-hidden="true"><use href="#wd-bouquet"/></svg>
-      <svg class="eng-floral bl" viewBox="0 0 360 280" aria-hidden="true"><use href="#wd-cluster"/></svg>
-      <svg class="eng-floral br" viewBox="0 0 360 280" aria-hidden="true"><use href="#wd-cluster"/></svg>
 
-      <!-- Grand engagement arch -->
       <div class="eng-arch reveal-scale">
         <svg class="eng-garland" viewBox="0 0 760 260" aria-hidden="true"><use href="#wd-garland"/></svg>
         <div class="eng-arch-glow" aria-hidden="true"></div>
 
-        <div class="eng-sparkles" aria-hidden="true">
-          <i><svg viewBox="0 0 24 24"><use href="#ic-sparkle"/></svg></i>
-          <i><svg viewBox="0 0 24 24"><use href="#ic-sparkle"/></svg></i>
-          <i><svg viewBox="0 0 24 24"><use href="#ic-sparkle"/></svg></i>
-          <i><svg viewBox="0 0 24 24"><use href="#ic-sparkle"/></svg></i>
-          <i><svg viewBox="0 0 24 24"><use href="#ic-sparkle"/></svg></i>
-          <i><svg viewBox="0 0 24 24"><use href="#ic-sparkle"/></svg></i>
-          <i><svg viewBox="0 0 24 24"><use href="#ic-sparkle"/></svg></i>
-        </div>
-
-        <svg class="eng-crest" viewBox="0 0 260 100" aria-hidden="true"><use href="#arch-crest"/></svg>
         <svg class="eng-ring" viewBox="0 0 140 150" aria-hidden="true"><use href="#ring-art"/></svg>
 
         <p class="eng-of">THE ENGAGEMENT OF</p>
@@ -2568,8 +2593,6 @@ body{background:var(--nav1);color:#E9DFC6;}
           <span class="amp" aria-hidden="true">&amp;</span>
           <span class="name gold-foil">Gheevar</span>
         </p>
-
-        <p class="sr-only">The engagement of Merin and Gheevar — Monday, 28 December 2026 at 4:30 PM, Little Flower Syro-Malabar Church, Kurumassery. Reception follows at 6:30 PM at Kurumassery Panchayath Community Hall.</p>
 
         <div class="eng-date" aria-hidden="true">
           <div class="eng-date-side"><span>Monday</span><small>December</small></div>
@@ -2590,38 +2613,21 @@ body{background:var(--nav1);color:#E9DFC6;}
         </div>
       </div>
 
-      <!-- Ceremony & reception cards -->
-      <div class="eng-cards">
-        <article class="eng-card reveal" style="--d:120ms" aria-labelledby="eng-card-1-title">
-          <span class="eng-card-icon" aria-hidden="true"><svg viewBox="0 0 48 48"><use href="#ic-church"/></svg></span>
-          <p class="eng-card-label">The Engagement Ceremony</p>
-          <p class="eng-card-time">4:30 PM</p>
-          <h3 class="eng-card-title" id="eng-card-1-title">Little Flower Syro-Malabar Church</h3>
-          <p class="eng-card-sub">Monday, 28 December 2026</p>
-          <p class="eng-card-place">Kurumassery, Angamaly</p>
-          <div class="eng-card-buttons">
-            <button class="btn btn-gold btn-sm" type="button" data-ics="engagement-ceremony"><svg class="icon" aria-hidden="true"><use href="#ic-calendar"/></svg> Add to Calendar</button>
-            <a class="btn btn-outline btn-sm" href="https://www.google.com/maps/dir/?api=1&amp;destination=Little%20Flower%20Syro-Malabar%20Church%2C%20Kurumassery%2C%20Angamaly%2C%20Kerala&amp;destination_place_id=ChIJzTuAVrsFCDsRaEX6I_jol-o" target="_blank" rel="noopener noreferrer"><svg class="icon" aria-hidden="true"><use href="#ic-pin"/></svg> Get Directions</a>
-          </div>
-        </article>
-
-        <article class="eng-card reveal" style="--d:240ms" aria-labelledby="eng-card-2-title">
-          <span class="eng-card-icon" aria-hidden="true"><svg viewBox="0 0 48 48"><use href="#ic-hall"/></svg></span>
-          <p class="eng-card-label">Reception Follows</p>
-          <p class="eng-card-time">6:30 PM</p>
-          <h3 class="eng-card-title" id="eng-card-2-title">Kurumassery Panchayath Community Hall</h3>
-          <p class="eng-card-sub">Following the engagement ceremony</p>
-          <p class="eng-card-place">Kurumassery, Kerala</p>
-          <div class="eng-card-buttons">
-            <button class="btn btn-gold btn-sm" type="button" data-ics="engagement-reception"><svg class="icon" aria-hidden="true"><use href="#ic-calendar"/></svg> Add to Calendar</button>
-            <a class="btn btn-outline btn-sm" href="https://www.google.com/maps/dir/?api=1&amp;destination=Kurumassery%20Panchayath%20Community%20Hall%2C%20Kurumassery%2C%20Kerala&amp;destination_place_id=ChIJTUrssaQFCDsRwMat_Pi7Cm0" target="_blank" rel="noopener noreferrer"><svg class="icon" aria-hidden="true"><use href="#ic-pin"/></svg> Get Directions</a>
-          </div>
-        </article>
-      </div>
+      <!-- Reception card -->
+      <article class="eng-card reveal" aria-labelledby="eng-reception-title">
+        <span class="eng-card-icon" aria-hidden="true"><svg viewBox="0 0 48 48"><use href="#ic-hall"/></svg></span>
+        <p class="eng-card-label">Reception Follows</p>
+        <p class="eng-card-time">6:30 PM</p>
+        <h3 class="eng-card-title" id="eng-reception-title">Kurumassery Panchayath Community Hall</h3>
+        <p class="eng-card-place">Kurumassery, Kerala</p>
+        <div class="eng-card-buttons">
+          <button class="btn btn-gold btn-sm" type="button" data-ics="engagement-reception"><svg class="icon" aria-hidden="true"><use href="#ic-calendar"/></svg> Add to Calendar</button>
+          <a class="btn btn-outline btn-sm" href="https://www.google.com/maps/dir/?api=1&amp;destination=Kurumassery%20Panchayath%20Community%20Hall%2C%20Kurumassery%2C%20Kerala&amp;destination_place_id=ChIJTUrssaQFCDsRwMat_Pi7Cm0" target="_blank" rel="noopener noreferrer"><svg class="icon" aria-hidden="true"><use href="#ic-pin"/></svg> Get Directions</a>
+        </div>
+      </article>
     </div>
   </div>
 </section>
-
 
 <!-- 04 · TASSEL DATE REVEAL -->
 <section class="section tassel-section" id="date-reveal" data-nav="engagement" aria-labelledby="tassel-title">
@@ -2746,93 +2752,6 @@ body{background:var(--nav1);color:#E9DFC6;}
       <button class="tassel-alt" id="tasselRevealBtn" type="button">Prefer a tap? Reveal the date</button>
       <button class="tassel-reset" id="tasselReset" type="button">Close &amp; pull again</button>
       <p class="sr-only" id="tasselStatus" role="status" aria-live="polite"></p>
-    </div>
-  </div>
-</section>
-
-
-<!-- 05 · MADHURAMVEPPU -->
-<section class="section madhura" id="madhura" data-nav="madhura" aria-labelledby="madhura-title">
-  <svg class="madhura-floral tr" viewBox="0 0 420 560" aria-hidden="true"><use href="#wd-bouquet"/></svg>
-  <svg class="madhura-floral bl" viewBox="0 0 420 560" aria-hidden="true"><use href="#wd-bouquet"/></svg>
-
-  <div class="container">
-    <div class="madhura-grid">
-      <!-- Traditional lamp illustration -->
-      <div class="madhura-art reveal-scale">
-        <div class="madhura-art-frame">
-          <svg class="madhura-lamp" viewBox="0 0 360 460" role="img" aria-label="Traditional brass oil lamp with a softly flickering flame, jasmine garlands and a warm golden glow">
-            <circle cx="180" cy="210" r="156" fill="url(#gLampGlow)"/>
-            <circle cx="180" cy="200" r="142" fill="none" stroke="#B8945B" stroke-width=".8" opacity=".55"/>
-            <circle cx="180" cy="200" r="150" fill="none" stroke="#B8945B" stroke-width=".6" opacity=".3" stroke-dasharray="1 7" stroke-linecap="round"/>
-            <g opacity=".95">
-              <use href="#garland" transform="translate(6 -8) scale(.8)"/>
-              <use href="#garland" transform="translate(276 -14) scale(.8)"/>
-            </g>
-            <ellipse cx="180" cy="398" rx="88" ry="14" fill="#4F3A1E" opacity=".2"/>
-            <ellipse cx="180" cy="392" rx="84" ry="13" fill="url(#gBrassDark)"/>
-            <path d="M108 384 C112 360 140 350 180 350 C220 350 248 360 252 384 C234 395 126 395 108 384Z" fill="url(#gBrass)"/>
-            <ellipse cx="180" cy="382" rx="68" ry="9" fill="none" stroke="#F4E1B9" stroke-width="1" opacity=".55"/>
-            <ellipse cx="180" cy="360" rx="28" ry="7" fill="#8C693B" opacity=".55"/>
-            <path d="M164 354 C168 334 170 318 172 302 H188 C190 318 192 334 196 354Z" fill="url(#gBrass)"/>
-            <ellipse cx="180" cy="300" rx="34" ry="10" fill="url(#gBrass)"/>
-            <ellipse cx="180" cy="297" rx="26" ry="6" fill="#F1DAA9" opacity=".45"/>
-            <path d="M168 292 C171 272 173 256 175 238 H185 C187 256 189 272 192 292Z" fill="url(#gBrass)"/>
-            <ellipse cx="180" cy="236" rx="28" ry="9" fill="url(#gBrass)"/>
-            <ellipse cx="180" cy="233" rx="20" ry="5" fill="#F1DAA9" opacity=".4"/>
-            <path d="M171 228 L176 184 H184 L189 228Z" fill="url(#gBrass)"/>
-            <path d="M128 190 C136 208 156 216 180 216 C204 216 224 208 232 190 C216 198 144 198 128 190Z" fill="url(#gBrass)"/>
-            <ellipse cx="180" cy="190" rx="52" ry="8" fill="#7A5A30"/>
-            <ellipse cx="180" cy="189" rx="44" ry="5.5" fill="#5E4525"/>
-            <path d="M172 186 L176 150 H184 L188 186Z" fill="url(#gBrass)"/>
-            <path d="M88 148 C98 178 132 190 180 190 C228 190 262 178 272 148 C264 160 246 166 180 166 C114 166 96 160 88 148Z" fill="url(#gBrass)"/>
-            <ellipse cx="180" cy="148" rx="92" ry="15" fill="url(#gBrassDark)"/>
-            <ellipse cx="180" cy="148" rx="82" ry="11" fill="#5A4123"/>
-            <ellipse cx="180" cy="149" rx="74" ry="8" fill="#75562C"/>
-            <path d="M97 151 C114 164 150 168 180 168 C210 168 246 164 263 151" fill="none" stroke="#F4E1B9" stroke-width="1.2" opacity=".65"/>
-            <path d="M80 148 C92 140 118 136 146 137 M234 137 C252 139 266 142 280 148" fill="none" stroke="#D9B97A" stroke-width="2.2" stroke-linecap="round"/>
-            <path d="M244 147 C252 143 260 138 269 132" fill="none" stroke="#3F2E18" stroke-width="2.3" stroke-linecap="round"/>
-            <g class="flame lamp-flame">
-              <g transform="translate(240 88)">
-                <use href="#flame-shape"/>
-              </g>
-            </g>
-            <path d="M116 155 C132 165 152 168 172 168 M204 166 C226 164 244 160 256 154" fill="none" stroke="#FFF2D5" stroke-width="1" opacity=".45" stroke-linecap="round"/>
-            <g fill="#F5E4C0"><circle cx="150" cy="143" r="1.2" opacity=".7"/><circle cx="210" cy="141" r="1.1" opacity=".6"/><circle cx="190" cy="157" r="1" opacity=".6"/></g>
-            <use href="#jasmine" transform="translate(182 404) scale(.82)"/>
-            <use href="#jasmine" transform="translate(108 412) scale(.6)"/>
-            <use href="#jasmine" transform="translate(230 414) scale(.56)"/>
-            <g fill="#FFFEF9" opacity=".9"><circle cx="150" cy="426" r="2.4"/><circle cx="206" cy="428" r="2.2"/><circle cx="256" cy="404" r="2"/></g>
-          </svg>
-          <p class="madhura-art-caption">A lamp lit at home</p>
-        </div>
-      </div>
-
-      <!-- Invitation copy -->
-      <div class="madhura-copy">
-        <p class="eyebrow reveal-fade">A Sweet Beginning</p>
-        <h2 class="madhura-title reveal" id="madhura-title" style="--d:80ms">Madhuram<span class="gold-foil">veppu</span></h2>
-        <p class="madhura-sub reveal" style="--d:150ms">Where sweetness is shared, and blessings are spoken over the home.</p>
-        <p class="madhura-desc reveal" style="--d:220ms">An intimate evening of prayer, jasmine and family at the bride's residence — a cherished tradition that gently begins our wedding celebrations.</p>
-
-        <dl class="madhura-details reveal" style="--d:280ms">
-          <div class="madhura-row">
-            <dt>When</dt>
-            <dd><time datetime="2026-12-27T18:30+05:30">Sunday, 27 December 2026</time><small>6:30 PM onwards</small></dd>
-          </div>
-          <div class="madhura-row">
-            <dt>Where</dt>
-            <dd>Bride's Residence<small>Kannampuzha House, Kurumassery, Angamaly</small></dd>
-          </div>
-        </dl>
-
-        <div class="madhura-actions reveal-fade" style="--d:360ms">
-          <button class="btn btn-gold" type="button" data-ics="madhura">
-            <svg class="icon" aria-hidden="true"><use href="#ic-calendar"/></svg> Add to Calendar
-          </button>
-          <a class="text-link" href="#wedding">Continue to the wedding <svg class="icon" aria-hidden="true"><use href="#ic-arrow-right"/></svg></a>
-        </div>
-      </div>
     </div>
   </div>
 </section>
@@ -2982,7 +2901,7 @@ body{background:var(--nav1);color:#E9DFC6;}
 </section>
 
 
-<!-- 08 · OUR STORY — GALLERY -->
+<!-- OUR STORY -->
 <section class="section story" id="story" data-nav="story" aria-labelledby="story-title">
   <svg class="story-floral tr" viewBox="0 0 420 560" aria-hidden="true"><use href="#wd-bouquet"/></svg>
   <svg class="story-floral bl" viewBox="0 0 420 560" aria-hidden="true"><use href="#wd-bouquet"/></svg>
@@ -2990,59 +2909,59 @@ body{background:var(--nav1);color:#E9DFC6;}
   <div class="container">
     <div class="section-head">
       <p class="eyebrow reveal-fade">Our Story</p>
-      <h2 class="display reveal" id="story-title" style="--d:80ms">A story written <em>by grace.</em></h2>
-      <p class="lede reveal" style="--d:160ms">The pages of our story so far — and the beautiful chapters still to come.</p>
+      <h2 class="display reveal" id="story-title">A story written <em>by grace.</em></h2>
+      <p class="lede reveal">The pages of our story so far — and the beautiful chapters still to come.</p>
     </div>
 
-    <div class="story-carousel reveal" style="--d:140ms">
+    <div class="story-carousel reveal">
       <div class="story-viewport" id="storyViewport" tabindex="0" role="region" aria-roledescription="carousel" aria-label="Our story gallery — swipe or use arrow keys to browse">
         <div class="story-slide" data-index="0" data-art="plate-1" data-kicker="A Beginning" data-caption="Where forever begins">
           <div class="story-frame-wrap">
             <button class="story-open" type="button" aria-label="View full screen: Where forever begins">
-            <div class="story-media"><div class="story-media-inner"><svg viewBox="0 0 800 1000" role="img" aria-label="Illustrated keepsake — an engagement ring beneath a golden arch and white lilies"><use href="#plate-1"/></svg></div><span class="story-open-icon" aria-hidden="true"><svg class="icon"><use href="#ic-expand"/></svg></span></div>
-          </button>
-            </div>
-          <div class="story-slide-caption"><span class="cap-num">01 · A Beginning</span><span class="cap-text">Where forever begins</span></div>
+              <div class="story-media"><div class="story-media-inner"><svg viewBox="0 0 800 1000" role="img" aria-label="Illustrated keepsake — an engagement ring beneath a golden arch and white lilies"><use href="#plate-1"/></svg></div><span class="story-open-icon" aria-hidden="true"><svg class="icon"><use href="#ic-expand"/></svg></span></div>
+            </button>
+          </div>
+          <div class="story-slide-caption"><span class="cap-num">01</span><span class="cap-text">Where forever begins</span></div>
         </div>
         <div class="story-slide" data-index="1" data-art="plate-2" data-kicker="A Promise" data-caption="A promise before God">
           <div class="story-frame-wrap">
             <button class="story-open" type="button" aria-label="View full screen: A promise before God">
-            <div class="story-media"><div class="story-media-inner"><svg viewBox="0 0 800 1000" role="img" aria-label="Illustrated keepsake — a luminous cross within a sage-green cathedral arch"><use href="#plate-2"/></svg></div><span class="story-open-icon" aria-hidden="true"><svg class="icon"><use href="#ic-expand"/></svg></span></div>
-          </button>
-            </div>
-          <div class="story-slide-caption"><span class="cap-num">02 · A Promise</span><span class="cap-text">A promise before God</span></div>
+              <div class="story-media"><div class="story-media-inner"><svg viewBox="0 0 800 1000" role="img" aria-label="Illustrated keepsake — a luminous cross within a sage-green cathedral arch"><use href="#plate-2"/></svg></div><span class="story-open-icon" aria-hidden="true"><svg class="icon"><use href="#ic-expand"/></svg></span></div>
+            </button>
+          </div>
+          <div class="story-slide-caption"><span class="cap-num">02</span><span class="cap-text">A promise before God</span></div>
         </div>
         <div class="story-slide" data-index="2" data-art="plate-3" data-kicker="Two Hearts" data-caption="Two hearts, one sacred journey">
           <div class="story-frame-wrap">
             <button class="story-open" type="button" aria-label="View full screen: Two hearts, one sacred journey">
-            <div class="story-media"><div class="story-media-inner"><svg viewBox="0 0 800 1000" role="img" aria-label="Illustrated keepsake — two intertwined golden rings shaping a heart"><use href="#plate-3"/></svg></div><span class="story-open-icon" aria-hidden="true"><svg class="icon"><use href="#ic-expand"/></svg></span></div>
-          </button>
-            </div>
-          <div class="story-slide-caption"><span class="cap-num">03 · Two Hearts</span><span class="cap-text">Two hearts, one sacred journey</span></div>
+              <div class="story-media"><div class="story-media-inner"><svg viewBox="0 0 800 1000" role="img" aria-label="Illustrated keepsake — two intertwined golden rings shaping a heart"><use href="#plate-3"/></svg></div><span class="story-open-icon" aria-hidden="true"><svg class="icon"><use href="#ic-expand"/></svg></span></div>
+            </button>
+          </div>
+          <div class="story-slide-caption"><span class="cap-num">03</span><span class="cap-text">Two hearts, one sacred journey</span></div>
         </div>
         <div class="story-slide" data-index="3" data-art="plate-4" data-kicker="Blessings" data-caption="Blessed by family">
           <div class="story-frame-wrap">
             <button class="story-open" type="button" aria-label="View full screen: Blessed by family">
-            <div class="story-media"><div class="story-media-inner"><svg viewBox="0 0 800 1000" role="img" aria-label="Illustrated keepsake — a glowing brass lamp with jasmine garlands"><use href="#plate-4"/></svg></div><span class="story-open-icon" aria-hidden="true"><svg class="icon"><use href="#ic-expand"/></svg></span></div>
-          </button>
-            </div>
-          <div class="story-slide-caption"><span class="cap-num">04 · Blessings</span><span class="cap-text">Blessed by family</span></div>
+              <div class="story-media"><div class="story-media-inner"><svg viewBox="0 0 800 1000" role="img" aria-label="Illustrated keepsake — a glowing brass lamp with jasmine garlands"><use href="#plate-4"/></svg></div><span class="story-open-icon" aria-hidden="true"><svg class="icon"><use href="#ic-expand"/></svg></span></div>
+            </button>
+          </div>
+          <div class="story-slide-caption"><span class="cap-num">04</span><span class="cap-text">Blessed by family</span></div>
         </div>
         <div class="story-slide" data-index="4" data-art="plate-5" data-kicker="One Faith" data-caption="One faith, one lifetime">
           <div class="story-frame-wrap">
             <button class="story-open" type="button" aria-label="View full screen: One faith, one lifetime">
-            <div class="story-media"><div class="story-media-inner"><svg viewBox="0 0 800 1000" role="img" aria-label="Illustrated keepsake — a church arch with a cross and white lilies"><use href="#plate-5"/></svg></div><span class="story-open-icon" aria-hidden="true"><svg class="icon"><use href="#ic-expand"/></svg></span></div>
-          </button>
-            </div>
-          <div class="story-slide-caption"><span class="cap-num">05 · One Faith</span><span class="cap-text">One faith, one lifetime</span></div>
+              <div class="story-media"><div class="story-media-inner"><svg viewBox="0 0 800 1000" role="img" aria-label="Illustrated keepsake — a church arch with a cross and white lilies"><use href="#plate-5"/></svg></div><span class="story-open-icon" aria-hidden="true"><svg class="icon"><use href="#ic-expand"/></svg></span></div>
+            </button>
+          </div>
+          <div class="story-slide-caption"><span class="cap-num">05</span><span class="cap-text">One faith, one lifetime</span></div>
         </div>
         <div class="story-slide" data-index="5" data-art="plate-6" data-kicker="Forever" data-caption="And so, our story continues">
           <div class="story-frame-wrap">
             <button class="story-open" type="button" aria-label="View full screen: And so, our story continues">
-            <div class="story-media"><div class="story-media-inner"><svg viewBox="0 0 800 1000" role="img" aria-label="Illustrated keepsake — M and G monogram inside a golden floral wreath"><use href="#plate-6"/></svg></div><span class="story-open-icon" aria-hidden="true"><svg class="icon"><use href="#ic-expand"/></svg></span></div>
-          </button>
-            </div>
-          <div class="story-slide-caption"><span class="cap-num">06 · Forever</span><span class="cap-text">And so, our story continues</span></div>
+              <div class="story-media"><div class="story-media-inner"><svg viewBox="0 0 800 1000" role="img" aria-label="Illustrated keepsake — M and G monogram inside a golden floral wreath"><use href="#plate-6"/></svg></div><span class="story-open-icon" aria-hidden="true"><svg class="icon"><use href="#ic-expand"/></svg></span></div>
+            </button>
+          </div>
+          <div class="story-slide-caption"><span class="cap-num">06</span><span class="cap-text">And so, our story continues</span></div>
         </div>
       </div>
 
@@ -3054,32 +2973,24 @@ body{background:var(--nav1);color:#E9DFC6;}
         </div>
         <button class="story-arrow next" id="storyNext" type="button" aria-label="Next moment"><svg class="icon" aria-hidden="true"><use href="#ic-chevron-right"/></svg></button>
       </div>
-      <p class="story-hint"><svg class="icon" aria-hidden="true"><use href="#ic-sparkle"/></svg> Swipe or drag to turn the pages <svg class="icon" aria-hidden="true"><use href="#ic-sparkle"/></svg></p>
     </div>
   </div>
 </section>
 
-
-<!-- 09 · VENUES -->
+<!-- VENUES -->
 <section class="section venues" id="venues" data-nav="venues" aria-labelledby="venues-title">
   <svg class="venues-floral left" viewBox="0 0 420 560" aria-hidden="true"><use href="#wd-bouquet"/></svg>
   <svg class="venues-floral right" viewBox="0 0 420 560" aria-hidden="true"><use href="#wd-bouquet"/></svg>
-  <svg class="venues-compass" viewBox="0 0 680 680" aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round">
-    <circle cx="340" cy="340" r="250" stroke-width="1.4"/><circle cx="340" cy="340" r="310" stroke-width=".7" stroke-dasharray="2 10"/>
-    <circle cx="340" cy="340" r="170" stroke-width=".8"/><path d="M340 20 V660 M20 340 H660" stroke-width=".7"/>
-    <path d="M340 180 L374 340 L340 500 L306 340Z" stroke-width="1.1"/><path d="M180 340 L340 306 L500 340 L340 374Z" stroke-width="1.1"/>
-  </svg>
 
   <div class="container">
     <div class="section-head">
       <p class="eyebrow reveal-fade">Find Your Way</p>
-      <h2 class="display reveal" id="venues-title" style="--d:80ms">The places where <em>we celebrate.</em></h2>
-      <p class="lede reveal" style="--d:160ms">Four cherished destinations, each waiting to welcome you with open arms.</p>
+      <h2 class="display reveal" id="venues-title">The places where <em>we celebrate.</em></h2>
+      <p class="lede reveal">Four cherished destinations, each waiting to welcome you with open arms.</p>
     </div>
 
     <div class="venue-grid">
-      <article class="venue-card reveal" style="--d:80ms" aria-labelledby="venue-1-name">
-        <svg class="venue-watermark" viewBox="0 0 260 100" aria-hidden="true"><use href="#arch-crest"/></svg>
+      <article class="venue-card reveal" aria-labelledby="venue-1-name">
         <div class="venue-top"><span class="venue-num">01</span><span class="venue-badge"><svg class="icon" aria-hidden="true"><use href="#ic-ring"/></svg> Engagement</span></div>
         <span class="venue-icon" aria-hidden="true"><svg viewBox="0 0 48 48"><use href="#ic-church"/></svg></span>
         <h3 class="venue-name" id="venue-1-name">Little Flower Syro-Malabar Church</h3>
@@ -3091,8 +3002,7 @@ body{background:var(--nav1);color:#E9DFC6;}
         </div>
       </article>
 
-      <article class="venue-card reveal" style="--d:160ms" aria-labelledby="venue-2-name">
-        <svg class="venue-watermark" viewBox="0 0 260 100" aria-hidden="true"><use href="#arch-crest"/></svg>
+      <article class="venue-card reveal" aria-labelledby="venue-2-name">
         <div class="venue-top"><span class="venue-num">02</span><span class="venue-badge"><svg class="icon" aria-hidden="true"><use href="#ic-heart"/></svg> Engagement Reception</span></div>
         <span class="venue-icon" aria-hidden="true"><svg viewBox="0 0 48 48"><use href="#ic-hall"/></svg></span>
         <h3 class="venue-name" id="venue-2-name">Kurumassery Panchayath Community Hall</h3>
@@ -3104,8 +3014,7 @@ body{background:var(--nav1);color:#E9DFC6;}
         </div>
       </article>
 
-      <article class="venue-card reveal" style="--d:80ms" aria-labelledby="venue-3-name">
-        <svg class="venue-watermark" viewBox="0 0 260 100" aria-hidden="true"><use href="#arch-crest"/></svg>
+      <article class="venue-card reveal" aria-labelledby="venue-3-name">
         <div class="venue-top"><span class="venue-num">03</span><span class="venue-badge"><svg class="icon" aria-hidden="true"><use href="#ic-ring"/></svg> The Wedding</span></div>
         <span class="venue-icon" aria-hidden="true"><svg viewBox="0 0 48 48"><use href="#ic-church"/></svg></span>
         <h3 class="venue-name" id="venue-3-name">Galeelakunnu St. Mary's Jacobite Syrian Church</h3>
@@ -3117,8 +3026,7 @@ body{background:var(--nav1);color:#E9DFC6;}
         </div>
       </article>
 
-      <article class="venue-card reveal" style="--d:160ms" aria-labelledby="venue-4-name">
-        <svg class="venue-watermark" viewBox="0 0 260 100" aria-hidden="true"><use href="#arch-crest"/></svg>
+      <article class="venue-card reveal" aria-labelledby="venue-4-name">
         <div class="venue-top"><span class="venue-num">04</span><span class="venue-badge"><svg class="icon" aria-hidden="true"><use href="#ic-heart"/></svg> Wedding Reception</span></div>
         <span class="venue-icon" aria-hidden="true"><svg viewBox="0 0 48 48"><use href="#ic-hall"/></svg></span>
         <h3 class="venue-name" id="venue-4-name">The ARC Convention Center</h3>
@@ -3135,7 +3043,7 @@ body{background:var(--nav1);color:#E9DFC6;}
   </div>
 </section>
 
-<!-- 10 · CLOSING BLESSING -->
+<!-- CLOSING BLESSING -->
 <section class="section blessing" id="blessing" aria-labelledby="blessing-title">
   <svg class="blessing-arch-bg" viewBox="0 0 920 700" aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round">
     <path d="M60 700 V330 C60 160 240 40 460 40 C680 40 860 160 860 330 V700" stroke-width="1.3"/>
@@ -3158,27 +3066,27 @@ body{background:var(--nav1);color:#E9DFC6;}
     <div class="blessing-cross-wrap reveal-fade">
       <svg class="blessing-cross" viewBox="0 0 60 100" aria-hidden="true"><use href="#cross"/></svg>
     </div>
-    <p class="eyebrow reveal-fade" style="--d:80ms">With Grateful Hearts</p>
-    <h2 class="blessing-quote reveal" id="blessing-title" style="--d:120ms">
+    <p class="eyebrow reveal-fade">With Grateful Hearts</p>
+    <h2 class="blessing-quote reveal" id="blessing-title">
       <span class="line">TWO HEARTS, ONE FAITH,</span>
       <span class="line"><span class="gold-foil">ONE BEAUTIFUL PROMISE,</span></span>
       <span class="line">AND A LIFETIME TOGETHER.</span>
     </h2>
-    <p class="blessing-message reveal" style="--d:200ms">Your presence and blessings will make our celebration even more special.</p>
+    <p class="blessing-message reveal">Your presence and blessings will make our celebration even more special.</p>
 
-    <div class="ornament-divider reveal-fade" style="--d:260ms" aria-hidden="true">
+    <div class="ornament-divider reveal-fade" aria-hidden="true">
       <svg viewBox="0 0 320 40"><use href="#wd-divider"/></svg>
     </div>
 
     <p class="blessing-love reveal-fade">WITH LOVE AND BLESSINGS,</p>
-    <p class="blessing-families reveal-fade" style="--d:100ms">THE FAMILIES OF</p>
-    <p class="blessing-names reveal" style="--d:160ms">
+    <p class="blessing-families reveal-fade">THE FAMILIES OF</p>
+    <p class="blessing-names reveal">
       <span class="name">Gheevar</span>
       <span class="amp" aria-hidden="true">&amp;</span>
       <span class="name gold-foil">Merin</span>
     </p>
 
-    <div class="closing-heart-wrap reveal-scale" style="--d:260ms" aria-hidden="true">
+    <div class="closing-heart-wrap reveal-scale" aria-hidden="true">
       <span class="heart-spark s1"><svg viewBox="0 0 24 24"><use href="#ic-sparkle"/></svg></span>
       <span class="heart-spark s2"><svg viewBox="0 0 24 24"><use href="#ic-sparkle"/></svg></span>
       <span class="heart-spark s3"><svg viewBox="0 0 24 24"><use href="#ic-sparkle"/></svg></span>
@@ -3190,7 +3098,7 @@ body{background:var(--nav1);color:#E9DFC6;}
       </svg>
     </div>
 
-    <p class="blessing-tagline reveal-fade" style="--d:220ms">Merin &amp; Gheevar &nbsp;·&nbsp; 02 January 2027</p>
+    <p class="blessing-tagline reveal-fade">Merin &amp; Gheevar &nbsp;·&nbsp; 02 January 2027</p>
   </div>
 </section>
 </main>
@@ -3208,7 +3116,6 @@ body{background:var(--nav1);color:#E9DFC6;}
     <a class="footer-top" href="#welcome">Back to top <svg class="icon" aria-hidden="true"><use href="#ic-arrow-up-right"/></svg></a>
   </div>
 </footer>
-
 
 <!-- Ambient gold dust & petals (populated by JS) -->
 <canvas class="ambient-canvas" id="ambientCanvas" aria-hidden="true"></canvas>
