@@ -5390,6 +5390,7 @@ html{overscroll-behavior-y:none;}
     }
 
     /* ---------- Page-turner controls: click, drag, swipe, keys ---------- */
+    buildPageTurner();
     var suppressNextClick = false;
     var nextDrag = null;
 
@@ -5545,7 +5546,6 @@ html{overscroll-behavior-y:none;}
     window.addEventListener('scroll', requestScrollUpdate, { passive: true });
     window.addEventListener('resize', requestScrollUpdate, { passive: true });
 
-    buildPageTurner();
     var initialId = (window.location.hash || '').replace(/^#/, '');
     var initialIndex = pageById.hasOwnProperty(initialId) ? pageById[initialId] : 0;
     showPage(initialIndex);
